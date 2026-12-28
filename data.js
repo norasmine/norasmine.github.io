@@ -121,19 +121,19 @@ window.PORTFOLIO_DATA = {
       metric: { en: "Primary Survey Data", id: "Data Survei Primer" },
       previewPhoto: "",
       summary: {
-        en: "Collected primary data through structured community satisfaction surveys to help evaluate healthcare service quality at RSUP Dr. Hasan Sadikin.",
-        id: "Mengumpulkan data primer melalui survei kepuasan masyarakat terstruktur guna membantu mengevaluasi kualitas layanan kesehatan di RSUP Dr. Hasan Sadikin."
+        en: "Served in field data collection at RSUP Dr. Hasan Sadikin Bandung, conducting structured community satisfaction surveys directly with respondents to support reliable healthcare service evaluation.",
+        id: "Terlibat dalam pengumpulan data lapangan di RSUP Dr. Hasan Sadikin Bandung melalui survei kepuasan masyarakat terstruktur secara langsung bersama responden guna mendukung evaluasi kualitas layanan kesehatan."
       },
       responsibilities: {
         en: [
-          "Collected primary data through structured community satisfaction surveys at RSUP Dr. Hasan Sadikin to help evaluate the quality of healthcare services.",
-          "Spoke directly with respondents, guided them through the survey, and made sure every response was complete, consistent, and accurate.",
-          "Recorded respondent feedback to support service evaluation and improvement."
+          "Conducted primary data collection through structured community satisfaction surveys across RSUP Dr. Hasan Sadikin to help evaluate healthcare service quality.",
+          "Engaged directly with respondents, walked them through each survey item clearly, and safeguarded completeness, consistency, and accuracy of every answer.",
+          "Documented respondent feedback systematically so it could be used as reliable input for ongoing service evaluation and improvement."
         ],
         id: [
-          "Mengumpulkan data primer melalui survei kepuasan masyarakat terstruktur di RSUP Dr. Hasan Sadikin untuk membantu mengevaluasi kualitas layanan kesehatan.",
-          "Berinteraksi langsung dengan responden, memandu pengisian survei, serta memastikan setiap jawaban lengkap, konsisten, dan akurat.",
-          "Mencatat masukan responden guna mendukung evaluasi dan peningkatan layanan."
+          "Melaksanakan pengumpulan data primer melalui survei kepuasan masyarakat terstruktur di RSUP Dr. Hasan Sadikin untuk membantu mengevaluasi kualitas layanan kesehatan.",
+          "Berinteraksi langsung dengan responden, memandu setiap pertanyaan survei secara jelas, serta menjaga kelengkapan, konsistensi, dan akurasi seluruh jawaban.",
+          "Mencatat masukan responden secara sistematis sebagai dasar evaluasi dan peningkatan layanan yang berkelanjutan."
         ]
       },
       documentation: {
@@ -159,36 +159,36 @@ window.PORTFOLIO_DATA = {
       tier: "head",
       role: {
         en: "Head of the Cadre Development Department",
-        id: "Kepala Departemen Pengembangan Kader (Cadre Development)"
+        id: "Kepala Departemen Kaderisasi (Cadre Development)"
       },
       organization: "BE Himasta FMIPA Unpad",
       location: "Sumedang, West Java, Indonesia",
       period: { en: "Jan 2026 – Dec 2026", id: "Jan 2026 – Des 2026" },
-      metric: { en: "Team of 9 · 6 Programs", id: "Tim 9 Orang · 6 Program" },
+      metric: { en: "Team of 9 · 6 Programs · 5/6 KPIs Met", id: "Tim 9 Orang · 6 Program · 5/6 KPI Tercapai" },
       previewPhoto: "",
       summary: {
-        en: "Led a team of 9 in developing Himasta members across 6 main programs from planning to evaluation.",
-        id: "Memimpin tim beranggotakan 9 orang dalam pengembangan anggota Himasta melalui 6 program utama dari perencanaan hingga evaluasi."
+        en: "Led a team of 9 in BE Himasta Kabinet Madya Prakarsa 2026, managing member mapping, leadership training, freshmen orientation, and regeneration across 6 main programs (verified via LPJ 2026).",
+        id: "Memimpin tim beranggotakan 9 orang di BE Himasta Kabinet Madya Prakarsa 2026, mengelola pemetaan anggota, pelatihan kepemimpinan, kaderisasi mahasiswa baru, dan regenerasi melalui 6 program utama (data terverifikasi dari LPJ 2026)."
       },
       responsibilities: {
         en: [
-          "Led a team of 9 in developing Himasta members, guiding the work from early planning to evaluation.",
-          "Ran 6 main programs: Lokakarya SDM, LKMM, SPL, PMB, Open House, and Himasta Regeneration.",
-          "Matched staff with the SPL, Statistics Day, and MUNAS XVIII committees through Lokakarya SDM, based on their interests and abilities."
+          "Led a team of 9 staff across planning, execution, KPI evaluation, and final reporting (LPJ) for all 6 Cadre Development programs.",
+          "Oversaw cross-committee HR mapping (Lokakarya SDM) distributing 2024–2025 cohorts across SPL 2026, Statistics Day 2026, and MUNAS IHMSI XVIII.",
+          "Coordinated closely with Trio SPL, Steering Committee, student bodies (BE, BPA, FUSI), and 5 Himasta UKMs to deliver structured student development."
         ],
         id: [
-          "Memimpin tim beranggotakan 9 orang dalam mengembangkan anggota Himasta, mulai dari perencanaan awal hingga evaluasi.",
-          "Menjalankan 6 program utama: Lokakarya SDM, LKMM, SPL, PMB, Open House, dan Himasta Regeneration.",
-          "Menempatkan staf pada kepanitiaan SPL, Statistics Day, dan MUNAS XVIII melalui Lokakarya SDM berdasarkan minat dan kemampuan mereka."
+          "Memimpin 9 staf mulai dari perencanaan, pelaksanaan, evaluasi KPI, hingga penyusunan LPJ akhir untuk seluruh 6 program kerja Departemen Kaderisasi.",
+          "Mengawal pemetaan SDM lintas kepanitiaan (Lokakarya SDM) guna mendistribusikan angkatan 2024–2025 ke SPL 2026, Statistics Day 2026, dan MUNAS IHMSI XVIII.",
+          "Berkoordinasi intensif bersama Trio SPL, Steering Committee, lembaga kemahasiswaan (BE, BPA, FUSI), serta 5 UKM Himasta demi pembinaan anggota yang terstruktur."
         ]
       },
       programs: [
-        { name: "Lokakarya SDM", detail: { en: "Matching staff with SPL, Statistics Day, and MUNAS XVIII committees based on interests and abilities.", id: "Penempatan staf ke kepanitiaan SPL, Statistics Day, dan MUNAS XVIII berdasarkan minat dan kemampuan." } },
-        { name: "LKMM", detail: { en: "Listed in CV as one of 6 main programs; detailed description to be provided.", id: "Tercantum di CV sebagai salah satu dari 6 program utama; rincian perlu dilengkapi." }, partial: true },
-        { name: "SPL", detail: { en: "Listed in CV as one of 6 main programs; detailed description to be provided.", id: "Tercantum di CV sebagai salah satu dari 6 program utama; rincian perlu dilengkapi." }, partial: true },
-        { name: "PMB", detail: { en: "Listed in CV as one of 6 main programs; detailed description to be provided.", id: "Tercantum di CV sebagai salah satu dari 6 program utama; rincian perlu dilengkapi." }, partial: true },
-        { name: "Open House", detail: { en: "Listed in CV as one of 6 main programs; detailed description to be provided.", id: "Tercantum di CV sebagai salah satu dari 6 program utama; rincian perlu dilengkapi." }, partial: true },
-        { name: "Himasta Regeneration", detail: { en: "Listed in CV as one of 6 main programs; detailed description to be provided.", id: "Tercantum di CV sebagai salah satu dari 6 program utama; rincian perlu dilengkapi." }, partial: true }
+        { name: "Lokakarya SDM (6 Mar & 1 Apr 2026)", detail: { en: "Forum aligning HR allocation across SPL 2026, Statday 2026, and MUNAS IHMSI XVIII for cohorts 2024–2025. Realized: 95.75% (203/212) mapped (98.37% class of 2025; 92.13% class of 2024; target ≥97%).", id: "Forum musyawarah pembagian SDM lintas kepanitiaan SPL 2026, Statday 2026, dan MUNAS IHMSI XVIII untuk angkatan 2024–2025. Realisasi: 95,75% (203/212) terpetakan (98,37% angkatan 2025; 92,13% angkatan 2024; target ≥97%)." } },
+        { name: "LKMM — Latihan Kepemimpinan & Manajerial (9–11 Mar 2026)", detail: { en: "3-day leadership & managerial training for class of 2025 featuring interest mapping, committee core sharing sessions, speakers, and FGD. Realized: 95.90% (117/122) completed all 3 days (target ≥92% — achieved).", id: "Pelatihan kepemimpinan & manajerial 3 hari bagi angkatan 2025 (pemetaan minat bakat, sharing session inti kepanitiaan, pematerian, dan FGD). Realisasi: 95,90% (117/122) mengikuti penuh 3 hari (target ≥92% — tercapai)." } },
+        { name: "PMB — Pengenalan Minat Bakat (31 Aug – 29 Sep 2026)", detail: { en: "Introduced all 5 Himasta UKMs (STATIS, SKETSA, BOSS, SMART, FOKASI) plus academic & organizational sharing sessions for 2026 freshmen. Realized: 97.71% (128/131) >80% attendance (target ≥90% — achieved).", id: "Pengenalan 5 UKM Himasta (STATIS, SKETSA, BOSS, SMART, FOKASI) beserta sharing session akademik dan organisasi bagi mahasiswa baru 2026. Realisasi: 97,71% (128/131) kehadiran >80% (target ≥90% — tercapai)." } },
+        { name: "SPL 2026 — Studi Pengenalan Lingkungan (23 Aug – 24 Oct 2026)", detail: { en: "Core freshmen orientation & cadre program (+ 3-day KG socialization, 20–22 Jul 2026). Realized: 96.95% avg attendance, 98.47% (129/131) task completion, and 100% (131/131) attending ≥50% sessions — all KPIs achieved.", id: "Rangkaian orientasi dan pengkaderan utama mahasiswa baru 2026 (+ sosialisasi KG 3 hari, 20–22 Jul 2026). Realisasi: rata-rata kehadiran 96,95%, tugas 98,47% (129/131), dan 100% (131/131) mengikuti ≥50% kegiatan — seluruh KPI tercapai." } },
+        { name: "Open House (4–24 Nov 2026)", detail: { en: "3-week hands-on internship placing active 2026 freshmen into Himasta LK and UKMs to explore organizational roles firsthand (exceeded 2-week target — achieved).", id: "Program magang langsung selama 3 minggu bagi angkatan 2026 di setiap LK dan UKM Himasta untuk mengeksplorasi peran organisasi (melampaui target minimal 2 minggu — tercapai)." } },
+        { name: "Himasta Regeneration (19–20 Nov 2026)", detail: { en: "Leadership handover prep for class of 2025 with external speakers and informal forums alongside FUSI, BE, and BPA 2026. Realized: 93.28% (111/119) full pre-/post-test score on LK roles (target ≥85% — achieved).", id: "Persiapan estafet kepemimpinan angkatan 2025 berupa pematerian eksternal dan forum diskusi bersama FUSI, BE, dan BPA 2026. Realisasi: 93,28% (111/119) lulus penuh pre-test & post-test peran LK (target ≥85% — tercapai)." } }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
       certificate: { id: "org-himasta-2026", file: "assets/certs/ORG-01.jpg", note: { en: "BE Himasta 2026 certificate attached.", id: "Sertifikat BE Himasta 2026 terlampir." } }
@@ -202,24 +202,27 @@ window.PORTFOLIO_DATA = {
       organization: "Studi Pengenalan Lingkungan",
       location: "Sumedang, West Java, Indonesia",
       period: { en: "Feb 2026 – Dec 2026", id: "Feb 2026 – Des 2026" },
-      metric: { en: "115 Staff · 3 Teams", id: "115 Staf · 3 Tim" },
+      metric: { en: "115 Staff · 96.95% Avg Attendance", id: "115 Staf · 96,95% Kehadiran" },
       previewPhoto: "",
       summary: {
-        en: "Accompanied 115 staff across three project teams, tracking progress and resolving cross-team issues.",
-        id: "Mendampingi 115 staf di tiga tim proyek, memantau progres, dan menyelesaikan permasalahan lintas tim."
+        en: "Supervised 115 committee staff across 3 project teams alongside Trio SPL, Steering Committee, and Cadre Development — keeping SPL 2026 aligned across 11 operational divisions.",
+        id: "Mendampingi 115 panitia di 3 tim proyek bersama Trio SPL, Steering Committee, dan Departemen Kaderisasi guna menjaga keselarasan pelaksanaan SPL 2026 pada 11 divisi operasional."
       },
       responsibilities: {
         en: [
-          "Accompany 115 staff across three project teams and keep track of their progress.",
-          "Work with the Project Officers and Vice Project Officers to solve problems that involve more than one team."
+          "Accompanied 115 staff across three project teams, monitoring progress, readiness, and cross-division alignment throughout Feb–Dec 2026.",
+          "Coordinated closely with Trio SPL (Project Officers & Vice Project Officers), Steering Committee, and the Cadre Development team to resolve cross-team operational issues and align decisions.",
+          "Contributed to delivering key SPL 2026 outcomes reported in the LPJ: 96.95% avg attendance across SPL 1–5 & Workshop, 98.47% task completion, and 100% of 131 freshmen attending ≥50% of sessions."
         ],
         id: [
-          "Mendampingi 115 staf di tiga tim proyek dan memantau perkembangan kerja mereka.",
-          "Bekerja sama dengan Project Officers dan Vice Project Officers untuk menyelesaikan permasalahan lintas tim."
+          "Mendampingi 115 staf pada tiga tim proyek, memantau progres, kesiapan, dan penyelarasan kerja lintas divisi sepanjang Feb–Des 2026.",
+          "Berkoordinasi intensif dengan Trio SPL (Project Officers & Vice Project Officers), Steering Committee, serta tim Kaderisasi untuk menyelesaikan masalah operasional lintas tim dan menyelaraskan keputusan.",
+          "Turut mengawal capaian utama SPL 2026 sesuai LPJ: rata-rata kehadiran 96,95% (SPL 1–5 & Workshop), pengerjaan tugas 98,47%, serta 100% dari 131 mahasiswa baru hadir di ≥50% rangkaian kegiatan."
         ]
       },
       programs: [
-        { name: "Studi Pengenalan Lingkungan (2026)", detail: { en: "Specific names of the three supervised project teams are not listed in the CV and can be added here.", id: "Nama spesifik tiga tim proyek yang didampingi belum tercantum di CV dan dapat dilengkapi." }, partial: true }
+        { name: "Studi Pengenalan Lingkungan 2026 (23 Aug – 24 Oct 2026)", detail: { en: "Multi-session freshmen orientation (KG socialization 20–22 Jul 2026, SPL 1–5, Workshop) supported by 11 operational divisions: Sekretaris, Bendahara, Acara, Asesor, Pendamping Kelompok, Humas, Rohani, Tatib, PDD, Medik, and Logistik.", id: "Rangkaian orientasi mahasiswa baru (sosialisasi KG 20–22 Jul 2026, SPL 1–5, Workshop) yang dijalankan 11 divisi operasional: Sekretaris, Bendahara, Acara, Asesor, Pendamping Kelompok, Humas, Rohani, Tatib, PDD, Medik, dan Logistik." } },
+        { name: "Supervision & Alignment (LPJ 2026 Outcomes)", detail: { en: "Achieved 96.95% average attendance (SPL 1/2/5: 99.24%), 98.47% (129/131) task completion, and 100% (131/131) participating in ≥50% of sessions. Specific sub-names of the 3 supervised team groupings are not itemized in the LPJ.", id: "Mencapai rata-rata kehadiran 96,95% (SPL 1/2/5: 99,24%), tugas 98,47% (129/131), dan 100% (131/131) hadir di ≥50% sesi. Nama spesifik pengelompokan 3 tim proyek tidak dirinci terpisah di LPJ." } }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
       certificate: { id: "org-spl-2026", file: "", note: { en: "Certificate slot ready to be attached.", id: "Slot sertifikat siap dilengkapi." } }
@@ -362,22 +365,22 @@ window.PORTFOLIO_DATA = {
       metric: { en: "Regeneration Roadmap", id: "Roadmap Regenerasi" },
       previewPhoto: "",
       summary: {
-        en: "Took charge of Himasta Regeneration and built a leadership preparation roadmap alongside other cadre development programs.",
-        id: "Menangani Himasta Regeneration dan menyusun roadmap persiapan generasi pemimpin berikutnya."
+        en: "Served as Cadre Development staff in BE Himasta Kabinet Katalisator Harmoni 2025 — taking charge of Himasta Regeneration while supporting the same core department program ecosystem as 2026 at the staff level.",
+        id: "Menjabat sebagai staf Departemen Kaderisasi pada BE Himasta Kabinet Katalisator Harmoni 2025 — bertanggung jawab atas Himasta Regeneration serta mendukung rangkaian program inti departemen yang serupa dengan 2026 pada peran staf."
       },
       responsibilities: {
         en: [
-          "Took charge of Himasta Regeneration and built a roadmap for preparing the next generation of leaders.",
-          "Helped plan and run other cadre development programs as part of the event teams."
+          "Took charge of Himasta Regeneration and built a leadership preparation roadmap for the next generation of Himasta leaders.",
+          "Supported planning and on-ground execution of the department's core cadre development programs (orientation, member mapping, leadership training, unit introductions, and regeneration) as part of the 2025 staff team."
         ],
         id: [
-          "Bertanggung jawab atas program Himasta Regeneration dan menyusun roadmap persiapan generasi pemimpin berikutnya.",
-          "Membantu merencanakan dan menjalankan program pengembangan kader lainnya sebagai bagian dari tim acara."
+          "Bertanggung jawab atas program Himasta Regeneration dan menyusun roadmap persiapan generasi pemimpin Himasta berikutnya.",
+          "Membantu perencanaan dan pelaksanaan teknis rangkaian program inti departemen kaderisasi (orientasi, pemetaan anggota, pelatihan kepemimpinan, pengenalan UKM/LK, dan regenerasi) sebagai staf pada periode 2025."
         ]
       },
       programs: [
-        { name: "Himasta Regeneration", detail: { en: "Built a roadmap for preparing the next generation of leaders.", id: "Menyusun roadmap persiapan generasi pemimpin berikutnya." } },
-        { name: "Other Cadre Development Programs", detail: { en: "Specific program names for 2025 are not itemized in the CV and can be added here.", id: "Nama spesifik program kaderisasi lain pada 2025 belum dirinci di CV dan dapat dilengkapi." }, partial: true }
+        { name: "Himasta Regeneration (2025)", detail: { en: "Built a structured roadmap preparing the next generation of leaders for Himasta student bodies.", id: "Menyusun roadmap terstruktur untuk mempersiapkan generasi penerus kepemimpinan di lembaga kemahasiswaan Himasta." } },
+        { name: "Core Cadre Development Programs (Staff Role)", detail: { en: "Supported the same core Cadre Development program cycle described in ORG-01 (Lokakarya SDM, LKMM, PMB, SPL, Open House) as department staff in 2025. Specific 2025 KPI figures are not listed here.", id: "Mendukung siklus program inti Departemen Kaderisasi yang serupa dengan ORG-01 (Lokakarya SDM, LKMM, PMB, SPL, Open House) dalam peran staf pada 2025. Angka KPI khusus tahun 2025 tidak dicantumkan di sini." } }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
       certificate: { id: "org-himasta-2025", file: "assets/certs/ORG-07.jpg", note: { en: "BE Himasta 2025 certificate attached.", id: "Sertifikat BE Himasta 2025 terlampir." } }
