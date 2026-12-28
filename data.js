@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
       id: "Mahasiswa Statistika tahun ketiga di Universitas Padjadjaran dengan pengalaman dalam kepemimpinan mahasiswa, manajemen program, dan pengolahan data. Melalui pengajaran laboratorium, survei lapangan, dan peran organisasi, saya belajar menyampaikan ide secara jelas, memperhatikan detail, serta membantu tim bekerja sama dengan baik. Tertarik menggunakan data untuk memahami masalah dan mendukung pengambilan keputusan yang lebih baik."
     },
     highlights: [
-      { value: "3.38", suffix: "/4.00", label: { en: "Cumulative GPA", id: "IPK Kumulatif" } },
+      { value: "30", suffix: "+", label: { en: "Students Taught Weekly (SQL Lab)", id: "Mahasiswa Dibimbing / Minggu (Lab SQL)" } },
       { value: "155", suffix: "", label: { en: "Global Currencies Analyzed", id: "Mata Uang Global Dianalisis" } },
       { value: "900", suffix: "+", label: { en: "New FMIPA Students Welcomed", id: "Mahasiswa Baru FMIPA Disambut" } },
       { value: "115", suffix: "", label: { en: "Staff Accompanied (SPL 2026)", id: "Staf Didampingi (SPL 2026)" } }
@@ -53,8 +53,6 @@ window.PORTFOLIO_DATA = {
       en: "Bachelor's Degree in Statistics (focus on statistical analysis, data processing, and quantitative methods)",
       id: "Sarjana Statistika (fokus pada analisis statistika, pengolahan data, dan metode kuantitatif)"
     },
-    gpa: "3.38",
-    gpaScale: "4.00",
     description: {
       en: "Studying statistical theory, data processing, and quantitative methods, with a focus on turning data into clear and useful insights. Gaining practical experience through coursework and projects in statistical modeling, time series, spatial analysis, data mining, database management, and statistical quality control using R.",
       id: "Mempelajari teori statistika, pengolahan data, dan metode kuantitatif dengan fokus mengubah data menjadi wawasan yang jelas dan bermanfaat. Memperoleh pengalaman praktis melalui mata kuliah dan proyek di bidang pemodelan statistika, deret waktu, analisis spasial, data mining, manajemen basis data, dan pengendalian kualitas statistika menggunakan R."
@@ -553,7 +551,6 @@ window.PORTFOLIO_DATA = {
         phone: "PHONE"
       },
       eduLabels: {
-        gpa: "Cumulative GPA",
         coursework: "KEY COURSEWORK & PRACTICAL AREAS",
         figCaption: "FIG. 01 — Quantitative foundation and statistical analysis notes."
       },
@@ -667,7 +664,6 @@ window.PORTFOLIO_DATA = {
         phone: "TELEPON"
       },
       eduLabels: {
-        gpa: "IPK Kumulatif",
         coursework: "MATA KULIAH & AREA PRAKTIS UTAMA",
         figCaption: "FIG. 01 — Fondasi kuantitatif dan catatan analisis statistika."
       },
