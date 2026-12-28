@@ -14,9 +14,9 @@
   <!-- Editorial Magazine Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Subtle dark editorial grain -->
@@ -55,15 +55,16 @@
   </header>
 
   <main>
-    <!-- 01 · COVER — "meet the STATISTICIAN" (pink reference layout in #060607 / #FF5100 / #FAFAFA) -->
+    <!-- 01 · COVER — Torn-paper cut-out + direct PORTOFOLIO / PORTFOLIO headline matching reference -->
     <section class="spread spread-black cover-spread" id="sampul" aria-labelledby="cover-title">
       <div class="container">
         <div class="cover-grid">
-          <!-- Left: Cut-out Portrait Slot -->
+          <!-- Left: Ripped/Torn Paper Cut-out Portrait Frame -->
           <div class="cover-media">
-            <div class="cutout-stage">
-              <div class="cutout-backdrop" aria-hidden="true"></div>
-              <div class="cutout-frame">
+            <div class="torn-stage">
+              <div class="torn-paper-orange" aria-hidden="true"></div>
+              <div class="torn-paper-back" aria-hidden="true"></div>
+              <div class="torn-frame">
                 <div class="cutout-placeholder" id="hero-photo-placeholder">
                   <svg viewBox="0 0 220 130" class="placeholder-bell" aria-hidden="true">
                     <line x1="18" y1="100" x2="202" y2="100" stroke="rgba(250,250,250,0.32)" stroke-width="1.2" />
@@ -73,24 +74,22 @@
                     <text x="110" y="119" text-anchor="middle" fill="#B3B3BA" font-family="Inter, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">&mu; = 0 &middot; &sigma; = 1</text>
                   </svg>
                   <span class="placeholder-monogram">NJ</span>
-                  <span class="placeholder-note" data-ui="hero.photoLabel">Portrait slot &middot; add later</span>
+                  <span class="placeholder-note" data-ui="hero.photoLabel">Drop photo &middot; assets/portrait-hero.png</span>
                 </div>
                 <img id="hero-photo-img" alt="Naura Jasmine Doelah portrait" class="cutout-img" hidden />
               </div>
 
-              <!-- Crisp geometric 4-point star accent (echoing reference cover energy) -->
-              <svg class="cover-star" viewBox="0 0 48 48" aria-hidden="true">
-                <path d="M24 2L29.5 18.5L46 24L29.5 29.5L24 46L18.5 29.5L2 24L18.5 18.5Z" fill="#FAFAFA" stroke="#060607" stroke-width="1.5" />
+              <svg class="cover-star" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 3 L40 23 L61 24 L44 37 L50 58 L32 46 L14 58 L20 37 L3 24 L24 23 Z" fill="#FAFAFA" stroke="#060607" stroke-width="2" stroke-linejoin="round" />
               </svg>
             </div>
           </div>
 
-          <!-- Right: "meet the" block + giant serif title + oval subtitle + signature -->
+          <!-- Right: Direct "PORTFOLIO" / "PORTOFOLIO" in Tall Reference Serif -->
           <div class="cover-copy">
-            <div class="block-label" id="cover-meet-label">meet the</div>
-            <h1 id="cover-title" class="cover-title">STATISTICIAN</h1>
+            <h1 id="cover-title" class="cover-title-tall">PORTFOLIO</h1>
             <div class="cover-rule" aria-hidden="true"></div>
-            <p class="oval-pill" id="cover-oval">statistics &amp; leadership portfolio</p>
+            <p class="oval-pill" id="cover-oval">* naura jasmine doelah</p>
             <p class="cover-subtitle" data-ui="hero.subtitle">
               Third-year Statistics student at Universitas Padjadjaran &mdash; turning data into clear insights, leading teams with structure, and building thoughtful decisions.
             </p>
@@ -109,7 +108,7 @@
       </div>
     </section>
 
-    <!-- 02 · PROFIL — "hello!" + overlapping "about me" + vertical photo strip -->
+    <!-- 02 · PROFIL — "hello!" + CV summary + 2 Printed Photo-Booth Strips -->
     <section class="spread spread-elevated" id="profil" aria-labelledby="profile-heading">
       <div class="container">
         <div class="spread-meta">
@@ -132,39 +131,54 @@
             <div class="about-links" id="about-links"></div>
           </div>
 
-          <!-- Vertical Photo Strip echoing reference spread 2 -->
-          <div class="about-strip-wrap">
-            <div class="strip-accent-word" aria-hidden="true">about<br /><em>me</em></div>
-            <div class="vertical-strip" aria-label="Profile portrait strip placeholders">
-              <div class="strip-col">
-                <div class="strip-slot">
+          <!-- Classic Printed Photo-Booth Strips (6 drop-in slots) -->
+          <div class="booth-wrap">
+            <div class="booth-accent-word" aria-hidden="true">about<br /><em>myself</em></div>
+            <div class="booth-strips" aria-label="Printed photo strip templates">
+              <div class="print-strip strip-tilt-left">
+                <div class="print-frame">
                   <img id="profile-photo-img" alt="Naura Jasmine Doelah headshot" class="strip-img" hidden />
-                  <div class="strip-ph" id="profile-photo-placeholder">
+                  <div class="print-ph" id="profile-photo-placeholder">
                     <span class="ph-code">01</span>
                     <span class="ph-monogram">NJ</span>
                     <span class="ph-label" data-ui="profileLabels.photoPlaceholder">Drop photo</span>
                   </div>
                 </div>
-                <div class="strip-slot">
-                  <div class="strip-ph">
+                <div class="print-frame">
+                  <div class="print-ph">
                     <span class="ph-code">02</span>
                     <span class="ph-path">profile-02.jpg</span>
                   </div>
                 </div>
-              </div>
-              <div class="strip-col strip-col-offset">
-                <div class="strip-slot">
-                  <div class="strip-ph">
+                <div class="print-frame">
+                  <div class="print-ph">
                     <span class="ph-code">03</span>
                     <span class="ph-path">profile-03.jpg</span>
                   </div>
                 </div>
-                <div class="strip-slot">
-                  <div class="strip-ph">
+                <div class="print-footer">NJ &middot; STRIP 01</div>
+              </div>
+
+              <div class="print-strip strip-tilt-right">
+                <div class="print-frame">
+                  <div class="print-ph">
                     <span class="ph-code">04</span>
                     <span class="ph-path">profile-04.jpg</span>
                   </div>
                 </div>
+                <div class="print-frame">
+                  <div class="print-ph">
+                    <span class="ph-code">05</span>
+                    <span class="ph-path">profile-05.jpg</span>
+                  </div>
+                </div>
+                <div class="print-frame">
+                  <div class="print-ph">
+                    <span class="ph-code">06</span>
+                    <span class="ph-path">profile-06.jpg</span>
+                  </div>
+                </div>
+                <div class="print-footer">UNPAD &middot; 2026</div>
               </div>
             </div>
           </div>
@@ -172,7 +186,7 @@
       </div>
     </section>
 
-    <!-- 03 · DAFTAR ISI — Vertical "CONTENTS" + editorial photo + interactive matrix -->
+    <!-- 03 · DAFTAR ISI — Vertical "CONTENTS" + Torn Photo + Interactive Word-Search Puzzle -->
     <section class="spread spread-black" id="daftar-isi" aria-labelledby="contents-heading">
       <div class="container">
         <div class="contents-layout reveal">
@@ -180,17 +194,30 @@
             <h2 id="contents-heading" class="vertical-title">CONTENTS</h2>
           </div>
 
-          <div class="contents-photo-slot">
-            <div class="ph-tall">
-              <span class="ph-code">EDITORIAL</span>
-              <span class="ph-title">NJ</span>
-              <span class="ph-path">assets/contents-photo.jpg</span>
+          <div class="contents-photo-wrap">
+            <div class="contents-torn-back" aria-hidden="true"></div>
+            <div class="contents-photo-slot">
+              <div class="ph-tall">
+                <span class="ph-code">EDITORIAL</span>
+                <span class="ph-title">NJ</span>
+                <span class="ph-path">assets/contents-photo.jpg</span>
+              </div>
             </div>
           </div>
 
           <div class="contents-index">
-            <p class="contents-kicker" id="contents-kicker">Navigate through sections &amp; interactive CV archive</p>
-            <ol class="toc-list" id="toc-list"></ol>
+            <div class="puzzle-topbar">
+              <p class="contents-kicker" id="contents-kicker">Find &amp; click any circled word to jump to that section</p>
+              <div class="toc-mode-toggle" role="group" aria-label="Contents view mode">
+                <button type="button" class="toc-mode-btn is-active" id="toc-mode-puzzle" data-toc-mode="puzzle" aria-pressed="true">Puzzle</button>
+                <button type="button" class="toc-mode-btn" id="toc-mode-list" data-toc-mode="list" aria-pressed="false">List</button>
+              </div>
+            </div>
+
+            <div class="puzzle-board" id="puzzle-board" aria-label="Interactive word search table of contents"></div>
+            <div class="puzzle-clues" id="puzzle-clues"></div>
+
+            <ol class="toc-list" id="toc-list" hidden></ol>
           </div>
         </div>
       </div>
@@ -482,7 +509,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=7"></script>
-  <script src="script.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

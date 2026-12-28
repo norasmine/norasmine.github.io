@@ -68,11 +68,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (val) el.textContent = val;
     });
     const isId = lang === "id";
-    document.getElementById("cover-meet-label").textContent = isId ? "kenali" : "meet the";
-    document.getElementById("cover-title").textContent = isId ? "MAHASISWA STATISTIKA" : "STATISTICIAN";
-    document.getElementById("cover-oval").textContent = isId ? "portofolio statistika & kepemimpinan" : "statistics & leadership portfolio";
+    document.getElementById("cover-title").textContent = isId ? "PORTOFOLIO" : "PORTFOLIO";
+    document.getElementById("cover-oval").textContent = isId ? "* naura jasmine doelah" : "* naura jasmine doelah";
     document.getElementById("about-hello").textContent = isId ? "halo!" : "hello!";
-    document.getElementById("contents-kicker").textContent = isId ? "Jelajahi setiap bagian dan arsip interaktif CV" : "Navigate through sections & interactive CV archive";
+    document.getElementById("contents-kicker").textContent = isId
+      ? "Temukan & klik kata yang dilingkari untuk menuju bagian tersebut"
+      : "Find & click any circled word to jump to that section";
+    document.getElementById("toc-mode-puzzle").textContent = isId ? "Teka-teki" : "Puzzle";
+    document.getElementById("toc-mode-list").textContent = isId ? "Daftar" : "List";
     document.getElementById("edu-badge").textContent = isId ? "pendidikan." : "education.";
     document.getElementById("work-blk-1").textContent = isId ? "pengajaran." : "teaching.";
     document.getElementById("work-blk-2").textContent = isId ? "survei lapangan." : "field surveys.";
@@ -110,11 +113,113 @@ document.addEventListener("DOMContentLoaded", () => {
       <a href="${esc(DATA.profile.phoneHref)}" target="_blank" rel="noopener noreferrer" class="about-pill">${esc(DATA.profile.phoneDisplay)}</a>`;
   };
 
+  // Word-Search Puzzle Table of Contents (10 columns x 7 rows)
+  const PUZZLE_DATA = {
+    en: [
+      { word: "about",      start: 3, fillerBefore: "mx",  fillerAfter: "rvq", href: "#profil",     num: "02", label: "About" },
+      { word: "education",  start: 1, fillerBefore: "",    fillerAfter: "n",   href: "#pendidikan", num: "04", label: "Education" },
+      { word: "work",       start: 4, fillerBefore: "kpz", fillerAfter: "tbd", href: "#pengalaman", num: "05", label: "Experience" },
+      { word: "leader",     start: 2, fillerBefore: "s",   fillerAfter: "yhw", href: "#organisasi", num: "06", label: "Leadership" },
+      { word: "research",   start: 2, fillerBefore: "c",   fillerAfter: "f",   href: "#riset",      num: "07", label: "Research Lab" },
+      { word: "skills",     start: 3, fillerBefore: "jl",  fillerAfter: "gp",  href: "#keahlian",   num: "08", label: "Skills" },
+      { word: "contact",    start: 1, fillerBefore: "",    fillerAfter: "euz", href: "#penutup",    num: "09", label: "Contact" }
+    ],
+    id: [
+      { word: "profil",     start: 3, fillerBefore: "ax",  fillerAfter: "mq",  href: "#profil",     num: "02", label: "Profil" },
+      { word: "pendidikan", start: 1, fillerBefore: "",    fillerAfter: "",    href: "#pendidikan", num: "04", label: "Pendidikan" },
+      { word: "kerja",      start: 4, fillerBefore: "btz", fillerAfter: "sn",  href: "#pengalaman", num: "05", label: "Pengalaman" },
+      { word: "organisasi", start: 1, fillerBefore: "",    fillerAfter: "",    href: "#organisasi", num: "06", label: "Organisasi" },
+      { word: "riset",      start: 3, fillerBefore: "cp",  fillerAfter: "vwd", href: "#riset",      num: "07", label: "Riset & Lab" },
+      { word: "keahlian",   start: 2, fillerBefore: "u",   fillerAfter: "g",   href: "#keahlian",   num: "08", label: "Keahlian" },
+      { word: "kontak",     start: 3, fillerBefore: "fl",  fillerAfter: "hy",  href: "#penutup",    num: "09", label: "Kontak" }
+    ]
+  };
+
+  let tocMode = "puzzle";
+
+  const applyTocMode = () => {
+    const isPuzzle = tocMode === "puzzle";
+    document.getElementById("puzzle-board").hidden = !isPuzzle;
+    document.getElementById("puzzle-clues").hidden = !isPuzzle;
+    document.getElementById("toc-list").hidden = isPuzzle;
+    document.getElementById("toc-mode-puzzle").classList.toggle("is-active", isPuzzle);
+    document.getElementById("toc-mode-puzzle").setAttribute("aria-pressed", String(isPuzzle));
+    document.getElementById("toc-mode-list").classList.toggle("is-active", !isPuzzle);
+    document.getElementById("toc-mode-list").setAttribute("aria-pressed", String(!isPuzzle));
+  };
+
+  document.querySelectorAll(".toc-mode-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      tocMode = btn.getAttribute("data-toc-mode");
+      applyTocMode();
+    })
+  );
+
   const renderToc = () => {
     const isId = lang === "id";
+    const rows = PUZZLE_DATA[lang] || PUZZLE_DATA.en;
+
+    const board = document.getElementById("puzzle-board");
+    const clues = document.getElementById("puzzle-clues");
+    board.innerHTML = "";
+    clues.innerHTML = "";
+
+    const setHighlight = (idx, active) => {
+      board.querySelector(`[data-pz-idx="${idx}"]`)?.classList.toggle("is-highlighted", active);
+      clues.querySelector(`[data-pz-idx="${idx}"]`)?.classList.toggle("is-highlighted", active);
+    };
+
+    rows.forEach((r, idx) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "puzzle-row";
+
+      for (const ch of r.fillerBefore) {
+        const sp = document.createElement("span");
+        sp.className = "puzzle-letter";
+        sp.setAttribute("aria-hidden", "true");
+        sp.textContent = ch;
+        rowEl.appendChild(sp);
+      }
+
+      const wordBtn = document.createElement("a");
+      wordBtn.href = r.href;
+      wordBtn.className = "puzzle-word-oval";
+      wordBtn.setAttribute("data-pz-idx", String(idx));
+      wordBtn.setAttribute("aria-label", `${r.num} ${r.label}`);
+      wordBtn.style.setProperty("--start", String(r.start));
+      wordBtn.style.setProperty("--span", String(r.word.length));
+      for (const ch of r.word) {
+        const sp = document.createElement("span");
+        sp.textContent = ch;
+        wordBtn.appendChild(sp);
+      }
+      wordBtn.addEventListener("mouseenter", () => setHighlight(idx, true));
+      wordBtn.addEventListener("mouseleave", () => setHighlight(idx, false));
+      rowEl.appendChild(wordBtn);
+
+      for (const ch of r.fillerAfter) {
+        const sp = document.createElement("span");
+        sp.className = "puzzle-letter";
+        sp.setAttribute("aria-hidden", "true");
+        sp.textContent = ch;
+        rowEl.appendChild(sp);
+      }
+
+      board.appendChild(rowEl);
+
+      const chip = document.createElement("a");
+      chip.href = r.href;
+      chip.className = "clue-chip";
+      chip.setAttribute("data-pz-idx", String(idx));
+      chip.innerHTML = `<strong>${r.num}</strong> ${esc(r.label)}`;
+      chip.addEventListener("mouseenter", () => setHighlight(idx, true));
+      chip.addEventListener("mouseleave", () => setHighlight(idx, false));
+      clues.appendChild(chip);
+    });
+
     const items = [
       ["01", "#sampul", isId ? "Sampul" : "Cover", isId ? "Pembuka" : "Intro"],
-      ["02", "#profil", isId ? "Profil" : "About", isId ? "Ringkasan & Foto" : "Summary & Strip"],
+      ["02", "#profil", isId ? "Profil" : "About", isId ? "Ringkasan & Strip" : "Summary & Strip"],
       ["04", "#pendidikan", isId ? "Pendidikan" : "Education", "Unpad · 3.38/4.00"],
       ["05", "#pengalaman", isId ? "Pengalaman" : "Experience", "EXP-01 — EXP-02"],
       ["06", "#organisasi", isId ? "Organisasi" : "Leadership", "7 Roles · 2025–2026"],
@@ -125,6 +230,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("toc-list").innerHTML = items
       .map(([num, href, title, hint]) => `<li><a href="${href}"><span class="toc-num">${num}</span><span class="toc-name">${esc(title)}</span><span class="toc-hint">${esc(hint)}</span></a></li>`)
       .join("");
+
+    applyTocMode();
   };
 
   const renderEducation = () => {

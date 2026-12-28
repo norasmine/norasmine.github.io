@@ -1816,3 +1816,387 @@ body.modal-open { overflow: hidden; }
     .entry-card:hover { transform: none; }
   }
 }
+
+/* ==========================================================================
+   V8 REFINEMENTS:
+   - Torn-paper cut-out cover & tall reference serif "PORTFOLIO / PORTOFOLIO"
+   - Printed Photo-Booth Film Strips in About
+   - Interactive Word-Search Puzzle in Contents (10 x 7 grid)
+   ========================================================================== */
+
+/* 01 · Torn-paper cut-out portrait frame */
+.torn-stage {
+  position: relative;
+  width: 100%;
+  max-width: 395px;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+}
+
+.torn-paper-orange {
+  position: absolute;
+  inset: -6px -14px 10px 8px;
+  background-color: var(--orange);
+  clip-path: polygon(
+    2% 4%, 14% 1%, 26% 3%, 39% 0%, 54% 2%, 68% 1%, 82% 3%, 96% 1%,
+    99% 14%, 97% 28%, 100% 42%, 97% 58%, 100% 72%, 96% 86%, 98% 98%,
+    84% 96%, 69% 100%, 54% 97%, 38% 100%, 24% 96%, 10% 99%, 1% 95%,
+    3% 80%, 0% 65%, 3% 48%, 1% 31%, 3% 16%
+  );
+  transform: rotate(2.5deg);
+  z-index: 1;
+}
+
+.torn-paper-back {
+  position: absolute;
+  inset: -10px -6px -8px -10px;
+  background: linear-gradient(155deg, #FAFAFA 0%, #E5E5E7 100%);
+  clip-path: polygon(
+    0% 6%, 9% 2%, 21% 4%, 33% 0%, 46% 3%, 59% 1%, 73% 4%, 86% 0%, 98% 3%,
+    100% 15%, 97% 29%, 100% 43%, 96% 57%, 99% 73%, 95% 88%, 99% 97%,
+    87% 95%, 74% 99%, 60% 96%, 46% 100%, 31% 96%, 17% 99%, 4% 95%,
+    1% 83%, 3% 69%, 0% 54%, 3% 39%, 0% 24%
+  );
+  transform: rotate(-2deg);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+.torn-frame {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(165deg, #1A1A1F 0%, #0D0D10 100%);
+  clip-path: polygon(
+    1% 4%, 13% 2%, 26% 4%, 40% 1%, 55% 3%, 70% 1%, 84% 4%, 98% 2%,
+    99% 17%, 97% 32%, 100% 48%, 97% 63%, 99% 79%, 96% 96%,
+    83% 98%, 68% 96%, 53% 99%, 37% 96%, 21% 99%, 5% 96%,
+    2% 82%, 0% 66%, 2% 51%, 0% 34%, 2% 18%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Tall editorial serif matching reference cover */
+.cover-title-tall {
+  font-family: 'Cormorant Garamond', 'Bodoni Moda', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.3rem, 8.6vw, 6.9rem);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-top: 0;
+  transform: scaleY(1.08);
+  transform-origin: left bottom;
+}
+
+/* 02 · Classic Printed Photo-Booth Strips */
+.booth-wrap {
+  position: relative;
+  padding-top: 1.2rem;
+  padding-inline: 0.5rem;
+}
+
+.booth-accent-word {
+  position: absolute;
+  left: -26px;
+  top: 28%;
+  z-index: 6;
+  font-family: var(--font-hand);
+  font-size: clamp(3rem, 5vw, 4.6rem);
+  line-height: 0.8;
+  color: var(--orange);
+  pointer-events: none;
+  text-shadow: 0 8px 24px rgba(6, 6, 7, 0.85);
+}
+
+.booth-accent-word em {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 0.45em;
+}
+
+.booth-strips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.print-strip {
+  background-color: #FAFAFA;
+  color: #060607;
+  padding: 10px 10px 14px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  transition: transform 0.3s var(--ease);
+}
+
+.strip-tilt-left {
+  transform: rotate(-1.6deg);
+}
+
+.strip-tilt-right {
+  margin-top: 2.2rem;
+  transform: rotate(1.8deg);
+}
+
+.print-strip:hover {
+  transform: rotate(0deg) translateY(-4px);
+  z-index: 5;
+}
+
+.print-frame {
+  aspect-ratio: 4 / 3;
+  background-color: #141417;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.print-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  text-align: center;
+  padding: 0.5rem;
+  border: 1px dashed rgba(250, 250, 250, 0.22);
+}
+
+.print-footer {
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #18181B;
+  padding-top: 2px;
+}
+
+/* 03 · Torn editorial photo + Interactive Word-Search Puzzle */
+.contents-photo-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 340px;
+}
+
+.contents-torn-back {
+  position: absolute;
+  inset: -6px -6px 6px -6px;
+  background-color: #FAFAFA;
+  clip-path: polygon(
+    2% 3%, 18% 0%, 34% 3%, 51% 0%, 69% 3%, 85% 0%, 98% 3%,
+    100% 20%, 97% 41%, 100% 62%, 97% 82%, 99% 97%,
+    81% 99%, 62% 96%, 44% 100%, 26% 96%, 8% 99%, 1% 95%,
+    3% 74%, 0% 51%, 3% 27%
+  );
+  transform: rotate(-1.8deg);
+  z-index: 1;
+}
+
+.contents-photo-slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  clip-path: polygon(
+    1% 2%, 20% 0%, 38% 2%, 58% 0%, 79% 2%, 99% 1%,
+    99% 26%, 97% 50%, 99% 76%, 98% 98%,
+    77% 99%, 56% 97%, 35% 100%, 14% 97%, 1% 98%,
+    2% 70%, 0% 44%, 2% 20%
+  );
+  border: none;
+}
+
+.puzzle-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.puzzle-topbar .contents-kicker {
+  margin-bottom: 0;
+}
+
+.toc-mode-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+}
+
+.toc-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  transition: all 0.16s ease;
+}
+
+.toc-mode-btn.is-active {
+  background-color: var(--orange);
+  color: var(--black);
+}
+
+/* Word Search Puzzle Grid */
+.puzzle-board {
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.puzzle-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.18rem;
+  position: relative;
+}
+
+.puzzle-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 0.92;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: rgba(250, 250, 250, 0.36);
+  user-select: none;
+}
+
+.puzzle-word-oval {
+  display: grid;
+  grid-column: var(--start) / span var(--span);
+  grid-template-columns: repeat(var(--span), minmax(0, 1fr));
+  align-items: center;
+  border: 1.8px solid rgba(250, 250, 250, 0.78);
+  border-radius: 999px;
+  background-color: rgba(255, 81, 0, 0.08);
+  color: var(--white);
+  padding-block: 0.08rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.puzzle-word-oval span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 0.88;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.puzzle-word-oval:hover,
+.puzzle-word-oval.is-highlighted {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--black);
+  transform: scale(1.03);
+}
+
+.puzzle-clues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.clue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  transition: all 0.16s ease;
+}
+
+.clue-chip strong {
+  color: var(--orange);
+}
+
+.clue-chip:hover,
+.clue-chip.is-highlighted {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--black);
+}
+
+.clue-chip:hover strong,
+.clue-chip.is-highlighted strong {
+  color: var(--black);
+}
+
+@media (max-width: 1020px) {
+  .contents-photo-wrap {
+    display: none;
+  }
+  .booth-accent-word {
+    left: 2px;
+    top: -16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cover-title-tall {
+    font-size: clamp(2.85rem, 15.5vw, 4.4rem);
+    transform: scaleY(1.04);
+  }
+  .torn-stage {
+    max-width: 280px;
+  }
+  .booth-strips {
+    gap: 0.75rem;
+  }
+  .strip-tilt-right {
+    margin-top: 1.35rem;
+  }
+  .print-strip {
+    padding: 7px 7px 11px;
+    gap: 6px;
+  }
+  .puzzle-board {
+    padding: 0.75rem 0.5rem;
+    gap: 0.25rem;
+  }
+  .puzzle-letter,
+  .puzzle-word-oval span {
+    font-size: 0.78rem;
+  }
+}
