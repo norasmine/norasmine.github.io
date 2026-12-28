@@ -1,125 +1,182 @@
 /* ==========================================================================
-   Naura Jasmine Doelah — Klein Blue Retro Avant-Garde Brochure Controller
-   Reads strictly untouched CV data from window.PORTFOLIO_DATA (data.js).
+   Naura Jasmine Doelah — ANALOG Editorial Magazine Spread Controller
+   Drives bilingual EN/ID UI, spinning vinyl/CD discs, coursework slider,
+   leadership spread carousel + grid toggle, rising modals, Certificate Vault,
+   interactive X-bar control chart turntable, and CV evidence matrix.
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
   let lang = "en";
   let currentOrgFilter = "all";
+  let orgViewMode = "slide"; // "slide" | "grid"
+  let orgSlideIndex = 0;
+  let eduSlideIndex = 0;
+
+  let activeSkillKey = null;
   let activeScenario = "stable";
   let sigmaLimit = 2.0;
   let selectedPointIdx = null;
-  let activeSkillKey = null;
 
-  let modalMode = null;
+  let modalMode = null; // "exp" | "org" | "proj" | "vault"
   let modalIndex = 0;
-  let modalTab = "resp";
-  const localCertPreviews = {};
+  let modalTab = "summary";
+
   const localDocPreviews = {};
-
-  const t = (val) => {
-    if (val == null) return "";
-    if (typeof val === "string") return val;
-    return val[lang] ?? val.en ?? "";
-  };
-
-  const ui = (path) =>
-    path.split(".").reduce((acc, k) => (acc ? acc[k] : undefined), DATA.ui[lang]) || "";
+  const localCertPreviews = {};
 
   const esc = (s) =>
-    String(s)
+    String(s ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
 
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const svgEl = (tag, attrs = {}, txt = "") => {
-    const n = document.createElementNS(SVG_NS, tag);
-    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
-    if (txt) n.textContent = txt;
-    return n;
+  const t = (val) => (val && typeof val === "object" && "en" in val ? val[lang] ?? val.en : val ?? "");
+  const ui = (path) => path.split(".").reduce((acc, k) => (acc ? acc[k] : undefined), DATA.ui[lang]) ?? "";
+
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    if (text !== null) el.textContent = text;
+    return el;
   };
 
-  // Draw crisp radial statistical spokes inside Hero Wheel (echoing reference wheel!)
-  const wheelSpokes = document.getElementById("wheel-spokes");
-  if (wheelSpokes) {
-    for (let i = 0; i < 48; i++) {
-      const angle = (i / 48) * Math.PI * 2;
-      const x1 = 140 + Math.cos(angle) * 48;
-      const y1 = 140 + Math.sin(angle) * 48;
-      const x2 = 140 + Math.cos(angle) * 116;
-      const y2 = 140 + Math.sin(angle) * 116;
-      wheelSpokes.appendChild(svgEl("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1) }));
-    }
-  }
-
-  const toastEl = document.getElementById("toast");
   let toastTimer = null;
   const showToast = (msg) => {
-    toastEl.textContent = msg;
-    toastEl.hidden = false;
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
   };
 
   const applyPhotos = () => {
-    const heroImg = document.getElementById("hero-photo-img");
-    const heroPh = document.getElementById("hero-photo-placeholder");
-    if (DATA.meta.heroPhoto && heroImg && heroPh) {
-      heroImg.src = DATA.meta.heroPhoto;
-      heroImg.hidden = false;
-      heroPh.hidden = true;
-    }
-    const profImg = document.getElementById("profile-photo-img");
-    const profPh = document.getElementById("profile-photo-placeholder");
-    if (DATA.meta.profilePhoto && profImg && profPh) {
-      profImg.src = DATA.meta.profilePhoto;
-      profImg.hidden = false;
-      profPh.hidden = true;
+    const pImg = document.getElementById("profile-photo-img");
+    const pPh = document.getElementById("profile-photo-placeholder");
+    if (DATA.meta.profilePhoto) {
+      pImg.src = DATA.meta.profilePhoto;
+      pImg.hidden = false;
+      pPh.hidden = true;
+    } else {
+      pImg.hidden = true;
+      pPh.hidden = false;
     }
   };
 
+  // Interactive UI text sync (EN / ID)
   const renderUiText = () => {
     document.querySelectorAll("[data-ui]").forEach((el) => {
-      const v = ui(el.getAttribute("data-ui"));
-      if (v) el.textContent = v;
+      const val = ui(el.getAttribute("data-ui"));
+      if (val) el.textContent = val;
     });
+
     const isId = lang === "id";
-    document.getElementById("hero-line-1").textContent = isId ? "STATISTIKA" : "STATISTICS";
-    document.getElementById("hero-line-2").textContent = isId ? "PORTOFOLIO" : "PORTFOLIO";
-    document.getElementById("hero-right-note").textContent = isId
-      ? "DARI DATA MENTAH MENUJU KEPUTUSAN TERUKUR."
-      : "FROM RAW DATA TO DEFINED DECISIONS.";
-    document.getElementById("who-l1").textContent = isId ? "SIAPA" : "WHO";
-    document.getElementById("who-l2").textContent = isId ? "SAYA" : "I";
-    document.getElementById("who-l3").textContent = isId ? "INI" : "AM";
+    document.getElementById("nav-toc-link").textContent = isId ? "Indeks" : "Index";
+    document.getElementById("mob-toc-link").textContent = isId ? "Indeks" : "Index";
+
+    // Cover
+    document.getElementById("cover-dict-word").textContent = isId ? "sta·tis·ti·ka" : "stat·is·tics";
+    document.getElementById("cover-dict-def").textContent = isId
+      ? "ilmu mengumpulkan, menganalisis, dan menafsirkan data — mengubah angka mentah menjadi keputusan jelas dan cerita bermakna."
+      : "the craft of collecting, analyzing, and interpreting data — turning raw numbers into clear decisions and human stories.";
+    document.getElementById("hero-line-1").textContent = "PORTO";
+    document.getElementById("hero-line-2").textContent = isId ? "FOLIO" : "FOLIO";
+    document.getElementById("hero-tagline").textContent = isId
+      ? "NAURA JASMINE DOELAH — KEMBALI KE DATA YANG JELAS"
+      : "NAURA JASMINE DOELAH — A RETURN TO CLEAR DATA";
+
+    // TOC
+    document.getElementById("toc-l1").textContent = isId ? "DAFTAR" : "TABLE OF";
+    document.getElementById("toc-l2").textContent = isId ? "ISI MAJALAH" : "CONTENTS";
+    document.getElementById("toc-hint").textContent = isId
+      ? "Pilih bab untuk melompat masuk — setiap kartu naik saat disorot."
+      : "Pick a chapter to jump inside — every card pops up.";
+    document.getElementById("toc-c1-t").textContent = isId ? "Cerita di Balik Data" : "The Case for Data";
+    document.getElementById("toc-c1-s").textContent = isId ? "Profil, ringkasan CV & slot foto" : "Background, CV summary & portrait slot";
+    document.getElementById("toc-c2-t").textContent = isId ? "Pendidikan & Mata Kuliah" : "Education & Coursework";
+    document.getElementById("toc-c2-s").textContent = isId ? "Universitas Padjadjaran · Slide dek" : "Universitas Padjadjaran · Slide deck";
+    document.getElementById("toc-c3-t").textContent = isId ? "Kerja & Lapangan" : "Work & Field Experience";
+    document.getElementById("toc-c3-s").textContent = isId ? "Aslab SQL & survei lapangan RSHS" : "SQL Lab Assistant & RSHS field survey";
+    document.getElementById("toc-c4-t").textContent = isId ? "Organisasi & Kepemimpinan" : "Leadership & Organisations";
+    document.getElementById("toc-c4-s").textContent = isId ? "Carousel majalah 7 slide & Vault" : "7-slide magazine carousel & Certificate Vault";
+    document.getElementById("toc-c5-t").innerHTML = isId
+      ? 'Riset &amp; Turntable <span class="xbar-sym">X</span>'
+      : 'Research &amp; <span class="xbar-sym">X</span> Turntable';
+    document.getElementById("toc-c5-s").textContent = isId ? "155 mata uang global & simulator" : "155 global currencies & interactive simulator";
+    document.getElementById("toc-c6-t").textContent = isId ? "Keahlian & Kontak" : "Skills & Back Cover Contact";
+    document.getElementById("toc-c6-s").textContent = isId ? "Bukti CV & piringan hitam kontak" : "CV evidence matrix & turntable contact";
+
+    // Profile
+    document.getElementById("prof-question").textContent = isId
+      ? "Apa yang mengubah angka mentah menjadi kejelasan?"
+      : "What turns raw numbers into clarity?";
+    document.getElementById("who-l1").textContent = isId ? "CERITA DI" : "THE CASE";
+    document.getElementById("who-l2").textContent = isId ? "BALIK DATA" : "FOR DATA";
+
+    // Education
+    document.getElementById("edu-kicker-script").textContent = isId ? "Fondasi dari" : "The Weight of";
+
+    // Work
+    document.getElementById("exp-sub-kicker").textContent = isId ? "DITERAPKAN DI LAPANGAN" : "APPLIED IN THE FIELD";
     document.getElementById("exp-h-text").textContent = isId ? "KERJA & LAPANGAN" : "WORK & FIELD";
-    document.getElementById("lead-l1").textContent = isId ? "PERAN &" : "WHAT I";
-    document.getElementById("lead-l2").textContent = isId ? "ORGANISASI" : "LEAD";
-    document.getElementById("res-l1").textContent = isId ? "RISET &" : "RESEARCH";
-    document.getElementById("res-l2").textContent = isId ? "LAB X̄" : "& LAB";
-    document.getElementById("skill-l1").textContent = isId ? "CARA SAYA" : "HOW I";
-    document.getElementById("skill-l2").textContent = isId ? "MENGANALISIS" : "ANALYZE";
-    document.getElementById("ct-l1").textContent = isId ? "MARI" : "GET IN";
-    document.getElementById("ct-l2").textContent = isId ? "TERHUBUNG" : "TOUCH";
+
+    // Leadership
+    document.getElementById("lead-kicker-v").textContent = isId ? "INI" : "THE";
+    document.getElementById("lead-l1").textContent = isId ? "ARSIP" : "LEADERSHIP";
+    document.getElementById("lead-l2").textContent = isId ? "ORGANISASI" : "ARCHIVE";
+    document.getElementById("lead-quote").innerHTML = isId
+      ? "<em>&ldquo;Tujuh peran, kepanitiaan, dan program &mdash; geser halamannya atau buka Certificate Vault.&rdquo;</em>"
+      : "<em>&ldquo;Seven roles, student committees, and programs &mdash; flip the spreads or open the Certificate Vault.&rdquo;</em>";
+    document.getElementById("org-prev-lbl").textContent = isId ? "SEBELUMNYA" : "PREV SPREAD";
+    document.getElementById("org-next-lbl").textContent = isId ? "BERIKUTNYA" : "NEXT SPREAD";
+    document.getElementById("org-view-slide").textContent = isId ? "SLIDE" : "SLIDE";
+    document.getElementById("org-view-grid").textContent = isId ? "GRID" : "GRID";
+
+    // Research
+    document.getElementById("res-oval-note").innerHTML = isId
+      ? "<em>&ldquo;Menstandarkan volatilitas &mdash; satu Z-score sekaligus.&rdquo;</em>"
+      : "<em>&ldquo;Standardizing volatility &mdash; one Z-score at a time.&rdquo;</em>";
+    document.getElementById("res-l1").textContent = isId ? "FORMAT" : "THE RESEARCH";
+    document.getElementById("res-l2").innerHTML = isId ? 'RISET <span class="xbar-sym">X</span>' : "FORMAT";
+
+    // Skills
+    document.getElementById("skill-l1").textContent = isId ? "ALAT &" : "TOOLS &";
+    document.getElementById("skill-l2").textContent = isId ? "KEMAMPUAN" : "CAPABILITIES";
+
+    // Contact
+    document.getElementById("ct-l1").textContent = isId ? "MARI KERJA" : "LET'S WORK";
+    document.getElementById("ct-l2").textContent = isId ? "SAMA" : "TOGETHER";
+    document.getElementById("tt-caption").textContent = isId
+      ? "Klik piringan hitam atau tombol untuk putar / jeda."
+      : "Click the record or switch to pause/play the deck.";
+    updateTurntableStatus();
   };
 
+  // Highlight Metrics
   const renderMetrics = () => {
     document.getElementById("hero-metrics").innerHTML = DATA.profile.highlights
-      .map((m) => `<div class="hero-metric"><dt>${esc(t(m.label))}</dt><dd>${esc(m.value)}${m.suffix ? `<span>${esc(m.suffix)}</span>` : ""}</dd></div>`)
+      .map(
+        (m) => `
+      <div class="hero-metric">
+        <dt>${esc(t(m.label))}</dt>
+        <dd>${esc(m.value)}${m.suffix ? `<span>${esc(m.suffix)}</span>` : ""}</dd>
+      </div>`
+      )
       .join("");
   };
 
+  // Profile
   const renderProfile = () => {
     document.getElementById("profile-summary").textContent = t(DATA.profile.summary);
     const L = DATA.ui[lang].profileLabels;
     const rows = [
       [L.name, DATA.profile.name],
-      [L.campus, `${DATA.education.institution}`],
+      [L.campus, DATA.education.institution],
       [L.program, t(DATA.education.degree)],
       [L.languages, DATA.skills.languages.map((l) => l.name).join(" · ")]
     ];
@@ -133,13 +190,44 @@ document.addEventListener("DOMContentLoaded", () => {
       <a href="${esc(DATA.profile.phoneHref)}" target="_blank" rel="noopener noreferrer" class="who-link">${esc(DATA.profile.phoneDisplay)}</a>`;
   };
 
+  // Education + Coursework Horizontal Slider
+  const updateEduCounter = () => {
+    const total = DATA.education.coursework.length;
+    document.getElementById("edu-counter").textContent = `${String(eduSlideIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  };
+
   const renderEducation = () => {
     document.getElementById("edu-period").textContent = t(DATA.education.period);
     document.getElementById("edu-degree").textContent = t(DATA.education.degree);
     document.getElementById("edu-description").textContent = t(DATA.education.description);
-    document.getElementById("edu-coursework").innerHTML = DATA.education.coursework.map((c) => `<li>${esc(t(c))}</li>`).join("");
+
+    const track = document.getElementById("edu-coursework-track");
+    const tagText = lang === "id" ? "MATA KULIAH UNPAD" : "UNPAD COURSEWORK";
+    track.innerHTML = DATA.education.coursework
+      .map(
+        (c, i) => `
+      <article class="course-slide">
+        <span class="course-num">${String(i + 1).padStart(2, "0")}</span>
+        <h3 class="course-name">${esc(t(c))}</h3>
+        <span class="course-tag">${tagText}</span>
+      </article>`
+      )
+      .join("");
+    updateEduCounter();
   };
 
+  const scrollEduBy = (dir) => {
+    const track = document.getElementById("edu-coursework-track");
+    const total = DATA.education.coursework.length;
+    eduSlideIndex = (eduSlideIndex + dir + total) % total;
+    const card = track.children[eduSlideIndex];
+    if (card) track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: "smooth" });
+    updateEduCounter();
+  };
+  document.getElementById("edu-prev-btn").addEventListener("click", () => scrollEduBy(-1));
+  document.getElementById("edu-next-btn").addEventListener("click", () => scrollEduBy(1));
+
+  // Shared Preview Panel (Solid opaque rising overlay — zero ghosting!)
   const previewHtml = (photo, period, summary) => `
     <div class="card-preview" aria-hidden="true">
       <div class="preview-media">${photo ? `<img src="${esc(photo)}" alt="" />` : `<span>${esc(ui("cardActions.photoSlot"))}</span>`}</div>
@@ -150,10 +238,12 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="preview-cta">${esc(ui("cardActions.openArchive"))} &rarr;</div>
     </div>`;
 
+  // Work & Field Cards
   const renderExperiences = () => {
     const el = document.getElementById("experience-list");
     el.innerHTML = DATA.experiences
-      .map((exp, idx) => `
+      .map(
+        (exp, idx) => `
       <button type="button" class="entry-card" data-open-type="exp" data-open-idx="${idx}">
         <div class="entry-top">
           <span>${esc(exp.code)}</span>
@@ -167,20 +257,100 @@ document.addEventListener("DOMContentLoaded", () => {
           <span>${esc(t(exp.metric))}</span>
           <span>${esc(ui("cardActions.openArchive"))} &rarr;</span>
         </div>
-        ${previewHtml(localDocPreviews[exp.id]?.url || exp.previewPhoto, t(exp.period), t(exp.summary))}
-      </button>`)
+        ${previewHtml(localDocPreviews[exp.id]?.url || exp.documentation.photo, t(exp.period), t(exp.summary))}
+      </button>`
+      )
       .join("");
     bindModalTriggers(el);
   };
 
+  // Filtered Organisations Helper
+  const getFilteredOrgs = () =>
+    DATA.organisations
+      .map((org, origIdx) => ({ org, origIdx }))
+      .filter(({ org }) => {
+        if (currentOrgFilter === "all") return true;
+        if (currentOrgFilter === "2026") return String(org.year) === "2026";
+        if (currentOrgFilter === "2025") return String(org.year) === "2025";
+        if (currentOrgFilter === "head") return org.tier === "head";
+        return true;
+      });
+
+  const tones = ["ink", "cobalt", "green", "rust"];
+
+  // Render Leadership Carousel (Magazine Spreads) + Grid View
   const renderOrganisations = () => {
-    const el = document.getElementById("organisation-grid");
-    el.innerHTML = DATA.organisations
-      .map((org, idx) => `
-      <button type="button" class="entry-card${idx === 0 ? " org-featured" : ""}" data-open-type="org" data-open-idx="${idx}" data-year="${org.year}" data-tier="${org.tier}">
+    const filtered = getFilteredOrgs();
+    if (orgSlideIndex >= filtered.length) orgSlideIndex = 0;
+
+    // Update count label
+    document.getElementById("dist-count-label").textContent = `${ui("filters.distShowing").toUpperCase()} ${filtered.length} / ${DATA.organisations.length}`;
+
+    // Mode A: Spread Carousel
+    const track = document.getElementById("org-carousel-track");
+    const dots = document.getElementById("org-dots");
+    const openLbl = ui("cardActions.openArchive");
+    const certLbl = lang === "id" ? "BUKA SERTIFIKAT & DETAIL" : "OPEN ARCHIVE & CERTIFICATE";
+
+    track.innerHTML = filtered
+      .map(({ org, origIdx }, i) => {
+        const tone = tones[origIdx % tones.length];
+        const bullets = t(org.responsibilities).slice(0, 3);
+        return `
+        <article class="org-slide" data-tone="${tone}">
+          <div class="org-slide-left">
+            <div class="slide-issue-row">
+              <span>${esc(org.code)} &middot; ${esc(org.year)}</span>
+              <span>${esc(t(org.category))}</span>
+            </div>
+            <div>
+              <div class="slide-big-idx">${String(i + 1).padStart(2, "0")}</div>
+              <p class="slide-org-name">${esc(org.organization)}</p>
+              <p class="slide-meta-line">${esc(t(org.period))} &middot; ${esc(org.location)}</p>
+            </div>
+            <button type="button" class="mag-btn btn-mustard" data-open-type="org" data-open-idx="${origIdx}">${esc(certLbl)} &rarr;</button>
+          </div>
+          <div class="org-slide-right">
+            <div>
+              <h3 class="slide-role-title">${esc(t(org.role))}</h3>
+              <p class="slide-summary">${esc(t(org.summary))}</p>
+            </div>
+            <ul class="slide-bullets">${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+            <div class="slide-foot">
+              <span class="slide-metric-pill">${esc(t(org.metric))}</span>
+              <span class="mono-kicker">${String(i + 1).padStart(2, "0")} / ${String(filtered.length).padStart(2, "0")}</span>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    dots.innerHTML = filtered
+      .map(
+        (_, i) =>
+          `<button type="button" class="c-dot${i === orgSlideIndex ? " is-active" : ""}" data-slide-idx="${i}" role="tab" aria-selected="${i === orgSlideIndex}" aria-label="Slide ${i + 1}">${String(i + 1).padStart(2, "0")}</button>`
+      )
+      .join("");
+
+    dots.querySelectorAll(".c-dot").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        orgSlideIndex = Number(btn.getAttribute("data-slide-idx"));
+        syncOrgCarousel();
+      })
+    );
+
+    bindModalTriggers(track);
+    syncOrgCarousel();
+
+    // Mode B: Grid View
+    const grid = document.getElementById("organisation-grid");
+    grid.innerHTML = filtered
+      .map(
+        ({ org, origIdx }) => `
+      <button type="button" class="entry-card" data-open-type="org" data-open-idx="${origIdx}">
         <div class="entry-top">
-          <span>${esc(org.code)}</span>
-          <span class="entry-badge">${esc(org.year)}</span>
+          <span>${esc(org.code)} &middot; ${esc(org.year)}</span>
+          <span class="entry-badge">${esc(t(org.category))}</span>
         </div>
         <h3 class="entry-role">${esc(t(org.role))}</h3>
         <p class="entry-org">${esc(org.organization)}</p>
@@ -188,52 +358,131 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="entry-summary">${esc(t(org.summary))}</p>
         <div class="entry-foot">
           <span>${esc(t(org.metric))}</span>
-          <span>${esc(ui("cardActions.openArchive"))} &rarr;</span>
+          <span>${esc(openLbl)} &rarr;</span>
         </div>
-        ${previewHtml(localDocPreviews[org.id]?.url || org.previewPhoto, t(org.period), t(org.summary))}
-      </button>`)
+        ${previewHtml(localDocPreviews[org.id]?.url || org.documentation.photo, t(org.period), t(org.summary))}
+      </button>`
+      )
       .join("");
-    bindModalTriggers(el);
-    applyOrgFilter(currentOrgFilter);
+    bindModalTriggers(grid);
   };
 
+  const syncOrgCarousel = () => {
+    const track = document.getElementById("org-carousel-track");
+    if (!track) return;
+    track.style.transform = `translateX(-${orgSlideIndex * 100}%)`;
+    document.querySelectorAll("#org-dots .c-dot").forEach((d, i) => {
+      const active = i === orgSlideIndex;
+      d.classList.toggle("is-active", active);
+      d.setAttribute("aria-selected", String(active));
+    });
+  };
+
+  const stepOrgSlide = (dir) => {
+    const len = getFilteredOrgs().length;
+    if (!len) return;
+    orgSlideIndex = (orgSlideIndex + dir + len) % len;
+    syncOrgCarousel();
+  };
+  document.getElementById("org-prev-btn").addEventListener("click", () => stepOrgSlide(-1));
+  document.getElementById("org-next-btn").addEventListener("click", () => stepOrgSlide(1));
+
+  // Touch swipe support on carousel viewport
+  const carouselViewport = document.querySelector(".org-carousel-viewport");
+  let touchStartX = null;
+  carouselViewport.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  carouselViewport.addEventListener("touchend", (e) => {
+    if (touchStartX === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 45) stepOrgSlide(diff < 0 ? 1 : -1);
+    touchStartX = null;
+  }, { passive: true });
+
+  // View Toggle (SLIDE / GRID)
+  const setOrgView = (mode) => {
+    orgViewMode = mode;
+    const isSlide = mode === "slide";
+    document.getElementById("org-carousel-wrap").hidden = !isSlide;
+    document.getElementById("organisation-grid").hidden = isSlide;
+    document.getElementById("org-view-slide").classList.toggle("is-active", isSlide);
+    document.getElementById("org-view-slide").setAttribute("aria-pressed", String(isSlide));
+    document.getElementById("org-view-grid").classList.toggle("is-active", !isSlide);
+    document.getElementById("org-view-grid").setAttribute("aria-pressed", String(!isSlide));
+  };
+  document.getElementById("org-view-slide").addEventListener("click", () => setOrgView("slide"));
+  document.getElementById("org-view-grid").addEventListener("click", () => setOrgView("grid"));
+
+  // Org Filters + Distribution Sync
+  const applyOrgFilter = (filter) => {
+    currentOrgFilter = filter;
+    orgSlideIndex = 0;
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      const a = b.getAttribute("data-filter") === filter;
+      b.classList.toggle("is-active", a);
+      b.setAttribute("aria-selected", String(a));
+    });
+    document.querySelectorAll(".dist-bar-btn").forEach((bar) =>
+      bar.classList.toggle("is-active", bar.getAttribute("data-filter-sync") === filter)
+    );
+    renderOrganisations();
+  };
+  document.querySelectorAll(".filter-btn").forEach((b) =>
+    b.addEventListener("click", () => applyOrgFilter(b.getAttribute("data-filter")))
+  );
+  document.querySelectorAll(".dist-bar-btn").forEach((bar) =>
+    bar.addEventListener("click", () =>
+      applyOrgFilter(currentOrgFilter === bar.getAttribute("data-filter-sync") ? "all" : bar.getAttribute("data-filter-sync"))
+    )
+  );
+
+  // Research Projects
   const renderProjects = () => {
     const el = document.getElementById("project-grid");
     el.innerHTML = DATA.projects
-      .map((proj, idx) => `
-      <button type="button" class="entry-card" data-open-type="proj" data-open-idx="${idx}" style="height:100%">
-        ${proj.previewPhoto ? `<img src="${esc(proj.previewPhoto)}" alt="" class="proj-cover bw-photo" />` : ""}
+      .map(
+        (p, idx) => `
+      <button type="button" class="entry-card" data-open-type="proj" data-open-idx="${idx}">
         <div class="entry-top">
-          <span>${esc(proj.code)}</span>
-          <span class="entry-badge">${esc(proj.year)}</span>
+          <span>${esc(p.code)} &middot; ${esc(p.year)}</span>
+          <span class="entry-badge">${esc(t(p.category))}</span>
         </div>
-        <h3 class="entry-role">${esc(proj.title)}</h3>
-        <p class="entry-org">${esc(proj.venue)}</p>
-        <p class="entry-period">${esc(t(proj.category))}</p>
-        <p class="entry-summary">${esc(t(proj.summary))}</p>
+        ${p.previewPhoto ? `<img src="${esc(p.previewPhoto)}" alt="${esc(p.title)}" class="proj-cover" />` : ""}
+        <h3 class="entry-role">${esc(p.title)}</h3>
+        <p class="entry-org">${esc(p.venue)}</p>
+        <p class="entry-summary">${esc(t(p.summary))}</p>
         <div class="entry-foot">
-          <span>${esc(t(proj.metric))}</span>
+          <span>${esc(t(p.metric))}</span>
           <span>${esc(ui("cardActions.openArchive"))} &rarr;</span>
         </div>
-        ${previewHtml(proj.previewPhoto, `${proj.year} · ${proj.venue}`, t(proj.summary))}
-      </button>`)
+        ${previewHtml(p.previewPhoto, `${p.venue} · ${p.year}`, t(p.summary))}
+      </button>`
+      )
       .join("");
     bindModalTriggers(el);
   };
 
+  // Skills & CV Evidence Panel
   const renderSkills = () => {
-    const build = (arr) =>
-      arr.map((s) => `<button type="button" class="skill-btn${activeSkillKey === s.key ? " is-active" : ""}" data-skill-key="${esc(s.key)}">${esc(s.label)}</button>`).join("");
-    document.getElementById("skills-hard").innerHTML = build(DATA.skills.hard);
-    document.getElementById("skills-soft").innerHTML = build(DATA.skills.soft);
+    const mkBtns = (arr) =>
+      arr
+        .map(
+          (s) =>
+            `<button type="button" class="skill-btn${activeSkillKey === s.key ? " is-active" : ""}" data-skill-key="${esc(s.key)}">${esc(s.label)}</button>`
+        )
+        .join("");
+
+    document.getElementById("skills-hard").innerHTML = mkBtns(DATA.skills.hard);
+    document.getElementById("skills-soft").innerHTML = mkBtns(DATA.skills.soft);
     document.getElementById("skills-languages").innerHTML = DATA.skills.languages
-      .map((l) => `<li><span>${esc(l.name)}</span><span class="lang-code">${esc(l.code)}</span></li>`)
+      .map((l) => `<li class="lang-item"><strong>${esc(l.name)}</strong><span>${esc(t(l.level))}</span></li>`)
       .join("");
 
-    document.querySelectorAll(".skill-btn").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        activeSkillKey = btn.getAttribute("data-skill-key");
-        document.querySelectorAll(".skill-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+    document.querySelectorAll(".skill-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        activeSkillKey = b.getAttribute("data-skill-key");
+        document.querySelectorAll(".skill-btn").forEach((x) =>
+          x.classList.toggle("is-active", x.getAttribute("data-skill-key") === activeSkillKey)
+        );
         renderSkillEvidence(activeSkillKey);
       })
     );
@@ -249,6 +498,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderSkillEvidence = (key) => {
     const skill = [...DATA.skills.hard, ...DATA.skills.soft].find((s) => s.key === key);
     if (!skill) return;
+    const panel = document.getElementById("evidence-panel");
+    panel.classList.remove("is-pop");
+    void panel.offsetWidth;
+    panel.classList.add("is-pop");
+
     document.getElementById("evidence-kicker").textContent = `${ui("skills.evidenceKicker")} · ${skill.label.toUpperCase()}`;
     document.getElementById("evidence-text").textContent = t(skill.evidence);
     const wrap = document.getElementById("evidence-links");
@@ -271,6 +525,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  // Contact
   const renderContact = () => {
     const L = DATA.ui[lang].contact;
     document.getElementById("contact-list").innerHTML = `
@@ -290,7 +545,11 @@ document.addEventListener("DOMContentLoaded", () => {
       try { await navigator.clipboard.writeText(DATA.profile.email); }
       catch (_) {
         const tmp = document.createElement("textarea");
-        tmp.value = DATA.profile.email; document.body.appendChild(tmp); tmp.select(); document.execCommand("copy"); tmp.remove();
+        tmp.value = DATA.profile.email;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
       }
       e.target.textContent = L.copied;
       showToast(`${L.copied} ${DATA.profile.email}`);
@@ -298,36 +557,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // Org Filters + Distribution Sync
-  const applyOrgFilter = (filter) => {
-    currentOrgFilter = filter;
-    document.querySelectorAll(".filter-btn").forEach((b) => {
-      const a = b.getAttribute("data-filter") === filter;
-      b.classList.toggle("is-active", a); b.setAttribute("aria-selected", String(a));
+  // Interactive Spinning Vinyl & CD Controls
+  document.querySelectorAll("[data-spin-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const paused = btn.classList.toggle("is-paused");
+      showToast(paused ? (lang === "id" ? "Piringan dijeda" : "Vinyl paused") : (lang === "id" ? "Piringan diputar" : "Vinyl spinning"));
     });
-    document.querySelectorAll(".dist-bar-btn").forEach((bar) =>
-      bar.classList.toggle("is-active", bar.getAttribute("data-filter-sync") === filter)
-    );
-    const cards = document.querySelectorAll("#organisation-grid .entry-card");
-    let visible = 0;
-    cards.forEach((c) => {
-      const y = c.getAttribute("data-year"), tier = c.getAttribute("data-tier");
-      const ok = filter === "all" || (filter === "2026" && y === "2026") || (filter === "2025" && y === "2025") || (filter === "head" && tier === "head");
-      c.classList.toggle("is-hidden", !ok);
-      if (ok) visible++;
-    });
-    document.getElementById("dist-count-label").textContent = `${ui("filters.distShowing")} ${visible} / ${cards.length}`;
+  });
+
+  // Back Cover Turntable Deck
+  const ttDeck = document.getElementById("contact-turntable");
+  const ttVinyl = document.getElementById("tt-vinyl-btn");
+  const ttToggleBtn = document.getElementById("tt-toggle-btn");
+  const ttStatusLbl = document.getElementById("tt-status-lbl");
+  let ttPlaying = true;
+
+  const updateTurntableStatus = () => {
+    ttDeck.classList.toggle("is-playing", ttPlaying);
+    ttVinyl.classList.toggle("is-paused", !ttPlaying);
+    ttToggleBtn.textContent = ttPlaying ? (lang === "id" ? "JEDA" : "PAUSE") : (lang === "id" ? "PUTAR" : "PLAY");
+    ttStatusLbl.textContent = ttPlaying
+      ? (lang === "id" ? "BERPUTAR • 33 RPM" : "PLAYING • 33 RPM")
+      : (lang === "id" ? "DIJEDA • STANDBY" : "PAUSED • STANDBY");
   };
+  const toggleTurntable = () => { ttPlaying = !ttPlaying; updateTurntableStatus(); };
+  ttVinyl.addEventListener("click", toggleTurntable);
+  ttToggleBtn.addEventListener("click", toggleTurntable);
 
-  document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => applyOrgFilter(b.getAttribute("data-filter"))));
-  document.querySelectorAll(".dist-bar-btn").forEach((bar) =>
-    bar.addEventListener("click", () => applyOrgFilter(currentOrgFilter === bar.getAttribute("data-filter-sync") ? "all" : bar.getAttribute("data-filter-sync")))
-  );
-
-  // Brochure Archive Modal
+  // Rising Magazine Archive Modal
   const modal = document.getElementById("archive-modal");
   const modalBackdrop = document.getElementById("archive-backdrop");
   const modalClose = document.getElementById("archive-close");
+  const modalDialog = modal.querySelector(".modal-dialog");
   const modalCode = document.getElementById("archive-code");
   const modalTitle = document.getElementById("archive-title");
   const modalMeta = document.getElementById("archive-meta");
@@ -345,15 +606,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const bindModalTriggers = (root) =>
     root.querySelectorAll("[data-open-type]").forEach((btn) =>
-      btn.addEventListener("click", () => openModal(btn.getAttribute("data-open-type"), Number(btn.getAttribute("data-open-idx"))))
+      btn.addEventListener("click", () =>
+        openModal(btn.getAttribute("data-open-type"), Number(btn.getAttribute("data-open-idx")))
+      )
     );
 
+  const replayBodyAnim = () => {
+    modalBody.style.animation = "none";
+    void modalBody.offsetWidth;
+    modalBody.style.animation = "";
+  };
+
   const makeMediaBox = ({ fileUrl, isPdf, missingText, accept, onSelect }) => {
-    const box = document.createElement("div"); box.className = "media-box";
+    const box = document.createElement("div");
+    box.className = "media-box";
     if (fileUrl) {
       if (isPdf) { const f = document.createElement("iframe"); f.src = fileUrl; f.title = "Preview"; box.appendChild(f); }
       else { const i = document.createElement("img"); i.src = fileUrl; i.alt = "Preview"; box.appendChild(i); }
-    } else { const p = document.createElement("p"); p.className = "media-note"; p.textContent = missingText; box.appendChild(p); }
+    } else {
+      const p = document.createElement("p"); p.className = "media-note"; p.textContent = missingText; box.appendChild(p);
+    }
     const input = document.createElement("input");
     input.type = "file"; input.id = "modal-local-input"; input.accept = accept; input.hidden = true;
     input.addEventListener("change", () => { if (input.files?.[0]) { onSelect(input.files[0]); input.value = ""; } });
@@ -365,72 +637,100 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderModal = () => {
     const A = DATA.ui[lang].archive;
-    modalPrev.textContent = A.prev; modalNext.textContent = A.next;
-    modalTabs.innerHTML = ""; modalBody.innerHTML = ""; modalActions.innerHTML = "";
-    let len = 1, certUrl = "";
+    modalPrev.textContent = A.prev;
+    modalNext.textContent = A.next;
+    modalTabs.innerHTML = "";
+    modalBody.innerHTML = "";
+    modalActions.innerHTML = "";
+    replayBodyAnim();
+
+    let len = 1;
+    let certUrl = "";
 
     const buildTabs = (tabs) => {
       if (!tabs.some((x) => x.id === modalTab)) modalTab = tabs[0].id;
       tabs.forEach((tb) => {
-        const b = document.createElement("button"); b.type = "button";
+        const b = document.createElement("button");
+        b.type = "button";
         b.className = `modal-tab-btn${modalTab === tb.id ? " is-active" : ""}`;
-        b.textContent = tb.label; b.addEventListener("click", () => { modalTab = tb.id; renderModal(); });
+        b.textContent = tb.label;
+        b.addEventListener("click", () => { modalTab = tb.id; renderModal(); });
         modalTabs.appendChild(b);
       });
     };
 
     if (modalMode === "exp") {
-      const item = DATA.experiences[modalIndex]; len = DATA.experiences.length;
+      const item = DATA.experiences[modalIndex];
+      len = DATA.experiences.length;
       modalCode.textContent = `${item.code} · 0${modalIndex + 1} / 0${len}`;
-      modalTitle.textContent = t(item.role); modalMeta.textContent = `${item.organization} · ${t(item.period)}`;
+      modalTitle.textContent = t(item.role);
+      modalMeta.textContent = `${item.organization} · ${t(item.period)}`;
       buildTabs([{ id: "summary", label: A.tabResp }, { id: "doc", label: A.tabDoc }, { id: "cert", label: A.tabCert }]);
       if (modalTab === "summary") modalBody.innerHTML = `<ul class="archive-list">${t(item.responsibilities).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
       else if (modalTab === "doc") modalBody.appendChild(makeMediaBox({ fileUrl: localDocPreviews[item.id]?.url || item.documentation.photo, isPdf: false, missingText: t(item.documentation.caption), accept: ".png,.jpg,.jpeg,.webp", onSelect: (f) => { localDocPreviews[item.id] = { url: URL.createObjectURL(f) }; renderExperiences(); renderModal(); } }));
       else {
-        const p = localCertPreviews[item.certificate.id]; certUrl = p?.url || item.certificate.file;
+        const p = localCertPreviews[item.certificate.id];
+        certUrl = p?.url || item.certificate.file;
         modalBody.appendChild(makeMediaBox({ fileUrl: certUrl, isPdf: p ? p.isPdf : certUrl.toLowerCase().endsWith(".pdf"), missingText: A.certMissing, accept: ".pdf,.png,.jpg,.jpeg,.webp", onSelect: (f) => { localCertPreviews[item.certificate.id] = { url: URL.createObjectURL(f), isPdf: f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf") }; renderModal(); } }));
       }
     } else if (modalMode === "org") {
-      const item = DATA.organisations[modalIndex]; len = DATA.organisations.length;
+      const item = DATA.organisations[modalIndex];
+      len = DATA.organisations.length;
       modalCode.textContent = `${item.code} · 0${modalIndex + 1} / 0${len}`;
-      modalTitle.textContent = t(item.role); modalMeta.textContent = `${item.organization} · ${t(item.period)} · ${item.location}`;
+      modalTitle.textContent = t(item.role);
+      modalMeta.textContent = `${item.organization} · ${t(item.period)} · ${item.location}`;
       buildTabs([{ id: "resp", label: A.tabResp }, { id: "prog", label: A.tabProg }, { id: "doc", label: A.tabDoc }, { id: "cert", label: A.tabCert }]);
       if (modalTab === "resp") modalBody.innerHTML = `<ul class="archive-list">${t(item.responsibilities).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
       else if (modalTab === "prog") modalBody.innerHTML = `<div class="archive-programs">${item.programs.map((p) => `<div class="program-item${p.partial ? " is-partial" : ""}"><strong>${esc(p.name)}</strong><p>${esc(t(p.detail))}</p></div>`).join("")}</div>`;
       else if (modalTab === "doc") modalBody.appendChild(makeMediaBox({ fileUrl: localDocPreviews[item.id]?.url || item.documentation.photo, isPdf: false, missingText: t(item.documentation.caption), accept: ".png,.jpg,.jpeg,.webp", onSelect: (f) => { localDocPreviews[item.id] = { url: URL.createObjectURL(f) }; renderOrganisations(); renderModal(); } }));
       else {
-        const p = localCertPreviews[item.certificate.id]; certUrl = p?.url || item.certificate.file;
+        const p = localCertPreviews[item.certificate.id];
+        certUrl = p?.url || item.certificate.file;
         modalBody.appendChild(makeMediaBox({ fileUrl: certUrl, isPdf: p ? p.isPdf : certUrl.toLowerCase().endsWith(".pdf"), missingText: A.certMissing, accept: ".pdf,.png,.jpg,.jpeg,.webp", onSelect: (f) => { localCertPreviews[item.certificate.id] = { url: URL.createObjectURL(f), isPdf: f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf") }; renderModal(); } }));
       }
     } else if (modalMode === "proj") {
-      const item = DATA.projects[modalIndex]; len = DATA.projects.length;
+      const item = DATA.projects[modalIndex];
+      len = DATA.projects.length;
       modalCode.textContent = `${item.code} · ${item.year}`;
-      modalTitle.textContent = item.title; modalMeta.textContent = `${item.venue} · ${t(item.metric)}`;
+      modalTitle.textContent = item.title;
+      modalMeta.textContent = `${item.venue} · ${t(item.metric)}`;
       buildTabs([{ id: "fields", label: A.tabSummary }, { id: "cert", label: A.tabCert }]);
       if (modalTab === "fields") {
         const keys = ["background", "data", "method", "results", "software", "role", "publication"];
         modalBody.innerHTML = `<dl class="archive-fields">${keys.map((k) => `<div class="archive-field-row"><dt>${esc(A.projLabels[k])}</dt><dd class="${item.archive[k].missing ? "is-missing" : ""}">${esc(t(item.archive[k]))}</dd></div>`).join("")}</dl>`;
       } else {
-        const p = localCertPreviews[item.certificate.id]; certUrl = p?.url || item.certificate.file;
+        const p = localCertPreviews[item.certificate.id];
+        certUrl = p?.url || item.certificate.file;
         modalBody.appendChild(makeMediaBox({ fileUrl: certUrl, isPdf: p ? p.isPdf : certUrl.toLowerCase().endsWith(".pdf"), missingText: A.certMissing, accept: ".pdf,.png,.jpg,.jpeg,.webp", onSelect: (f) => { localCertPreviews[item.certificate.id] = { url: URL.createObjectURL(f), isPdf: f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf") }; renderModal(); } }));
       }
     } else if (modalMode === "vault") {
-      const vault = getVault(); len = vault.length; const item = vault[modalIndex];
+      const vault = getVault();
+      len = vault.length;
+      const item = vault[modalIndex];
       modalCode.textContent = `${A.vaultTitle} · ${String(modalIndex + 1).padStart(2, "0")} / ${len}`;
-      modalTitle.textContent = item.title; modalMeta.textContent = `${item.org} · ${item.period}`;
-      const p = localCertPreviews[item.certId]; certUrl = p?.url || item.file;
+      modalTitle.textContent = item.title;
+      modalMeta.textContent = `${item.org} · ${item.period}`;
+      const p = localCertPreviews[item.certId];
+      certUrl = p?.url || item.file;
       modalBody.appendChild(makeMediaBox({ fileUrl: certUrl, isPdf: p ? p.isPdf : certUrl.toLowerCase().endsWith(".pdf"), missingText: A.certMissing, accept: ".pdf,.png,.jpg,.jpeg,.webp", onSelect: (f) => { localCertPreviews[item.certId] = { url: URL.createObjectURL(f), isPdf: f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf") }; renderModal(); } }));
     }
 
-    modalPrev.hidden = len <= 1; modalNext.hidden = len <= 1;
-    if (certUrl) {
-      const a = document.createElement("a"); a.href = certUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; a.download = ""; a.className = "open-file-link"; a.textContent = A.openFile; modalActions.appendChild(a);
-    }
+    modalPrev.disabled = len <= 1;
+    modalNext.disabled = len <= 1;
+    if (certUrl) modalActions.innerHTML = `<a href="${esc(certUrl)}" target="_blank" rel="noopener noreferrer" class="modal-nav-btn">${esc(A.openFile)}</a>`;
   };
 
   const openModal = (mode, idx = 0) => {
-    modalMode = mode; modalIndex = idx; modalTab = mode === "org" ? "resp" : mode === "proj" ? "fields" : "summary";
-    renderModal(); modal.hidden = false; document.body.classList.add("modal-open"); modalClose.focus();
+    modalMode = mode;
+    modalIndex = idx;
+    modalTab = mode === "org" ? "resp" : mode === "proj" ? "fields" : "summary";
+    modalDialog.style.animation = "none";
+    void modalDialog.offsetWidth;
+    modalDialog.style.animation = "";
+    renderModal();
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modalClose.focus();
   };
   const closeModal = () => { modal.hidden = true; document.body.classList.remove("modal-open"); };
   const stepModal = (dir) => {
@@ -451,12 +751,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowRight") stepModal(1);
   });
 
-  // Interactive X-bar Control Chart (Klein Blue / Charcoal / Cream)
+  // Interactive X-bar Control Chart + Linked Research Vinyl Speed
   const xbarSvg = document.getElementById("xbar-svg");
   const sigmaSlider = document.getElementById("sigma-slider");
   const sigmaReadout = document.getElementById("sigma-readout");
   const simOocBadge = document.getElementById("sim-ooc-badge");
   const simInspector = document.getElementById("sim-inspector");
+  const resVinyl = document.getElementById("res-vinyl-btn");
+  const resVinylRpm = document.getElementById("res-vinyl-rpm");
+  const resVinylMode = document.getElementById("res-vinyl-mode");
 
   const renderInspector = (pt) => {
     const R = DATA.ui[lang].research;
@@ -473,30 +776,47 @@ document.addEventListener("DOMContentLoaded", () => {
     const mapX = (i) => pL + padX + (i / (pts.length - 1)) * (plotW - padX * 2);
     const mapY = (z) => pT + ((zMax - z) / (zMax * 2)) * plotH;
 
+    // Sync research vinyl spin speed to selected scenario
+    resVinyl.classList.remove("speed-shift", "speed-volatile");
+    if (activeScenario === "shift") {
+      resVinyl.classList.add("speed-shift");
+      resVinylRpm.textContent = "45";
+      resVinylMode.textContent = "SHIFT";
+    } else if (activeScenario === "volatile") {
+      resVinyl.classList.add("speed-volatile");
+      resVinylRpm.textContent = "78";
+      resVinylMode.textContent = "VOLATILE";
+    } else {
+      resVinylRpm.textContent = "33";
+      resVinylMode.textContent = "STABLE";
+    }
+
     xbarSvg.innerHTML = "";
     const yUcl = mapY(sigmaLimit), yLcl = mapY(-sigmaLimit), yCl = mapY(0);
 
-    xbarSvg.appendChild(svgEl("rect", { x: pL, y: yUcl, width: plotW, height: yLcl - yUcl, fill: "rgba(43,80,170,0.22)" }));
-    xbarSvg.appendChild(svgEl("rect", { x: pL, y: pT, width: plotW, height: plotH, fill: "none", stroke: "rgba(232,229,220,0.24)", "stroke-width": 1 }));
-    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yUcl, x2: pL + plotW, y2: yUcl, stroke: "#8AB0FF", "stroke-width": 1.3, "stroke-dasharray": "5 4" }));
-    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yUcl + 4, "text-anchor": "end", fill: "#8AB0FF", "font-family": "IBM Plex Mono, monospace", "font-size": 12, "font-weight": 600 }, "UCL"));
-    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yCl, x2: pL + plotW, y2: yCl, stroke: "#E8E5DC", "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.5 }));
-    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yCl + 4, "text-anchor": "end", fill: "#E8E5DC", "font-family": "IBM Plex Mono, monospace", "font-size": 12, opacity: 0.78 }, "CL"));
-    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yLcl, x2: pL + plotW, y2: yLcl, stroke: "#8AB0FF", "stroke-width": 1.3, "stroke-dasharray": "5 4" }));
-    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yLcl + 4, "text-anchor": "end", fill: "#8AB0FF", "font-family": "IBM Plex Mono, monospace", "font-size": 12, "font-weight": 600 }, "LCL"));
-    xbarSvg.appendChild(svgEl("polyline", { fill: "none", stroke: "#E8E5DC", "stroke-width": 2.1, "stroke-linejoin": "round", points: pts.map((pt, i) => `${mapX(i).toFixed(1)},${mapY(pt.z).toFixed(1)}`).join(" ") }));
+    xbarSvg.appendChild(svgEl("rect", { x: pL, y: yUcl, width: plotW, height: yLcl - yUcl, fill: "rgba(72,89,168,0.28)" }));
+    xbarSvg.appendChild(svgEl("rect", { x: pL, y: pT, width: plotW, height: plotH, fill: "none", stroke: "rgba(244,241,234,0.28)", "stroke-width": 1.2 }));
+    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yUcl, x2: pL + plotW, y2: yUcl, stroke: "#F4B63E", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yUcl + 4, "text-anchor": "end", fill: "#F4B63E", "font-family": "IBM Plex Mono, monospace", "font-size": 12, "font-weight": 700 }, "UCL"));
+    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yCl, x2: pL + plotW, y2: yCl, stroke: "#F4F1EA", "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.55 }));
+    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yCl + 4, "text-anchor": "end", fill: "#F4F1EA", "font-family": "IBM Plex Mono, monospace", "font-size": 12, opacity: 0.85 }, "CL"));
+    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yLcl, x2: pL + plotW, y2: yLcl, stroke: "#F4B63E", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yLcl + 4, "text-anchor": "end", fill: "#F4B63E", "font-family": "IBM Plex Mono, monospace", "font-size": 12, "font-weight": 700 }, "LCL"));
+    xbarSvg.appendChild(svgEl("polyline", { fill: "none", stroke: "#F4F1EA", "stroke-width": 2.4, "stroke-linejoin": "round", points: pts.map((pt, i) => `${mapX(i).toFixed(1)},${mapY(pt.z).toFixed(1)}`).join(" ") }));
 
     let ooc = 0;
     pts.forEach((pt, i) => {
-      const isOoc = Math.abs(pt.z) > sigmaLimit; if (isOoc) ooc++;
+      const isOoc = Math.abs(pt.z) > sigmaLimit;
+      if (isOoc) ooc++;
       const cx = mapX(i), cy = mapY(pt.z);
-      if (isOoc) xbarSvg.appendChild(svgEl("circle", { cx, cy, r: 9.5, fill: "rgba(138,176,255,0.22)", stroke: "#8AB0FF", "stroke-width": 1.2 }));
-      const c = svgEl("circle", { cx, cy, r: selectedPointIdx === i ? 6.2 : 4.5, fill: isOoc ? "#8AB0FF" : "#1E1F21", stroke: isOoc ? "#8AB0FF" : "#E8E5DC", "stroke-width": selectedPointIdx === i ? 2.6 : 1.8, class: "xbar-pt", tabindex: 0, role: "button", "aria-label": `${pt.period}: Z = ${pt.z.toFixed(2)}` });
+      if (isOoc) xbarSvg.appendChild(svgEl("circle", { cx, cy, r: 9.5, fill: "rgba(236,106,59,0.28)", stroke: "#EC6A3B", "stroke-width": 1.4, class: "ooc-ring" }));
+      const c = svgEl("circle", { cx, cy, r: selectedPointIdx === i ? 6.5 : 4.8, fill: isOoc ? "#EC6A3B" : "#141414", stroke: isOoc ? "#F4B63E" : "#F4F1EA", "stroke-width": selectedPointIdx === i ? 2.6 : 2, class: "xbar-pt", tabindex: 0, role: "button", "aria-label": `${pt.period}: Z = ${pt.z.toFixed(2)}` });
       const pick = () => { selectedPointIdx = i; renderXbar(); };
-      c.addEventListener("click", pick); c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      c.addEventListener("click", pick);
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
       xbarSvg.appendChild(c);
-      if (i === 0 || i === 3 || i === 6 || i === 9 || i === pts.length - 1) {
-        xbarSvg.appendChild(svgEl("text", { x: cx, y: H - 10, "text-anchor": i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle", fill: "#E8E5DC", "font-family": "IBM Plex Mono, monospace", "font-size": 11, opacity: 0.85 }, pt.period));
+      if (i === 0 || i === 4 || i === 8 || i === pts.length - 1) {
+        xbarSvg.appendChild(svgEl("text", { x: cx, y: H - 10, "text-anchor": i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle", fill: "#F4F1EA", "font-family": "IBM Plex Mono, monospace", "font-size": 11, opacity: 0.88 }, pt.period));
       }
     });
 
@@ -507,8 +827,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".sim-tab").forEach((tab) =>
     tab.addEventListener("click", () => {
-      activeScenario = tab.getAttribute("data-scenario"); selectedPointIdx = null;
-      document.querySelectorAll(".sim-tab").forEach((tb) => { const a = tb === tab; tb.classList.toggle("is-active", a); tb.setAttribute("aria-selected", String(a)); });
+      activeScenario = tab.getAttribute("data-scenario");
+      selectedPointIdx = null;
+      document.querySelectorAll(".sim-tab").forEach((tb) => {
+        const a = tb === tab;
+        tb.classList.toggle("is-active", a);
+        tb.setAttribute("aria-selected", String(a));
+      });
       renderXbar();
     })
   );
@@ -516,9 +841,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderAll = () => {
     document.documentElement.lang = lang;
-    renderUiText(); renderMetrics(); renderProfile(); renderEducation();
-    renderExperiences(); renderOrganisations(); renderProjects();
-    renderSkills(); renderContact(); renderXbar();
+    renderUiText();
+    renderMetrics();
+    renderProfile();
+    renderEducation();
+    renderExperiences();
+    renderOrganisations();
+    renderProjects();
+    renderSkills();
+    renderContact();
+    renderXbar();
     if (!modal.hidden) renderModal();
   };
 
@@ -527,13 +859,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const next = btn.getAttribute("data-lang");
       if (next === lang) return;
       lang = next;
-      document.querySelectorAll(".lang-btn").forEach((b) => { const a = b.getAttribute("data-lang") === lang; b.classList.toggle("is-active", a); b.setAttribute("aria-pressed", String(a)); });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        const a = b.getAttribute("data-lang") === lang;
+        b.classList.toggle("is-active", a);
+        b.setAttribute("aria-pressed", String(a));
+      });
       renderAll();
       showToast(lang === "id" ? "Bahasa: Indonesia" : "Language: English");
     })
   );
 
-  // Mobile nav
+  // Mobile Menu
   const menuBtn = document.getElementById("menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
   menuBtn.addEventListener("click", () => {
@@ -541,14 +877,20 @@ document.addEventListener("DOMContentLoaded", () => {
     menuBtn.setAttribute("aria-expanded", String(!exp));
     mobileMenu.hidden = exp;
   });
-  mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-    menuBtn.setAttribute("aria-expanded", "false"); mobileMenu.hidden = true;
-  }));
+  mobileMenu.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      menuBtn.setAttribute("aria-expanded", "false");
+      mobileMenu.hidden = true;
+    })
+  );
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 1020) { menuBtn.setAttribute("aria-expanded", "false"); mobileMenu.hidden = true; }
+    if (window.innerWidth > 1020) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      mobileMenu.hidden = true;
+    }
   });
 
-  // Scroll progress
+  // Scroll Progress
   const progressBar = document.getElementById("scroll-progress-bar");
   const onScroll = () => {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -561,27 +903,38 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   } else {
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
-    }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            obs.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+    );
     revealEls.forEach((el) => io.observe(el));
   }
 
   const navLinks = document.querySelectorAll("#nav-links a");
   const sections = Array.from(navLinks).map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window) {
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          const id = e.target.getAttribute("id");
-          navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
-        }
-      });
-    }, { rootMargin: "-38% 0px -52% 0px", threshold: 0 });
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute("id");
+            navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
     sections.forEach((s) => spy.observe(s));
   }
 
   applyPhotos();
   renderAll();
   onScroll();
-});
+})();

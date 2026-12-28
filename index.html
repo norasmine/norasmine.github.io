@@ -3,31 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naura Jasmine Doelah — Statistics Portfolio</title>
-  <meta name="description" content="Klein Blue retro avant-garde editorial portfolio of Naura Jasmine Doelah, Statistics student at Universitas Padjadjaran." />
-  <meta property="og:title" content="Naura Jasmine Doelah — Portfolio" />
-  <meta property="og:description" content="Statistics student at Universitas Padjadjaran — data, research, and leadership." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/rupiah-research.jpg" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232B50AA'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%23E8E5DC'%3ENJ%3C/text%3E%3C/svg%3E" />
+  <title>Naura Jasmine Doelah — Portfolio Issue · Vol. 1 No. 1</title>
+  <meta name="description" content="Interactive editorial magazine portfolio of Naura Jasmine Doelah, Statistics student at Universitas Padjadjaran." />
 
-  <!-- Swiss Retro Avant-Garde Grotesk Typography -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://norasmine.github.io/" />
+  <meta property="og:title" content="Naura Jasmine Doelah — Portfolio Vol. 1" />
+  <meta property="og:description" content="Statistics, student leadership, research, and interactive X̄ control chart lab — styled as a living editorial magazine." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23EC6A3B'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23F4B63E'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23141414'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
-  <!-- Subtle analog print grain -->
-  <div class="print-grain" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Minimalist Brochure Top Bar -->
+  <!-- Top Editorial Masthead Bar -->
   <header class="site-header" id="site-header">
-    <div class="nav-inner">
-      <a href="#sampul" class="brand-mark">NJ / PORTFOLIO</a>
+    <div class="container header-inner">
+      <a href="#sampul" class="brand-mark" aria-label="Naura Jasmine Doelah home">
+        <span class="mini-disc" aria-hidden="true"></span>
+        <span>NAURA<span class="brand-sep">/</span>VOL.01</span>
+      </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#daftar-isi" id="nav-toc-link">Index</a>
         <a href="#profil" data-ui="nav.profile">About</a>
         <a href="#pendidikan" data-ui="nav.education">Education</a>
         <a href="#pengalaman" data-ui="nav.experience">Work</a>
@@ -37,27 +41,28 @@
         <a href="#kontak" data-ui="nav.contact">Contact</a>
       </nav>
 
-      <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn is-active" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" id="lang-id" data-lang="id" aria-pressed="false">ID</button>
         </div>
-
-        <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="nav-cv-btn" target="_blank" rel="noopener noreferrer" download data-ui="nav.cv">CV PDF</a>
-
+        <a href="assets/Naura_Jasmine_Doelah_CV.pdf" target="_blank" rel="noopener noreferrer" download class="nav-cv-btn" data-ui="nav.cv">Download CV</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
       </div>
     </div>
 
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#profil" data-ui="nav.profile">About</a>
-      <a href="#pendidikan" data-ui="nav.education">Education</a>
-      <a href="#pengalaman" data-ui="nav.experience">Work</a>
-      <a href="#organisasi" data-ui="nav.leadership">Leadership</a>
-      <a href="#riset" data-ui="nav.research">Research</a>
-      <a href="#keahlian" data-ui="nav.skills">Skills</a>
-      <a href="#kontak" data-ui="nav.contact">Contact</a>
-      <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="mobile-cv" target="_blank" rel="noopener noreferrer" download data-ui="nav.cv">Download CV</a>
+      <div class="container mobile-menu-inner">
+        <a href="#daftar-isi" id="mob-toc-link">Index</a>
+        <a href="#profil" data-ui="nav.profile">About</a>
+        <a href="#pendidikan" data-ui="nav.education">Education</a>
+        <a href="#pengalaman" data-ui="nav.experience">Work</a>
+        <a href="#organisasi" data-ui="nav.leadership">Leadership</a>
+        <a href="#riset" data-ui="nav.research">Research</a>
+        <a href="#keahlian" data-ui="nav.skills">Skills</a>
+        <a href="#kontak" data-ui="nav.contact">Contact</a>
+        <a href="assets/Naura_Jasmine_Doelah_CV.pdf" target="_blank" rel="noopener noreferrer" download class="mobile-cv-link" data-ui="nav.cv">Download CV</a>
+      </div>
     </div>
 
     <div class="progress-track" aria-hidden="true">
@@ -66,318 +71,465 @@
   </header>
 
   <main>
-    <!-- SLIDE 01 · KLEIN BLUE COVER ("DATA & LEADERSHIP / PORTFOLIO") -->
-    <section class="slide slide-blue hero-slide" id="sampul" aria-labelledby="hero-title">
-      <div class="container slide-frame">
-        <div class="slide-topbar">
-          <div class="meta-pair">
-            <span class="meta-k">EDITION:</span>
-            <span class="meta-v">2026</span>
-          </div>
-          <div class="meta-pair right">
-            <span class="meta-k">PREPARED BY:</span>
-            <span class="meta-v">NAURA JASMINE DOELAH</span>
-          </div>
-        </div>
+    <!-- ================================================================
+         COVER SPREAD · "ANALOG" INK BLACK + VINYL RECORD + STRIPED BAR
+         ================================================================ -->
+    <section class="spread spread-cover" id="sampul" aria-labelledby="cover-title">
+      <div class="container spread-shell cover-shell">
+        <div class="cover-spread">
+          <!-- Left Cover Flap: Dictionary Definition + Barcode -->
+          <div class="cover-left">
+            <div class="cover-top-tag">
+              <span>ISSUE 01</span>
+              <span>UNPAD &middot; ID</span>
+            </div>
 
-        <div class="hero-headline-wrap">
-          <h1 id="hero-title" class="display-xl hero-title">
-            <span id="hero-line-1">STATISTICS</span>
-            <span id="hero-line-2">PORTFOLIO</span>
-          </h1>
-        </div>
+            <div class="dict-block">
+              <p class="dict-word" id="cover-dict-word">stat&middot;is&middot;tics</p>
+              <p class="dict-pron">/stəˈtɪs.tɪks/ &middot; <em>noun</em></p>
+              <p class="dict-def" id="cover-dict-def">
+                the craft of collecting, analyzing, and interpreting data &mdash; turning raw numbers into clear decisions and human stories.
+              </p>
+            </div>
 
-        <div class="hero-stage">
-          <!-- Left bracketed micro-copy block (reference slide 1) -->
-          <div class="bracket-box hero-left-box">
-            <p class="micro-copy" data-ui="hero.subtitle">
-              Third-year Statistics student at Universitas Padjadjaran &mdash; turning data into clear insights, leading teams with structure, and building thoughtful decisions.
-            </p>
-            <div class="micro-brand">
-              <span>BASE: BOGOR, ID</span>
-              <span>UNPAD &middot; 2024&ndash;2028</span>
+            <div class="cover-left-foot">
+              <div class="barcode" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="cover-code">NJ &mdash; 2024&ndash;2028</span>
             </div>
           </div>
 
-          <!-- Center circular monochrome focal visual / drop-in portrait wheel -->
-          <div class="hero-wheel-wrap">
-            <div class="hero-wheel" id="hero-wheel">
-              <!-- Radial avant-garde statistical distribution wheel SVG (echoes reference center wheel!) -->
-              <svg viewBox="0 0 280 280" class="wheel-svg" id="hero-photo-placeholder" aria-hidden="true">
-                <circle cx="140" cy="140" r="134" fill="#1E1F21" stroke="#E8E5DC" stroke-width="6" />
-                <circle cx="140" cy="140" r="118" fill="none" stroke="#E8E5DC" stroke-width="1.5" stroke-dasharray="3 5" />
-                <!-- Fine radial statistical spokes -->
-                <g stroke="#E8E5DC" stroke-width="0.9" stroke-opacity="0.72" id="wheel-spokes"></g>
-                <circle cx="140" cy="140" r="46" fill="#2B50AA" stroke="#E8E5DC" stroke-width="2" />
-                <text x="140" y="138" text-anchor="middle" fill="#E8E5DC" font-family="Inter, sans-serif" font-weight="900" font-size="28" letter-spacing="-1">NJ</text>
-                <text x="140" y="156" text-anchor="middle" fill="#E8E5DC" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.2">PORTRAIT SLOT</text>
-              </svg>
-              <img id="hero-photo-img" alt="Naura Jasmine Doelah portrait" class="hero-circle-img" hidden />
-            </div>
-          </div>
+          <div class="spine-crease" aria-hidden="true"></div>
 
-          <!-- Right micro-copy + CTAs + vertical (01) -->
-          <div class="hero-right-col">
-            <p class="micro-copy right-align" id="hero-right-note">
-              FROM RAW DATA TO DEFINED DECISIONS.
-            </p>
-            <div class="hero-cta-stack">
-              <a href="#pengalaman" class="btn-cream" data-ui="hero.ctaArchive">EXPLORE WORK</a>
-              <button type="button" class="btn-line-cream" id="hero-vault-btn" data-ui="hero.ctaVault">CERTIFICATE VAULT</button>
-              <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="btn-inline-cream" target="_blank" rel="noopener noreferrer" download>
-                <span data-ui="hero.ctaCv">CV PDF</span> &darr;
-              </a>
+          <!-- Right Cover: Stacked Masthead + Peeking Spinning Vinyl -->
+          <div class="cover-right">
+            <div class="cover-meta-line">
+              <span>VOL. 1</span>
+              <span class="meta-pipe">|</span>
+              <span>NO. 1</span>
+              <span class="meta-pipe">|</span>
+              <span>2026</span>
             </div>
-            <span class="side-num">(01)</span>
+
+            <div class="cover-title-stage">
+              <!-- Peeking Interactive Vinyl Record -->
+              <button type="button" class="vinyl-disc cover-vinyl is-spinning" data-spin-toggle aria-label="Toggle spinning vinyl record" title="Click to spin / pause">
+                <span class="vinyl-grooves" aria-hidden="true"></span>
+                <span class="vinyl-sheen" aria-hidden="true"></span>
+                <span class="vinyl-label label-orange">
+                  <span class="vl-top">SIDE A</span>
+                  <span class="vl-mid">NJ&middot;26</span>
+                  <span class="vl-bot">33 RPM</span>
+                </span>
+                <span class="vinyl-hole" aria-hidden="true"></span>
+              </button>
+
+              <h1 id="cover-title" class="cover-title">
+                <span class="ct-top" id="hero-line-1">PORTO</span>
+                <span class="ct-bot" id="hero-line-2">FOLIO</span>
+              </h1>
+            </div>
+
+            <p class="cover-tagline" id="hero-tagline">NAURA JASMINE DOELAH &mdash; A RETURN TO CLEAR DATA</p>
+
+            <div class="cover-actions">
+              <a href="#organisasi" class="mag-btn btn-mustard" data-ui="hero.ctaArchive">Explore Work</a>
+              <button type="button" class="mag-btn btn-cream-outline" id="hero-vault-btn" data-ui="hero.ctaVault">Certificate Vault</button>
+              <a href="assets/Naura_Jasmine_Doelah_CV.pdf" target="_blank" rel="noopener noreferrer" download class="mag-btn btn-orange" data-ui="hero.ctaCv">CV PDF</a>
+            </div>
           </div>
         </div>
 
+        <!-- Signature Multi-Color Stripe Band from ANALOG Cover -->
+        <div class="color-stripe-bar" aria-hidden="true">
+          <span style="background: var(--green);"></span>
+          <span style="background: var(--cobalt);"></span>
+          <span style="background: var(--mustard);"></span>
+          <span style="background: var(--orange);"></span>
+          <span style="background: var(--rust);"></span>
+          <span style="background: var(--paper);"></span>
+          <span style="background: var(--ink);"></span>
+          <span style="background: var(--green);"></span>
+          <span style="background: var(--cobalt);"></span>
+          <span style="background: var(--mustard);"></span>
+          <span style="background: var(--orange);"></span>
+        </div>
+
+        <!-- Verified CV Metrics Strip -->
         <dl class="hero-metrics" id="hero-metrics" aria-label="CV Key Highlights"></dl>
       </div>
     </section>
 
-    <!-- SLIDE 02 · CHARCOAL — "WHO I AM" (reference slide 2) -->
-    <section class="slide slide-dark" id="profil" aria-labelledby="profile-heading">
-      <div class="container slide-frame">
-        <div class="who-layout reveal">
-          <div class="who-main">
-            <div class="bracket-box wide-bracket">
-              <p class="summary-caps" id="profile-summary"></p>
+    <!-- Animated Editorial Ticker Tape -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>STATISTICS &bull; UNPAD</span>
+        <span class="tk-dot">&#10022;</span>
+        <span>DATA &amp; QUALITY CONTROL</span>
+        <span class="tk-dot">&#10022;</span>
+        <span>STUDENT LEADERSHIP</span>
+        <span class="tk-dot">&#10022;</span>
+        <span>VOL. 1 &middot; NO. 1 &middot; 2026</span>
+        <span class="tk-dot">&#10022;</span>
+        <span><span class="xbar-sym">X</span> CONTROL CHART LAB</span>
+        <span class="tk-dot">&#10022;</span>
+        <span>STATISTICS &bull; UNPAD</span>
+        <span class="tk-dot">&#10022;</span>
+        <span>DATA &amp; QUALITY CONTROL</span>
+        <span class="tk-dot">&#10022;</span>
+        <span>STUDENT LEADERSHIP</span>
+        <span class="tk-dot">&#10022;</span>
+        <span>VOL. 1 &middot; NO. 1 &middot; 2026</span>
+        <span class="tk-dot">&#10022;</span>
+        <span><span class="xbar-sym">X</span> CONTROL CHART LAB</span>
+        <span class="tk-dot">&#10022;</span>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SPREAD 02–03 · TABLE OF CONTENTS (Paper Cream Color-Block Tiles)
+         ================================================================ -->
+    <section class="spread spread-paper" id="daftar-isi" aria-labelledby="toc-heading">
+      <div class="container spread-shell">
+        <div class="toc-masthead reveal">
+          <h2 id="toc-heading" class="display-chunky toc-title">
+            <span id="toc-l1">TABLE OF</span>
+            <span id="toc-l2">CONTENTS</span>
+          </h2>
+          <p class="toc-hint" id="toc-hint">Pick a chapter to jump inside &mdash; every card pops up.</p>
+        </div>
+
+        <div class="toc-grid reveal" id="toc-grid">
+          <a href="#profil" class="toc-tile tile-rust">
+            <span class="toc-num">01</span>
+            <div class="toc-copy">
+              <strong id="toc-c1-t">The Case for Data</strong>
+              <span id="toc-c1-s">Background, CV summary &amp; portrait slot</span>
+            </div>
+            <span class="toc-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a href="#pendidikan" class="toc-tile tile-green">
+            <span class="toc-num">04</span>
+            <div class="toc-copy">
+              <strong id="toc-c2-t">Education &amp; Coursework</strong>
+              <span id="toc-c2-s">Universitas Padjadjaran &middot; Slide deck</span>
+            </div>
+            <span class="toc-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a href="#pengalaman" class="toc-tile tile-ink">
+            <span class="toc-num">06</span>
+            <div class="toc-copy">
+              <strong id="toc-c3-t">Work &amp; Field Experience</strong>
+              <span id="toc-c3-s">SQL Lab Assistant &amp; RSHS field survey</span>
+            </div>
+            <span class="toc-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a href="#organisasi" class="toc-tile tile-orange">
+            <span class="toc-num">08</span>
+            <div class="toc-copy">
+              <strong id="toc-c4-t">Leadership &amp; Organisations</strong>
+              <span id="toc-c4-s">7-slide magazine carousel &amp; Certificate Vault</span>
+            </div>
+            <span class="toc-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a href="#riset" class="toc-tile tile-cobalt">
+            <span class="toc-num">14</span>
+            <div class="toc-copy">
+              <strong id="toc-c5-t">Research &amp; <span class="xbar-sym">X</span> Turntable</strong>
+              <span id="toc-c5-s">155 global currencies &amp; interactive simulator</span>
+            </div>
+            <span class="toc-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a href="#keahlian" class="toc-tile tile-mustard">
+            <span class="toc-num">16</span>
+            <div class="toc-copy">
+              <strong id="toc-c6-t">Skills &amp; Back Cover Contact</strong>
+              <span id="toc-c6-s">CV evidence matrix &amp; turntable contact</span>
+            </div>
+            <span class="toc-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+
+        <div class="page-folios">
+          <span>02</span>
+          <span class="folio-label" id="toc-folio-mid">ANALOG PORTFOLIO ISSUE</span>
+          <span>03</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SPREAD 01 · PROFILE ("THE CASE FOR THE REAL" — Ink Black + Rust)
+         ================================================================ -->
+    <section class="spread spread-editorial" id="profil" aria-labelledby="profile-heading">
+      <div class="container spread-shell dual-spread">
+        <!-- Left Page: Ink Black + Spinning Iridescent CD + Empty Photo Slot -->
+        <div class="dual-page page-ink reveal">
+          <p class="page-eyebrow" id="prof-question">What turns raw numbers into clarity?</p>
+
+          <div class="profile-visual-stage">
+            <div class="who-photo-card" id="profile-photo-frame">
+              <img id="profile-photo-img" alt="Naura Jasmine Doelah portrait" class="who-photo-img" hidden />
+              <div class="who-photo-ph" id="profile-photo-placeholder">
+                <span class="ph-badge">PHOTO SLOT</span>
+                <span class="ph-initials">NJ</span>
+                <span class="ph-note" data-ui="hero.photoLabel">Portrait slot &middot; add later</span>
+              </div>
             </div>
 
-            <div class="who-meta-row">
-              <div class="meta-pair">
-                <span class="meta-k">CAMPUS:</span>
-                <span class="meta-v">UNIVERSITAS PADJADJARAN</span>
-              </div>
-              <div class="meta-pair">
-                <span class="meta-k">LOCATION:</span>
-                <span class="meta-v">BOGOR, WEST JAVA, INDONESIA</span>
-              </div>
-            </div>
-
-            <!-- Dossier data rows + sleek portrait slot -->
-            <div class="who-bottom-grid">
-              <div class="who-photo-box">
-                <img id="profile-photo-img" alt="Naura Jasmine Doelah headshot" class="bw-photo who-img" hidden />
-                <div class="who-ph" id="profile-photo-placeholder">
-                  <svg viewBox="0 0 180 110" class="retro-glyph" aria-hidden="true">
-                    <!-- Avant-garde abstract statistical figure in Cream -->
-                    <rect x="22" y="54" width="22" height="44" fill="#E8E5DC" />
-                    <rect x="54" y="32" width="22" height="66" fill="#E8E5DC" />
-                    <rect x="86" y="16" width="22" height="82" fill="#2B50AA" />
-                    <rect x="118" y="42" width="22" height="56" fill="#E8E5DC" />
-                    <circle cx="97" cy="10" r="6" fill="#E8E5DC" />
-                    <line x1="12" y1="98" x2="168" y2="98" stroke="#E8E5DC" stroke-width="2" />
-                  </svg>
-                  <span class="ph-micro">PROFILE PHOTO SLOT &middot; assets/profile-formal.jpg</span>
-                </div>
-              </div>
-
-              <dl class="dossier-grid" id="profile-table"></dl>
-            </div>
-
-            <div class="who-links" id="about-links"></div>
+            <!-- Iridescent Spinning CD Disc -->
+            <button type="button" class="cd-disc is-spinning" data-spin-toggle aria-label="Toggle spinning CD disc" title="Click to spin / pause">
+              <span class="cd-ring" aria-hidden="true"></span>
+              <span class="cd-center" aria-hidden="true">
+                <span>DATA</span>
+              </span>
+            </button>
           </div>
 
-          <div class="who-side">
-            <h2 id="profile-heading" class="display-xl stacked-right">
-              <span id="who-l1">WHO</span>
-              <span id="who-l2">I</span>
-              <span id="who-l3">AM</span>
+          <div class="who-links" id="about-links"></div>
+          <span class="folio-corner light">01A</span>
+        </div>
+
+        <div class="spine-crease light-spine" aria-hidden="true"></div>
+
+        <!-- Right Page: Rust Brown Editorial Letter -->
+        <div class="dual-page page-rust reveal">
+          <div class="rust-head">
+            <span class="pill-tag mustard-pill" data-ui="sections.profile.label">MEET THE PERSON</span>
+            <h2 id="profile-heading" class="display-chunky rust-title">
+              <span id="who-l1">THE CASE</span>
+              <span id="who-l2">FOR DATA</span>
             </h2>
-            <span class="side-num">(02)</span>
+          </div>
+
+          <p class="editorial-cols" id="profile-summary"></p>
+
+          <dl class="dossier-grid" id="profile-table"></dl>
+
+          <div class="rust-signoff">
+            <span class="sign-italic">Naura Jasmine</span>
+            <span class="folio-corner light">01</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 03 · WARM CREAM — "EDUCATION" + 4x2 Retro Checkerboard Poster Grid (reference slide 3 MOODBOARD!) -->
-    <section class="slide slide-cream" id="pendidikan" aria-labelledby="education-heading">
-      <div class="container slide-frame">
-        <!-- 4x2 Avant-Garde Checkerboard Grid -->
-        <div class="checker-grid reveal" aria-label="Academic focus visual board">
-          <div class="checker-cell cell-photo">
-            <img src="assets/statistics-desk.jpg" alt="Statistics study workspace" class="bw-photo" />
-          </div>
-          <div class="checker-cell cell-blue">
-            <!-- Normal Distribution Sunburst Glyph -->
-            <svg viewBox="0 0 120 120" class="checker-svg" aria-hidden="true">
-              <path d="M12 88 C32 88, 42 74, 49 48 C54 30, 57 22, 60 22 C63 22, 66 30, 71 48 C78 74, 88 88, 108 88 Z" fill="#1E1F21" />
-              <line x1="12" y1="92" x2="108" y2="92" stroke="#1E1F21" stroke-width="3" />
-              <circle cx="60" cy="22" r="5" fill="#E8E5DC" />
-            </svg>
-            <span class="checker-tag">MODELING</span>
-          </div>
-          <div class="checker-cell cell-cream-tile">
-            <!-- Geometric Node Glyph -->
-            <svg viewBox="0 0 120 120" class="checker-svg" aria-hidden="true">
-              <g stroke="#1E1F21" stroke-width="4" stroke-linecap="square" fill="none">
-                <path d="M22 92 L48 66 L72 78 L98 28" />
-                <line x1="18" y1="100" x2="102" y2="100" />
-                <line x1="18" y1="20" x2="18" y2="100" />
-              </g>
-              <circle cx="48" cy="66" r="6" fill="#2B50AA" />
-              <circle cx="72" cy="78" r="6" fill="#1E1F21" />
-              <circle cx="98" cy="28" r="6" fill="#2B50AA" />
-            </svg>
-            <span class="checker-tag dark">TIME SERIES</span>
-          </div>
-          <div class="checker-cell cell-dark">
-            <span class="checker-big-num">SQL</span>
-            <span class="checker-tag light">DATABASE LAB</span>
+    <!-- ================================================================
+         SPREAD 04–05 · EDUCATION (Kelly Green Swoosh + Coursework Slider!)
+         ================================================================ -->
+    <section class="spread spread-green" id="pendidikan" aria-labelledby="education-heading">
+      <div class="container spread-shell">
+        <div class="edu-top-grid reveal">
+          <div class="edu-photo-stack">
+            <figure class="mag-photo-frame">
+              <img src="assets/statistics-desk.jpg" alt="Statistics study desk and notes" class="mag-photo" />
+              <figcaption class="mag-caption" data-ui="eduLabels.figCaption">FIG. 01 &mdash; Quantitative foundation and statistical analysis notes.</figcaption>
+            </figure>
+
+            <!-- Rotating Campus Vinyl Badge -->
+            <button type="button" class="vinyl-badge is-spinning" data-spin-toggle aria-label="Toggle spinning campus badge" title="Click to spin / pause">
+              <span class="vb-inner">
+                <span>UNPAD</span>
+                <strong>&rsquo;28</strong>
+                <span>STAT</span>
+              </span>
+            </button>
           </div>
 
-          <div class="checker-cell cell-dark">
-            <span class="checker-big-num">R</span>
-            <span class="checker-tag light">QUALITY CONTROL</span>
-          </div>
-          <div class="checker-cell cell-cream-tile">
-            <svg viewBox="0 0 120 120" class="checker-svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="38" fill="none" stroke="#1E1F21" stroke-width="4" />
-              <circle cx="60" cy="60" r="22" fill="none" stroke="#2B50AA" stroke-width="4" />
-              <circle cx="60" cy="60" r="7" fill="#1E1F21" />
-            </svg>
-            <span class="checker-tag dark">SPATIAL</span>
-          </div>
-          <div class="checker-cell cell-photo">
-            <img src="assets/rupiah-research.jpg" alt="Statistical line chart journal sheet" class="bw-photo" />
-          </div>
-          <div class="checker-cell cell-blue">
-            <svg viewBox="0 0 120 120" class="checker-svg" aria-hidden="true">
-              <path d="M15 62 C30 22, 46 98, 62 52 C78 14, 92 88, 106 48" fill="none" stroke="#1E1F21" stroke-width="9" stroke-linecap="round" />
-            </svg>
-            <span class="checker-tag">DATA MINING</span>
-          </div>
-        </div>
+          <div class="edu-intro-card">
+            <div class="swoosh-pill green-swoosh">
+              <span class="swoosh-script" id="edu-kicker-script">The Weight of</span>
+              <h2 id="education-heading" class="display-chunky swoosh-title" data-ui="sections.education.label">EDUCATION</h2>
+            </div>
 
-        <div class="edu-footer-band reveal">
-          <div>
-            <h2 id="education-heading" class="display-xl dark-ink" data-ui="sections.education.label">EDUCATION</h2>
-            <p class="edu-inst">Universitas Padjadjaran &mdash; Sumedang, West Java, Indonesia</p>
+            <p class="edu-inst">Universitas Padjadjaran <span class="edu-dot">&bull;</span> Sumedang, West Java</p>
             <p class="edu-degree" id="edu-degree"></p>
+            <p class="edu-period-pill" id="edu-period"></p>
             <p class="edu-desc" id="edu-description"></p>
-            <ul class="edu-course-strip" id="edu-coursework"></ul>
           </div>
-          <div class="edu-date-col">
-            <span class="meta-k dark-muted">PERIOD:</span>
-            <span class="meta-v dark-ink" id="edu-period"></span>
-            <span class="side-num dark-ink">(03)</span>
+        </div>
+
+        <!-- Horizontal Coursework Magazine Slide Deck -->
+        <div class="slider-block reveal">
+          <div class="slider-head">
+            <span class="pill-tag ink-pill" data-ui="eduLabels.coursework">KEY COURSEWORK &amp; PRACTICAL AREAS</span>
+            <div class="slider-controls">
+              <button type="button" class="round-nav-btn" id="edu-prev-btn" aria-label="Previous coursework slide">&larr;</button>
+              <span class="slider-counter" id="edu-counter">01 / 06</span>
+              <button type="button" class="round-nav-btn" id="edu-next-btn" aria-label="Next coursework slide">&rarr;</button>
+            </div>
           </div>
+
+          <div class="edu-slider-track" id="edu-coursework-track" role="region" aria-label="Coursework slides"></div>
+        </div>
+
+        <div class="page-folios light-folios">
+          <span>04</span>
+          <span class="folio-label">UNIVERSITAS PADJADJARAN</span>
+          <span>05</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 04 · KLEIN BLUE — "WORK & FIELD" (reference slide 4 VISION & MISSION!) -->
-    <section class="slide slide-blue" id="pengalaman" aria-labelledby="experience-heading">
-      <div class="container slide-frame">
-        <h2 id="experience-heading" class="display-xl full-edge-title reveal">
-          <span id="exp-h-text">WORK &amp; FIELD</span>
-        </h2>
-
-        <div class="work-meta-strip reveal">
-          <span class="micro-note-cream" data-ui="cardActions.hoverHint">Hover to preview &middot; click to open details</span>
-          <span class="side-num">(04)</span>
+    <!-- ================================================================
+         SPREAD 06–07 · WORK & FIELD EXPERIENCE (Ink + Kelly Green Swoosh)
+         ================================================================ -->
+    <section class="spread spread-work" id="pengalaman" aria-labelledby="experience-heading">
+      <div class="container spread-shell">
+        <div class="work-banner reveal">
+          <div class="swoosh-pill-big">
+            <span class="swoosh-small" id="exp-sub-kicker">APPLIED IN THE FIELD</span>
+            <h2 id="experience-heading" class="display-chunky work-title">
+              <span id="exp-h-text">WORK &amp; FIELD</span>
+            </h2>
+          </div>
+          <p class="work-hover-note" data-ui="cardActions.hoverHint">Hover to preview &middot; click to open details</p>
         </div>
 
         <div class="work-grid reveal" id="experience-list"></div>
 
-        <!-- Retro avant-garde geometric eye/node print strip echoing reference slide 4 bottom! -->
-        <div class="retro-node-strip" aria-hidden="true">
-          <svg viewBox="0 0 960 96" class="node-strip-svg" preserveAspectRatio="xMidYMid meet">
-            <g fill="#1E1F21">
-              <path d="M20 48 C58 14, 118 14, 156 48 C118 82, 58 82, 20 48 Z M88 28 A20 20 0 1 0 88 68 A20 20 0 1 0 88 28 Z" fill-rule="evenodd" />
-              <path d="M210 48 C248 14, 308 14, 346 48 C308 82, 248 82, 210 48 Z M278 30 A18 18 0 1 0 278 66 A18 18 0 1 0 278 30 Z" fill-rule="evenodd" />
-              <path d="M400 48 C438 14, 498 14, 536 48 C498 82, 438 82, 400 48 Z M468 26 A22 22 0 1 0 468 70 A22 22 0 1 0 468 26 Z" fill-rule="evenodd" />
-              <path d="M590 48 C628 14, 688 14, 726 48 C688 82, 628 82, 590 48 Z M658 32 A16 16 0 1 0 658 64 A16 16 0 1 0 658 32 Z" fill-rule="evenodd" />
-              <path d="M780 48 C818 14, 878 14, 916 48 C878 82, 818 82, 780 48 Z M848 28 A20 20 0 1 0 848 68 A20 20 0 1 0 848 28 Z" fill-rule="evenodd" />
-            </g>
-            <g fill="#E8E5DC" fill-opacity="0.22">
-              <circle cx="88" cy="48" r="8" />
-              <circle cx="278" cy="48" r="7" />
-              <circle cx="468" cy="48" r="9" />
-              <circle cx="658" cy="48" r="6" />
-              <circle cx="848" cy="48" r="8" />
-            </g>
-          </svg>
+        <div class="page-folios light-folios">
+          <span>06</span>
+          <span class="folio-label">EXPERIENCE &amp; LAB</span>
+          <span>07</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 05 · CHARCOAL — "WHO I LEAD" (reference slide 6 WHAT WE STAND FOR!) -->
-    <section class="slide slide-dark" id="organisasi" aria-labelledby="organisation-heading">
-      <div class="container slide-frame">
-        <div class="lead-top reveal">
-          <div>
-            <h2 id="organisation-heading" class="display-xl stacked-left">
-              <span id="lead-l1">WHAT I</span>
-              <span id="lead-l2">LEAD</span>
+    <!-- ================================================================
+         SPREAD 08–09 · LEADERSHIP ("THE ANALOG ARTIST" — Orange & Mustard
+         INTERACTIVE MAGAZINE SPREAD SLIDER + GRID TOGGLE!)
+         ================================================================ -->
+    <section class="spread spread-orange" id="organisasi" aria-labelledby="organisation-heading">
+      <div class="container spread-shell">
+        <div class="lead-hero-band reveal">
+          <div class="lead-title-wrap">
+            <span class="vertical-kicker" id="lead-kicker-v">THE</span>
+            <h2 id="organisation-heading" class="display-chunky lead-title">
+              <span id="lead-l1">LEADERSHIP</span>
+              <span id="lead-l2" class="mustard-text">ARCHIVE</span>
             </h2>
           </div>
 
-          <div class="lead-controls">
-            <div class="filter-bar" role="tablist" aria-label="Filter organisational roles">
-              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true"><span data-ui="filters.all">All</span> <sup>7</sup></button>
-              <button type="button" class="filter-btn" data-filter="2026" role="tab" aria-selected="false">2026 <sup>3</sup></button>
-              <button type="button" class="filter-btn" data-filter="2025" role="tab" aria-selected="false">2025 <sup>4</sup></button>
-              <button type="button" class="filter-btn" data-filter="head" role="tab" aria-selected="false"><span data-ui="filters.head">Head &amp; Supervisor</span> <sup>4</sup></button>
-            </div>
-            <button type="button" class="vault-btn" id="open-vault-btn">
-              <span data-ui="filters.vaultBtn">Certificate Vault</span> [10]
+          <div class="lead-oval-quote">
+            <p class="oval-quote-text" id="lead-quote">
+              <em>&ldquo;Seven roles, student committees, and programs &mdash; flip the spreads or open the Certificate Vault.&rdquo;</em>
+            </p>
+            <button type="button" class="mag-btn btn-ink" id="open-vault-btn">
+              <span data-ui="filters.vaultBtn">Certificate Vault</span>
+              <span class="count-chip">10</span>
             </button>
           </div>
         </div>
 
-        <!-- Synced Brochure Distribution Bar Chart -->
-        <div class="dist-panel reveal">
+        <!-- Filters + Distribution Bars + View Mode Toggle -->
+        <div class="lead-toolbar reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter organisations">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true"><span data-ui="filters.all">All</span> <em>7</em></button>
+            <button type="button" class="filter-btn" data-filter="2026" role="tab" aria-selected="false">2026 <em>3</em></button>
+            <button type="button" class="filter-btn" data-filter="2025" role="tab" aria-selected="false">2025 <em>4</em></button>
+            <button type="button" class="filter-btn" data-filter="head" role="tab" aria-selected="false"><span data-ui="filters.head">Head &amp; Supervisor</span> <em>4</em></button>
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="Layout view switch">
+            <button type="button" class="vt-btn is-active" id="org-view-slide" aria-pressed="true">SLIDE</button>
+            <button type="button" class="vt-btn" id="org-view-grid" aria-pressed="false">GRID</button>
+          </div>
+        </div>
+
+        <div class="dist-card reveal">
           <div class="dist-head">
-            <span class="meta-k" data-ui="filters.distTitle">ROLE DISTRIBUTION (n = 7) &mdash; CLICK TO FILTER</span>
-            <span class="meta-v" id="dist-count-label">SHOWING 7 / 7</span>
+            <span class="mono-kicker" data-ui="filters.distTitle">ROLE DISTRIBUTION (n = 7) &mdash; CLICK TO FILTER</span>
+            <span class="mono-kicker" id="dist-count-label">SHOWING 7 / 7</span>
           </div>
           <div class="dist-bars">
             <button type="button" class="dist-bar-btn" data-filter-sync="head">
-              <span class="dist-label" data-ui="filters.head">Head &amp; Supervisor</span>
-              <span class="dist-track"><span class="dist-fill fill-blue" style="width: 57.1%"></span></span>
-              <span class="dist-num">4 / 57%</span>
+              <span class="dist-name">Head / Supervisor</span>
+              <span class="dist-track"><span class="dist-fill fill-ink" style="width:57%"></span></span>
+              <span class="dist-num">4 (57%)</span>
             </button>
             <button type="button" class="dist-bar-btn" data-filter-sync="2026">
-              <span class="dist-label">2026 TERM</span>
-              <span class="dist-track"><span class="dist-fill fill-cream" style="width: 42.9%"></span></span>
-              <span class="dist-num">3 / 43%</span>
+              <span class="dist-name">2026 Roles</span>
+              <span class="dist-track"><span class="dist-fill fill-cobalt" style="width:43%"></span></span>
+              <span class="dist-num">3 (43%)</span>
             </button>
             <button type="button" class="dist-bar-btn" data-filter-sync="2025">
-              <span class="dist-label">2025 TERM</span>
-              <span class="dist-track"><span class="dist-fill fill-muted" style="width: 57.1%"></span></span>
-              <span class="dist-num">4 / 57%</span>
+              <span class="dist-name">2025 Roles</span>
+              <span class="dist-track"><span class="dist-fill fill-green" style="width:57%"></span></span>
+              <span class="dist-num">4 (57%)</span>
             </button>
           </div>
         </div>
 
-        <div class="org-grid reveal" id="organisation-grid"></div>
+        <!-- Mode A: Interactive Magazine Spread Carousel -->
+        <div class="org-carousel-wrap reveal" id="org-carousel-wrap">
+          <div class="org-carousel-viewport">
+            <div class="org-carousel-track" id="org-carousel-track"></div>
+          </div>
 
-        <div class="slide-bottom-meta">
-          <span class="meta-k">BE HIMASTA &middot; SPL &middot; STATISTICS DAY &middot; BEM KEMA &middot; MIPA BERSATU</span>
-          <span class="side-num">(05)</span>
+          <div class="carousel-footer">
+            <button type="button" class="mag-btn btn-ink" id="org-prev-btn">&larr; <span id="org-prev-lbl">PREV SPREAD</span></button>
+            <div class="carousel-dots" id="org-dots" role="tablist" aria-label="Organisation slides"></div>
+            <button type="button" class="mag-btn btn-ink" id="org-next-btn"><span id="org-next-lbl">NEXT SPREAD</span> &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Mode B: All Cards Grid View -->
+        <div class="org-grid reveal" id="organisation-grid" hidden></div>
+
+        <div class="page-folios">
+          <span>08</span>
+          <span class="folio-label">LEADERSHIP &amp; COMMITTEES</span>
+          <span>09</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 06 · KLEIN BLUE — "RESEARCH & LAB" (reference slide 5 WHO WE SPEAK TO!) -->
-    <section class="slide slide-blue" id="riset" aria-labelledby="research-heading">
-      <div class="container slide-frame">
-        <div class="slide-topbar">
-          <h2 id="research-heading" class="display-xl">
-            <span id="res-l1">RESEARCH</span>
-            <span id="res-l2">&amp; LAB</span>
-          </h2>
-          <span class="side-num">(06)</span>
+    <!-- ================================================================
+         SPREAD 14–15 · RESEARCH & X̄ TURNTABLE LAB (Cobalt + Mustard)
+         ================================================================ -->
+    <section class="spread spread-cobalt" id="riset" aria-labelledby="research-heading">
+      <div class="container spread-shell">
+        <div class="research-masthead reveal">
+          <div>
+            <span class="oval-quote-mini" id="res-oval-note">
+              <em>&ldquo;Standardizing volatility &mdash; one Z-score at a time.&rdquo;</em>
+            </span>
+            <h2 id="research-heading" class="display-chunky research-title">
+              <span id="res-l1">THE RESEARCH</span>
+              <span id="res-l2">FORMAT</span>
+            </h2>
+          </div>
+
+          <div class="research-disc-wrap">
+            <!-- Interactive Turntable Record Linked to X̄ Simulator -->
+            <button type="button" class="vinyl-disc res-vinyl is-spinning" id="res-vinyl-btn" data-spin-toggle aria-label="Toggle X-bar vinyl turntable" title="Click to spin / pause">
+              <span class="vinyl-grooves" aria-hidden="true"></span>
+              <span class="vinyl-sheen" aria-hidden="true"></span>
+              <span class="vinyl-label label-mustard">
+                <span class="vl-top">X&#772; LAB</span>
+                <span class="vl-mid" id="res-vinyl-rpm">33</span>
+                <span class="vl-bot" id="res-vinyl-mode">STABLE</span>
+              </span>
+              <span class="vinyl-hole" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
 
         <div class="research-grid reveal">
+          <!-- Featured RES-01 Pop-Up Magazine Card -->
           <div id="project-grid"></div>
 
-          <!-- Interactive X-bar Control Chart Explorer styled as Brochure Data Plate -->
-          <figure class="sim-panel" aria-label="Interactive X-bar Control Chart Explorer">
+          <!-- Interactive X̄ Control Chart Explorer -->
+          <figure class="sim-panel">
             <div class="sim-head">
               <div>
                 <h3 class="sim-title" data-ui="research.simTitle">Interactive X&#772; Control Chart Explorer</h3>
@@ -405,105 +557,137 @@
           </figure>
         </div>
 
-        <div class="slide-bottom-meta">
-          <span class="meta-k">SEMINAR NASIONAL STATISTIKA AKTUARIA V &middot; 2026</span>
-          <span class="meta-v">155 GLOBAL CURRENCIES &middot; 2021&ndash;2026</span>
+        <div class="page-folios light-folios">
+          <span>14</span>
+          <span class="folio-label">RESEARCH &amp; CONTROL CHARTS</span>
+          <span>15</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 07 · CHARCOAL — "HOW I ANALYZE" / SKILLS (reference slide 7 HOW WE COMMUNICATE!) -->
-    <section class="slide slide-dark" id="keahlian" aria-labelledby="skills-heading">
-      <div class="container slide-frame">
-        <div class="slide-topbar">
-          <h2 id="skills-heading" class="display-xl">
-            <span id="skill-l1">HOW I</span>
-            <span id="skill-l2">ANALYZE</span>
-          </h2>
-          <span class="side-num">(07)</span>
+    <!-- ================================================================
+         SPREAD 16–17 · SKILLS & CV EVIDENCE (Paper Cream + Mustard Quote)
+         ================================================================ -->
+    <section class="spread spread-paper" id="keahlian" aria-labelledby="skills-heading">
+      <div class="container spread-shell">
+        <div class="skills-head reveal">
+          <div>
+            <span class="pill-tag cobalt-pill" data-ui="sections.skills.label">SKILLS &amp; LANGUAGES</span>
+            <h2 id="skills-heading" class="display-chunky skills-title">
+              <span id="skill-l1">TOOLS &amp;</span>
+              <span id="skill-l2">CAPABILITIES</span>
+            </h2>
+          </div>
+          <p class="skills-hint" data-ui="skills.note">click any skill to see its CV basis</p>
         </div>
 
         <div class="skills-grid reveal">
-          <article class="skill-panel">
-            <h3 class="skill-kicker" data-ui="skills.hard">HARD SKILLS</h3>
+          <div class="skill-panel panel-ink">
+            <h3 class="skill-kicker" data-ui="skills.hard">Hard Skills</h3>
             <div class="skill-list" id="skills-hard"></div>
-          </article>
-
-          <article class="skill-panel">
-            <h3 class="skill-kicker" data-ui="skills.soft">SOFT SKILLS</h3>
+          </div>
+          <div class="skill-panel panel-orange">
+            <h3 class="skill-kicker" data-ui="skills.soft">Soft Skills</h3>
             <div class="skill-list" id="skills-soft"></div>
-          </article>
-
-          <article class="skill-panel">
-            <h3 class="skill-kicker" data-ui="skills.languages">LANGUAGES</h3>
+          </div>
+          <div class="skill-panel panel-green">
+            <h3 class="skill-kicker" data-ui="skills.languages">Languages</h3>
             <ul class="lang-list" id="skills-languages"></ul>
-          </article>
+          </div>
         </div>
 
-        <div class="bracket-box evidence-box reveal" id="evidence-panel" aria-live="polite">
-          <span class="meta-k" id="evidence-kicker" data-ui="skills.evidenceKicker">CV EVIDENCE</span>
+        <!-- Animated Mustard Pull-Quote Evidence Panel -->
+        <div class="evidence-box reveal" id="evidence-panel" aria-live="polite">
+          <span class="ev-badge" id="evidence-kicker" data-ui="skills.evidenceKicker">CV EVIDENCE</span>
           <p class="evidence-text" id="evidence-text" data-ui="skills.evidenceHint">Pick a skill above to inspect where it appears in the CV.</p>
           <div class="evidence-links" id="evidence-links"></div>
+        </div>
+
+        <div class="page-folios">
+          <span>16</span>
+          <span class="folio-label">VERIFIED TOOLKIT</span>
+          <span>17</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 08 · KLEIN BLUE — "GET IN TOUCH" (reference slide 8 WHY CHOOSE US!) -->
-    <section class="slide slide-blue" id="kontak" aria-labelledby="contact-heading">
-      <div class="container slide-frame">
-        <div class="contact-layout reveal">
-          <div class="contact-left">
-            <h2 id="contact-heading" class="display-xl stacked-left">
-              <span id="ct-l1">GET IN</span>
-              <span id="ct-l2">TOUCH</span>
+    <!-- ================================================================
+         BACK COVER · CONTACT + INTERACTIVE TURNTABLE ("TECHNICS" SL-1200)
+         ================================================================ -->
+    <section class="spread spread-back" id="kontak" aria-labelledby="contact-heading">
+      <div class="container spread-shell">
+        <div class="back-layout reveal">
+          <div class="back-copy">
+            <span class="pill-tag rust-pill" data-ui="contact.note">and that&rsquo;s a wrap!</span>
+            <h2 id="contact-heading" class="display-chunky back-title">
+              <span id="ct-l1">LET&rsquo;S WORK</span>
+              <span id="ct-l2">TOGETHER</span>
             </h2>
-
-            <div class="bracket-box contact-bracket">
-              <p class="micro-copy" data-ui="contact.lead">
-                I&rsquo;m open to data analytics internships, research collaborations, student organization partnerships, and thoughtful conversations about turning data into clearer decisions.
-              </p>
-            </div>
-
+            <p class="back-lead" data-ui="contact.lead">
+              I'm open to data analytics internships, research collaborations, student organization partnerships, and thoughtful conversations about turning data into clearer decisions.
+            </p>
             <dl class="contact-matrix" id="contact-list"></dl>
           </div>
 
-          <!-- Bold retro avant-garde geometric visual echoing slide 8 silhouette balance -->
-          <div class="contact-art" aria-hidden="true">
-            <svg viewBox="0 0 360 360" class="totem-svg">
-              <circle cx="180" cy="86" r="32" fill="#E8E5DC" />
-              <rect x="92" y="136" width="176" height="22" fill="#E8E5DC" />
-              <rect x="116" y="176" width="38" height="142" fill="#E8E5DC" />
-              <rect x="164" y="150" width="38" height="168" fill="#1E1F21" />
-              <rect x="212" y="206" width="38" height="112" fill="#E8E5DC" />
-              <line x1="60" y1="322" x2="300" y2="322" stroke="#E8E5DC" stroke-width="3" />
-              <circle cx="231" cy="182" r="10" fill="#1E1F21" />
-              <circle cx="135" cy="152" r="7" fill="#2B50AA" />
-            </svg>
-            <div class="contact-date-row">
-              <span class="meta-k">SITE:</span>
-              <span class="meta-v">NORASMINE.GITHUB.IO</span>
-              <span class="side-num">(08)</span>
+          <!-- Interactive Turntable Deck (Inspired by Spread 20) -->
+          <div class="turntable-card">
+            <div class="tt-header">
+              <span>NJ&ndash;2026</span>
+              <span id="tt-status-lbl">PLAYING &bull; 33 RPM</span>
             </div>
+
+            <div class="turntable-deck is-playing" id="contact-turntable">
+              <div class="tt-platter">
+                <button type="button" class="vinyl-disc tt-vinyl is-spinning" id="tt-vinyl-btn" aria-label="Play or pause turntable">
+                  <span class="vinyl-grooves" aria-hidden="true"></span>
+                  <span class="vinyl-sheen" aria-hidden="true"></span>
+                  <span class="vinyl-label label-cobalt">
+                    <span class="vl-top">SIDE B</span>
+                    <span class="vl-mid">HI!</span>
+                    <span class="vl-bot">CONTACT</span>
+                  </span>
+                  <span class="vinyl-hole" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="tt-arm" aria-hidden="true">
+                <span class="tt-pivot"></span>
+                <span class="tt-rod"></span>
+                <span class="tt-head"></span>
+              </div>
+              <button type="button" class="tt-power-btn" id="tt-toggle-btn">PAUSE</button>
+            </div>
+
+            <p class="tt-caption" id="tt-caption">Click the record or switch to pause/play the deck.</p>
           </div>
         </div>
+
+        <div class="color-stripe-bar back-stripe" aria-hidden="true">
+          <span style="background: var(--rust);"></span>
+          <span style="background: var(--orange);"></span>
+          <span style="background: var(--mustard);"></span>
+          <span style="background: var(--green);"></span>
+          <span style="background: var(--cobalt);"></span>
+          <span style="background: var(--ink);"></span>
+          <span style="background: var(--paper);"></span>
+          <span style="background: var(--orange);"></span>
+        </div>
+
+        <footer class="site-footer">
+          <span>&copy; 2026 Naura Jasmine Doelah &mdash; Universitas Padjadjaran</span>
+          <a href="#sampul" class="back-top" data-ui="contact.top">Back to top</a>
+        </footer>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 NAURA JASMINE DOELAH &middot; NORASMINE.GITHUB.IO</span>
-      <a href="#sampul" class="footer-top" data-ui="contact.top">BACK TO TOP</a>
-    </div>
-  </footer>
-
-  <!-- Sharp Brochure Archive Modal (Experience / Organisation 4 tabs / Research 7 fields / Certificate Vault) -->
+  <!-- DRAMATIC RISING MAGAZINE POP-UP MODAL -->
   <div class="modal" id="archive-modal" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
     <div class="modal-backdrop" id="archive-backdrop"></div>
-    <div class="modal-panel">
+    <div class="modal-dialog" role="document">
+      <div class="modal-stripe" id="modal-stripe" aria-hidden="true"></div>
       <div class="modal-head">
         <div>
-          <span class="meta-k" id="archive-code">ARCHIVE</span>
+          <span class="modal-code-badge" id="archive-code">ARCHIVE</span>
           <h3 class="modal-title" id="archive-title">Title</h3>
           <p class="modal-meta" id="archive-meta">Organization &middot; Period</p>
         </div>
@@ -514,7 +698,7 @@
       <div class="modal-body" id="archive-body"></div>
 
       <div class="modal-foot">
-        <div class="modal-nav">
+        <div class="modal-nav-group">
           <button type="button" class="modal-nav-btn" id="archive-prev-btn">Previous</button>
           <button type="button" class="modal-nav-btn" id="archive-next-btn">Next</button>
         </div>
@@ -525,7 +709,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=11"></script>
-  <script src="script.js?v=11"></script>
+  <script src="data.js?v=14"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
