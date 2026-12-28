@@ -103,14 +103,14 @@
     document.getElementById("toc-hint").textContent = isId
       ? "Pilih bab untuk dibuka — atau tampilkan semua sekaligus."
       : "Pick a chapter to open — or show all at once.";
-    document.getElementById("toc-c1-t").innerHTML = isId
+    document.getElementById("toc-c1-t").textContent = isId ? "Pendidikan" : "Education";
+    document.getElementById("toc-c1-s").textContent = isId ? "Unpad · dek 6 slide" : "Unpad · 6-slide deck";
+    document.getElementById("toc-c2-t").innerHTML = isId
       ? 'Riset &amp; Lab <span class="xbar-sym">X</span>'
       : 'Research &amp; <span class="xbar-sym">X</span> Lab';
-    document.getElementById("toc-c1-s").textContent = isId ? "Paper · dashboard 4 tab" : "Paper · 4-tab dashboard";
-    document.getElementById("toc-c2-t").textContent = isId ? "Pengalaman & Org" : "Experience & Orgs";
-    document.getElementById("toc-c2-s").textContent = isId ? "2 kerja · 7 peran org" : "2 work · 7 org roles";
-    document.getElementById("toc-c3-t").textContent = isId ? "Pendidikan" : "Education";
-    document.getElementById("toc-c3-s").textContent = isId ? "Unpad · dek 6 slide" : "Unpad · 6-slide deck";
+    document.getElementById("toc-c2-s").textContent = isId ? "Paper · dashboard 4 tab" : "Paper · 4-tab dashboard";
+    document.getElementById("toc-c3-t").textContent = isId ? "Pengalaman & Org" : "Experience & Orgs";
+    document.getElementById("toc-c3-s").textContent = isId ? "2 kerja · 7 peran org" : "2 work · 7 org roles";
     document.getElementById("toc-c4-t").textContent = isId ? "Keahlian & Alat" : "Skills & Toolkit";
     document.getElementById("toc-c4-s").textContent = isId ? "Klik skill untuk bukti CV" : "Click skill for CV proof";
     document.getElementById("toc-c5-t").textContent = isId ? "Gudang Sertifikat" : "Certificate Vault";
@@ -1156,16 +1156,16 @@
 
   const stationNames = {
     en: {
-      research: "CHAPTER 01 · RESEARCH & X̄ DASHBOARD",
-      track: "CHAPTER 02 · EXPERIENCE & ORGANISATIONS",
-      education: "CHAPTER 03 · EDUCATION & COURSEWORK",
+      education: "CHAPTER 01 · EDUCATION & COURSEWORK",
+      research: "CHAPTER 02 · RESEARCH & X̄ DASHBOARD",
+      track: "CHAPTER 03 · EXPERIENCE & ORGANISATIONS",
       skills: "CHAPTER 04 · SKILLS & TOOLKIT",
       all: "ALL CHAPTERS OPEN (01–04)"
     },
     id: {
-      research: "BAB 01 · RISET & DASHBOARD X̄",
-      track: "BAB 02 · PENGALAMAN & ORGANISASI",
-      education: "BAB 03 · PENDIDIKAN & MATA KULIAH",
+      education: "BAB 01 · PENDIDIKAN & MATA KULIAH",
+      research: "BAB 02 · RISET & DASHBOARD X̄",
+      track: "BAB 03 · PENGALAMAN & ORGANISASI",
       skills: "BAB 04 · KEAHLIAN & ALAT",
       all: "SEMUA BAB TERBUKA (01–04)"
     }

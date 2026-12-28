@@ -2668,3 +2668,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   [data-station]:not([hidden]) { animation: none; }
 }
+
+/* Moved CV highlights strip inside Profile spread */
+.profile-metrics-wrap {
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+.profile-metrics-wrap .hero-metrics {
+  margin-top: 0;
+}

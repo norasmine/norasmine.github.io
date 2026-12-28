@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -33,9 +33,9 @@
             <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
         <a href="#profil" data-ui="nav.profile">About</a>
         <a href="#daftar-isi" id="nav-toc-link">Index</a>
+        <a href="#pendidikan" data-nav-station="education" data-ui="nav.education">Education</a>
         <a href="#riset" data-nav-station="research" data-ui="nav.research">Research</a>
         <a href="#pengalaman" data-nav-station="track" id="nav-track-link">Work &amp; Orgs</a>
-        <a href="#pendidikan" data-nav-station="education" data-ui="nav.education">Education</a>
         <a href="#keahlian" data-nav-station="skills" data-ui="nav.skills">Skills</a>
         <a href="#kontak" data-ui="nav.contact">Contact</a>
       </nav>
@@ -54,9 +54,9 @@
             <div class="container mobile-menu-inner">
         <a href="#profil" data-ui="nav.profile">About</a>
         <a href="#daftar-isi" id="mob-toc-link">Index</a>
+        <a href="#pendidikan" data-nav-station="education" data-ui="nav.education">Education</a>
         <a href="#riset" data-nav-station="research" data-ui="nav.research">Research</a>
         <a href="#pengalaman" data-nav-station="track" id="mob-track-link">Work &amp; Orgs</a>
-        <a href="#pendidikan" data-nav-station="education" data-ui="nav.education">Education</a>
         <a href="#keahlian" data-nav-station="skills" data-ui="nav.skills">Skills</a>
         <a href="#kontak" data-ui="nav.contact">Contact</a>
         <a href="assets/Naura_Jasmine_Doelah_CV.pdf" target="_blank" rel="noopener noreferrer" download class="mobile-cv-link" data-ui="nav.cv">Download CV</a>
@@ -153,8 +153,6 @@
           <span style="background: var(--orange);"></span>
         </div>
 
-        <!-- Verified CV Metrics Strip -->
-        <dl class="hero-metrics" id="hero-metrics" aria-label="CV Key Highlights"></dl>
       </div>
     </section>
 
@@ -235,6 +233,9 @@
           </div>
         </div>
       </div>
+      <div class="container profile-metrics-wrap reveal">
+        <dl class="hero-metrics" id="hero-metrics" aria-label="CV Key Highlights"></dl>
+      </div>
     </section>
 
     <!-- ================================================================
@@ -254,22 +255,22 @@
         </div>
 
         <div class="toc-hub-grid reveal" id="toc-grid" role="group" aria-label="Portfolio chapters">
-          <button type="button" class="toc-hub-tile tile-cobalt" data-open-station="research" aria-expanded="false">
+          <button type="button" class="toc-hub-tile tile-green" data-open-station="education" aria-expanded="false">
             <span class="toc-hub-num">01</span>
-            <strong id="toc-c1-t">Research &amp; <span class="xbar-sym">X</span> Lab</strong>
-            <span class="toc-hub-sub" id="toc-c1-s">Paper &middot; 4-tab dashboard</span>
+            <strong id="toc-c1-t">Education</strong>
+            <span class="toc-hub-sub" id="toc-c1-s">Unpad &middot; 6-slide deck</span>
+          </button>
+
+          <button type="button" class="toc-hub-tile tile-cobalt" data-open-station="research" aria-expanded="false">
+            <span class="toc-hub-num">02</span>
+            <strong id="toc-c2-t">Research &amp; <span class="xbar-sym">X</span> Lab</strong>
+            <span class="toc-hub-sub" id="toc-c2-s">Paper &middot; 4-tab dashboard</span>
           </button>
 
           <button type="button" class="toc-hub-tile tile-orange" data-open-station="track" aria-expanded="false">
-            <span class="toc-hub-num">02</span>
-            <strong id="toc-c2-t">Experience &amp; Orgs</strong>
-            <span class="toc-hub-sub" id="toc-c2-s">2 work &middot; 7 org roles</span>
-          </button>
-
-          <button type="button" class="toc-hub-tile tile-green" data-open-station="education" aria-expanded="false">
             <span class="toc-hub-num">03</span>
-            <strong id="toc-c3-t">Education</strong>
-            <span class="toc-hub-sub" id="toc-c3-s">Unpad &middot; 6-slide deck</span>
+            <strong id="toc-c3-t">Experience &amp; Orgs</strong>
+            <span class="toc-hub-sub" id="toc-c3-s">2 work &middot; 7 org roles</span>
           </button>
 
           <button type="button" class="toc-hub-tile tile-mustard" data-open-station="skills" aria-expanded="false">
@@ -310,6 +311,60 @@
         </div>
       </div>
     </div>
+
+<section class="spread spread-green" id="pendidikan" data-station="education" hidden aria-labelledby="education-heading">
+      <div class="container spread-shell">
+        <div class="edu-top-grid reveal">
+          <div class="edu-photo-stack">
+            <figure class="mag-photo-frame">
+              <img src="assets/statistics-desk.jpg" alt="Statistics study desk and notes" class="mag-photo" />
+              <figcaption class="mag-caption" data-ui="eduLabels.figCaption">FIG. 01 &mdash; Quantitative foundation and statistical analysis notes.</figcaption>
+            </figure>
+
+            <!-- Rotating Campus Vinyl Badge -->
+            <button type="button" class="vinyl-badge is-spinning" data-spin-toggle aria-label="Toggle spinning campus badge" title="Click to spin / pause">
+              <span class="vb-inner">
+                <span>UNPAD</span>
+                <strong>&rsquo;28</strong>
+                <span>STAT</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="edu-intro-card">
+            <div class="swoosh-pill green-swoosh">
+              <span class="swoosh-script" id="edu-kicker-script">The Weight of</span>
+              <h2 id="education-heading" class="display-chunky swoosh-title" data-ui="sections.education.label">EDUCATION</h2>
+            </div>
+
+            <p class="edu-inst">Universitas Padjadjaran <span class="edu-dot">&bull;</span> Sumedang, West Java</p>
+            <p class="edu-degree" id="edu-degree"></p>
+            <p class="edu-period-pill" id="edu-period"></p>
+            <p class="edu-desc" id="edu-description"></p>
+          </div>
+        </div>
+
+        <!-- Horizontal Coursework Magazine Slide Deck -->
+        <div class="slider-block reveal">
+          <div class="slider-head">
+            <span class="pill-tag ink-pill" data-ui="eduLabels.coursework">KEY COURSEWORK &amp; PRACTICAL AREAS</span>
+            <div class="slider-controls">
+              <button type="button" class="round-nav-btn" id="edu-prev-btn" aria-label="Previous coursework slide">&larr;</button>
+              <span class="slider-counter" id="edu-counter">01 / 06</span>
+              <button type="button" class="round-nav-btn" id="edu-next-btn" aria-label="Next coursework slide">&rarr;</button>
+            </div>
+          </div>
+
+          <div class="edu-slider-track" id="edu-coursework-track" role="region" aria-label="Coursework slides"></div>
+        </div>
+
+        <div class="page-folios light-folios">
+          <span>04</span>
+          <span class="folio-label">UNIVERSITAS PADJADJARAN</span>
+          <span>05</span>
+        </div>
+      </div>
+    </section>
 
 <section class="spread spread-cobalt" id="riset" data-station="research" hidden aria-labelledby="research-heading">
       <div class="container spread-shell">
@@ -554,60 +609,6 @@
       </div>
     </section>
 
-<section class="spread spread-green" id="pendidikan" data-station="education" hidden aria-labelledby="education-heading">
-      <div class="container spread-shell">
-        <div class="edu-top-grid reveal">
-          <div class="edu-photo-stack">
-            <figure class="mag-photo-frame">
-              <img src="assets/statistics-desk.jpg" alt="Statistics study desk and notes" class="mag-photo" />
-              <figcaption class="mag-caption" data-ui="eduLabels.figCaption">FIG. 01 &mdash; Quantitative foundation and statistical analysis notes.</figcaption>
-            </figure>
-
-            <!-- Rotating Campus Vinyl Badge -->
-            <button type="button" class="vinyl-badge is-spinning" data-spin-toggle aria-label="Toggle spinning campus badge" title="Click to spin / pause">
-              <span class="vb-inner">
-                <span>UNPAD</span>
-                <strong>&rsquo;28</strong>
-                <span>STAT</span>
-              </span>
-            </button>
-          </div>
-
-          <div class="edu-intro-card">
-            <div class="swoosh-pill green-swoosh">
-              <span class="swoosh-script" id="edu-kicker-script">The Weight of</span>
-              <h2 id="education-heading" class="display-chunky swoosh-title" data-ui="sections.education.label">EDUCATION</h2>
-            </div>
-
-            <p class="edu-inst">Universitas Padjadjaran <span class="edu-dot">&bull;</span> Sumedang, West Java</p>
-            <p class="edu-degree" id="edu-degree"></p>
-            <p class="edu-period-pill" id="edu-period"></p>
-            <p class="edu-desc" id="edu-description"></p>
-          </div>
-        </div>
-
-        <!-- Horizontal Coursework Magazine Slide Deck -->
-        <div class="slider-block reveal">
-          <div class="slider-head">
-            <span class="pill-tag ink-pill" data-ui="eduLabels.coursework">KEY COURSEWORK &amp; PRACTICAL AREAS</span>
-            <div class="slider-controls">
-              <button type="button" class="round-nav-btn" id="edu-prev-btn" aria-label="Previous coursework slide">&larr;</button>
-              <span class="slider-counter" id="edu-counter">01 / 06</span>
-              <button type="button" class="round-nav-btn" id="edu-next-btn" aria-label="Next coursework slide">&rarr;</button>
-            </div>
-          </div>
-
-          <div class="edu-slider-track" id="edu-coursework-track" role="region" aria-label="Coursework slides"></div>
-        </div>
-
-        <div class="page-folios light-folios">
-          <span>04</span>
-          <span class="folio-label">UNIVERSITAS PADJADJARAN</span>
-          <span>05</span>
-        </div>
-      </div>
-    </section>
-
 <section class="spread spread-paper" id="keahlian" data-station="skills" hidden aria-labelledby="skills-heading">
       <div class="container spread-shell">
         <div class="skills-head reveal">
@@ -746,7 +747,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=20"></script>
-  <script src="script.js?v=20"></script>
+  <script src="data.js?v=21"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>
