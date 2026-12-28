@@ -1,73 +1,35 @@
-# Portofolio Interaktif — Naura Jasmine Doelah
+# Portofolio Editorial — Naura Jasmine Doelah
 
-Website portofolio pribadi berbasis HTML, CSS, dan JavaScript murni (tanpa build step), siap diunggah langsung ke **`https://norasmine.github.io`** via GitHub Pages.
+Website portofolio statis (HTML, CSS, JavaScript) untuk GitHub Pages: **https://norasmine.github.io/**
 
-## Fitur Utama
-
-- **Nuansa Gen Z Editorial × Formal + Statistika**: Palet ivory–charcoal–burgundy–dusty rose, *bell-curve* `N(0,1)` di slot foto hero, indikator progres baca `F(x)`, dan tata letak majalah yang rapi untuk rekruter/dosen.
-- **Slot Foto Kosong (Siap Drop Nanti)**: Foto pribadi di Hero dan Polaroid sengaja dikosongkan dan diganti *editorial monogram placeholder* (`N.J.`) sampai foto siap kamu masukkan.
-- **Eksplorer Interaktif X̄ Control Chart**: Pengunjung bisa ganti skenario (`Stable`, `Mean Shift`, `High Volatility`), geser batas kontrol `±1.5σ` sampai `±3.0σ`, dan klik titik mana pun untuk melihat Z-score serta status *In-Control / Out-of-Control* (diberi label simulasi ilustratif).
-- **Grafik Distribusi Peran Interaktif**: Klik batang distribusi (`Head / Supervisor`, `2026 Term`, `2025 Term`) untuk menyaring daftar 7 peran organisasi secara langsung.
-- **Galeri / Vault Sertifikat (10 Slot)**: Setiap pengalaman kerja, publikasi riset, dan organisasi punya tombol **Certificate** yang membuka *lightbox modal* (`Prev/Next` + keyboard `← → Esc`). Mendukung **Pratinjau file lokal** untuk mengetes PDF/JPG sebelum diunggah.
-- **Skills Cross-Highlighter**: Klik tombol skill (`R`, `SQL`, `Leadership`, dll.) untuk melihat bukti kaitannya dengan mata kuliah, riset, atau pengalaman di CV.
-- **Toggle Bahasa (EN / ID)**: Seluruh konten dan label interaktif bisa diganti antara Bahasa Inggris dan Bahasa Indonesia.
+## Arah Desain
+- **Palet Warna**: `#241C40` (dominan gelap & teks), `#F7F5EF` (latar terang editorial), `#6F4BF2` (judul, tombol, tautan), `#A38DF2` (sekunder & garis tipis), `#CDF27E` (aksen terbatas `<5%`, hanya di atas latar gelap).
+- **Tipografi**: `Bodoni Moda` (judul) dan `Plus Jakarta Sans` (isi, label, UI, angka tabular).
+- **Prinsip**: Formal, editorial, terstruktur, tanpa stiker, tulisan tangan, coretan, klip kertas, washi tape, emoji, atau sapaan santai.
 
 ## Struktur Folder
-
 ```text
-naura-portfolio/
-├── index.html          # Struktur halaman & seluruh isi CV
+norasmine.github.io/
+├── index.html          # Struktur semantik 8 bagian + shell modal lembar arsip
 ├── styles.css          # Sistem desain editorial & responsif
-├── script.js           # Konfigurasi foto/sertifikat & fitur interaktif
+├── data.js             # Seluruh data CV (EN/ID), foto, dokumentasi, sertifikat, & simulasi X̄
+├── script.js           # Renderer dinamis, hover preview, modal arsip, filter, simulasi, & i18n
 ├── assets/
-│   ├── certs/          # Taruh file sertifikat PDF/JPG/PNG di sini
+│   ├── certs/          # Simpan file sertifikat (PDF/JPG/PNG/WEBP)
+│   ├── docs/           # Simpan foto dokumentasi pengalaman & organisasi
 │   ├── rupiah-research.jpg
 │   ├── statistics-desk.jpg
 │   └── Naura_Jasmine_Doelah_CV.pdf
 └── README.md
 ```
 
-## Cara Menambahkan Foto Pribadi Nanti
-
-1. Masukkan foto kamu ke folder `assets/`, misalnya:
-   - `assets/hero-photo.png` (disarankan PNG transparan agar rapi di atas *arch* burgundy)
-   - `assets/profile-photo.jpg` (rasio 1:1 / kotak untuk kartu Polaroid)
-2. Buka `script.js`, lalu isi objek `SITE_CONFIG` di bagian paling atas:
-   ```js
-   const SITE_CONFIG = {
-     heroPhoto: "assets/hero-photo.png",
-     polaroidPhoto: "assets/profile-photo.jpg"
-   };
-   ```
-
-## Cara Menambahkan Sertifikat Nanti
-
-1. Simpan file sertifikat (`.pdf`, `.jpg`, `.png`, atau `.webp`) ke dalam folder `assets/certs/`.
-2. Buka `script.js`, cari array `CERTIFICATES`, lalu isi kolom `file` sesuai ID pengalaman:
-   ```js
-   {
-     id: "org-himasta-2026",
-     ...
-     file: "assets/certs/himasta-2026.pdf"
-   }
-   ```
-3. Titik indikator pada tombol **Certificate** otomatis berubah menjadi hijau ketika file sudah terpasang, dan pengunjung bisa melihat serta mengunduh sertifikat langsung dari modal.
-
-## Cara Upload ke `https://norasmine.github.io`
-
-1. Buat repository baru di akun GitHub **`https://github.com/norasmine`** dengan nama persis:
-   ```
-   norasmine.github.io
-   ```
-   *(Pastikan visibility = **Public**, dan jangan centang "Add a README file" agar tidak bentrok saat push).*
-2. Jalankan perintah berikut di terminal dari dalam folder proyek ini:
-   ```bash
-   git remote add origin https://github.com/norasmine/norasmine.github.io.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Buka repository `norasmine.github.io` → **Settings** → **Pages**.
-4. Pada bagian **Build and deployment**, pastikan:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` / `/ (root)`
-5. Tunggu 1–2 menit. Portofolio kamu akan live di **`https://norasmine.github.io`**!
+## Cara Memperbarui Data, Foto, dan Sertifikat
+Seluruh data dipusatkan di **`data.js`**:
+1. **Foto profil / hero**: taruh file di `assets/`, lalu isi `meta.heroPhoto` (mis. `"assets/portrait-hero.png"`) dan `meta.profilePhoto` (mis. `"assets/profile-formal.jpg"`).
+2. **Foto dokumentasi**: taruh file di `assets/docs/`, lalu isi `previewPhoto` dan `documentation.photo` pada entri di `experiences`, `organisations`, atau `projects`.
+3. **Sertifikat**: taruh file di `assets/certs/`, lalu isi `certificate.file` pada entri terkait.
+4. **Bagian yang masih perlu dilengkapi dari CV**:
+   - Periode kerja *Community Satisfaction Surveyor* (`RSUP Dr. Hasan Sadikin Bandung`).
+   - Detail lengkap riset *Analisis Performa Rupiah terhadap Mata Uang Global Menggunakan X̄ Control Chart*: latar belakang, sumber penyedia data, hasil kuantitatif, perangkat lunak yang digunakan, dan peran kepenulisan.
+   - Rincian 5 program BE Himasta 2026 (`LKMM`, `SPL`, `PMB`, `Open House`, `Himasta Regeneration`), nama 3 tim `SPL 2026`, nama 2 departemen `BEM KEMA FMIPA`, dan rincian program kaderisasi `2025`.
+   - Bukti proyek spesifik untuk `Python`, `Microsoft Excel`, `Google Colab`, `HTML`, dan `JavaScript`.
