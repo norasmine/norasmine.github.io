@@ -1,27 +1,20 @@
-# Portofolio — Naura Jasmine Doelah
+# Template Portofolio Monokrom (Hitam Putih)
 
-Website portofolio interaktif **Dark Mode** berbasis HTML, CSS, dan JavaScript statis untuk GitHub Pages: **https://norasmine.github.io/**
-
-## Palet Warna & Konsep
-- **Space Cadet** `#192853` (latar utama dark mode) & **Deep Navy** `#101B3B` (kontras antar bagian)
-- **Gargoyle Gas** `#FFE14E` (aksen utama modern, tombol, highlight, dan batas grafik kontrol)
-- **Alice Blue** `#EFF8FF` (teks utama & kartu kontras dossier/kontak)
-- **Konsep**: Dinamis editorial modern — cover `PORTFOLIO` berlapis di belakang *arch* foto + tanda tangan italic `Naura Jasmine`, kartu *ID Dossier* Polaroid berklip kertas, spread kerja bernomor besar (`01`/`02`), *bento grid* organisasi, eksplorer interaktif **X̄ control chart**, **Certificate Vault** (10 slot), dan kartu penutup surat (*"and that's a wrap!"*).
+Template website portofolio editorial monokrom berbasis HTML, CSS, dan JavaScript statis (tanpa *build step*), siap langsung di-host di **GitHub Pages**.
 
 ## Struktur Folder
+
 ```text
-norasmine.github.io/
-├── index.html          # Struktur halaman & shell modal detail
-├── styles.css          # Sistem desain Dark Mode modern & responsif
-├── data.js             # Seluruh data CV (EN/ID), foto, sertifikat, & simulasi X̄
-├── script.js           # Interaktivitas, hover preview, modal, filter, & i18n
-├── assets/
-│   ├── certs/          # Simpan file sertifikat PDF/JPG/PNG/WEBP di sini
-│   ├── docs/           # Simpan foto dokumentasi di sini
-│   ├── rupiah-research.jpg
-│   ├── statistics-desk.jpg
-│   └── Naura_Jasmine_Doelah_CV.pdf
+portfolio-monochrome/
+├── index.html      # Struktur 8 halaman + modal detail
+├── styles.css      # Sistem desain monokrom (#0D0D0D, #171717, #F2F2F2, #A3A3A3, #333333)
+├── script.js       # Data placeholder, render grid, filter, dan pop-up detail
+├── assets/         # Tempat foto (otomatis hitam putih via CSS) & file sertifikat
 └── README.md
 ```
 
-Seluruh pembaruan teks, foto profil (`meta.heroPhoto`, `meta.profilePhoto`), foto dokumentasi, dan sertifikat dilakukan cukup di file **`data.js`**.
+## Cara Mengisi Konten
+
+1. Ganti teks placeholder (`[...]`) di `index.html` untuk bagian Sampul, Profil, Daftar Isi, dan Penutup.
+2. Ganti array `EXPERIENCE_ITEMS`, `ORGANISATION_ITEMS`, `PROJECT_ITEMS`, dan `GALLERY_ITEMS` di `script.js`.
+3. Simpan seluruh foto ke folder `assets/` (CSS otomatis menerapkan filter `grayscale(100%)`).
