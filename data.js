@@ -34,8 +34,8 @@ window.PORTFOLIO_DATA = {
     githubLabel: "github.com/norasmine",
     githubUrl: "https://github.com/norasmine",
     summary: {
-      en: "Third-year Statistics student at Universitas Padjadjaran with experience in student leadership, program management, and working with data. Through laboratory teaching, field surveys, and organizational roles, I have learned to explain ideas clearly, pay attention to detail, and help teams work well together. Interested in using data to understand problems and support better decisions.",
-      id: "Mahasiswa Statistika tahun ketiga di Universitas Padjadjaran dengan pengalaman dalam kepemimpinan mahasiswa, manajemen program, dan pengolahan data. Melalui pengajaran laboratorium, survei lapangan, dan peran organisasi, saya belajar menyampaikan ide secara jelas, memperhatikan detail, serta membantu tim bekerja sama dengan baik. Tertarik menggunakan data untuk memahami masalah dan mendukung pengambilan keputusan yang lebih baik."
+      en: "Third-year Statistics student at Universitas Padjadjaran combining data analysis, SQL lab teaching, and student leadership. Focused on turning raw numbers into clear decisions and well-run programs.",
+      id: "Mahasiswa Statistika tahun ketiga di Universitas Padjadjaran dengan latar analisis data, asistensi lab SQL, dan kepemimpinan mahasiswa. Berfokus mengubah angka mentah menjadi keputusan jelas dan program yang terstruktur."
     },
     highlights: [
       { value: "30", suffix: "+", label: { en: "Students Taught Weekly (SQL Lab)", id: "Mahasiswa Dibimbing / Minggu (Lab SQL)" } },
@@ -50,12 +50,12 @@ window.PORTFOLIO_DATA = {
     location: "Sumedang, West Java, Indonesia",
     period: { en: "Aug 2024 – Feb 2028 (Expected)", id: "Agu 2024 – Feb 2028 (Estimasi)" },
     degree: {
-      en: "Bachelor's Degree in Statistics (focus on statistical analysis, data processing, and quantitative methods)",
-      id: "Sarjana Statistika (fokus pada analisis statistika, pengolahan data, dan metode kuantitatif)"
+      en: "B.Sc. in Statistics — Quantitative Methods & Data Processing",
+      id: "S1 Statistika — Metode Kuantitatif & Pengolahan Data"
     },
     description: {
-      en: "Studying statistical theory, data processing, and quantitative methods, with a focus on turning data into clear and useful insights. Gaining practical experience through coursework and projects in statistical modeling, time series, spatial analysis, data mining, database management, and statistical quality control using R.",
-      id: "Mempelajari teori statistika, pengolahan data, dan metode kuantitatif dengan fokus mengubah data menjadi wawasan yang jelas dan bermanfaat. Memperoleh pengalaman praktis melalui mata kuliah dan proyek di bidang pemodelan statistika, deret waktu, analisis spasial, data mining, manajemen basis data, dan pengendalian kualitas statistika menggunakan R."
+      en: "Core focus in modeling, time series, spatial analysis, data mining, databases, and statistical quality control using R.",
+      id: "Fokus utama pada pemodelan, deret waktu, analisis spasial, data mining, basis data, dan pengendalian kualitas statistika menggunakan R."
     },
     coursework: [
       { en: "Statistical Modeling", id: "Pemodelan Statistika" },
@@ -121,8 +121,8 @@ window.PORTFOLIO_DATA = {
       metric: { en: "Primary Survey Data", id: "Data Survei Primer" },
       previewPhoto: "",
       summary: {
-        en: "Served in field data collection at RSUP Dr. Hasan Sadikin Bandung, conducting structured community satisfaction surveys directly with respondents to support reliable healthcare service evaluation.",
-        id: "Terlibat dalam pengumpulan data lapangan di RSUP Dr. Hasan Sadikin Bandung melalui survei kepuasan masyarakat terstruktur secara langsung bersama responden guna mendukung evaluasi kualitas layanan kesehatan."
+        en: "Collected structured patient satisfaction survey data directly with respondents to support healthcare evaluation.",
+        id: "Mengumpulkan data survei kepuasan masyarakat secara langsung untuk evaluasi layanan kesehatan."
       },
       responsibilities: {
         en: [
@@ -167,8 +167,8 @@ window.PORTFOLIO_DATA = {
       metric: { en: "Team of 9 · 6 Programs · 5/6 KPIs Met", id: "Tim 9 Orang · 6 Program · 5/6 KPI Tercapai" },
       previewPhoto: "",
       summary: {
-        en: "Led a team of 9 in BE Himasta Kabinet Madya Prakarsa 2026, managing member mapping, leadership training, freshmen orientation, and regeneration across 6 main programs (verified via LPJ 2026).",
-        id: "Memimpin tim beranggotakan 9 orang di BE Himasta Kabinet Madya Prakarsa 2026, mengelola pemetaan anggota, pelatihan kepemimpinan, kaderisasi mahasiswa baru, dan regenerasi melalui 6 program utama (data terverifikasi dari LPJ 2026)."
+        en: "Led 9 staff across 6 cadre programs (mapping, training, orientation, regeneration) — 5/6 KPIs achieved.",
+        id: "Memimpin 9 staf di 6 program kaderisasi (pemetaan, pelatihan, orientasi, regenerasi) — 5/6 KPI tercapai."
       },
       responsibilities: {
         en: [
@@ -205,8 +205,8 @@ window.PORTFOLIO_DATA = {
       metric: { en: "115 Staff · 96.95% Avg Attendance", id: "115 Staf · 96,95% Kehadiran" },
       previewPhoto: "",
       summary: {
-        en: "Supervised 115 committee staff across 3 project teams alongside Trio SPL, Steering Committee, and Cadre Development — keeping SPL 2026 aligned across 11 operational divisions.",
-        id: "Mendampingi 115 panitia di 3 tim proyek bersama Trio SPL, Steering Committee, dan Departemen Kaderisasi guna menjaga keselarasan pelaksanaan SPL 2026 pada 11 divisi operasional."
+        en: "Supervised 115 staff across 3 teams and 11 operational divisions — 96.95% avg attendance across SPL 2026.",
+        id: "Mendampingi 115 staf di 3 tim dan 11 divisi operasional — rata-rata kehadiran 96,95% di SPL 2026."
       },
       responsibilities: {
         en: [
@@ -365,8 +365,8 @@ window.PORTFOLIO_DATA = {
       metric: { en: "Regeneration Roadmap", id: "Roadmap Regenerasi" },
       previewPhoto: "",
       summary: {
-        en: "Served as Cadre Development staff in BE Himasta Kabinet Katalisator Harmoni 2025 — taking charge of Himasta Regeneration while supporting the same core department program ecosystem as 2026 at the staff level.",
-        id: "Menjabat sebagai staf Departemen Kaderisasi pada BE Himasta Kabinet Katalisator Harmoni 2025 — bertanggung jawab atas Himasta Regeneration serta mendukung rangkaian program inti departemen yang serupa dengan 2026 pada peran staf."
+        en: "Staff role supporting the core cadre cycle; led Himasta Regeneration and its leadership roadmap.",
+        id: "Staf pendukung siklus kaderisasi inti; memimpin Himasta Regeneration dan penyusunan roadmap kepemimpinan."
       },
       responsibilities: {
         en: [
@@ -399,8 +399,8 @@ window.PORTFOLIO_DATA = {
       previewPhoto: "assets/rupiah-research.jpg",
       paperPdf: "assets/docs/RES-01_Paper.pdf",
       summary: {
-        en: "Investigated whether Indonesia's Rupiah depreciation against SDR (Apr 2021 – Apr 2026) was a local anomaly or part of a global trend, comparing 155 currencies via Z-score standardization and X̄ control charts (L = 2).",
-        id: "Mengkaji apakah pelemahan Rupiah terhadap SDR (Apr 2021 – Apr 2026) merupakan anomali domestik atau tren global dengan membandingkan 155 mata uang melalui standardisasi Z-score dan X̄ control chart (L = 2)."
+        en: "Compared IDR against 155 global currencies vs SDR (2021–2026) using Z-scores and X̄ control charts (L=2).",
+        id: "Membandingkan IDR terhadap 155 mata uang global vs SDR (2021–2026) dengan Z-score dan X̄ control chart (L=2)."
       },
       archive: {
         background: {
@@ -496,10 +496,10 @@ window.PORTFOLIO_DATA = {
 
   skills: {
     hard: [
-      { key: "R", label: "R", evidence: { en: "Explicitly stated in CV Education for coursework and projects in statistical modeling, time series, spatial analysis, data mining, database management, and statistical quality control using R.", id: "Tercantum di bagian Pendidikan CV untuk mata kuliah dan proyek pemodelan statistika, deret waktu, analisis spasial, data mining, manajemen basis data, dan pengendalian kualitas statistika menggunakan R." }, links: [{ label: "Education · Unpad", href: "#education" }] },
-      { key: "Python", label: "Python", evidence: { en: "Listed under Hard Skills in the CV and explicitly cited in RES-01 (SNSA V 2026) for collecting 155-country exchange rate tables from XE Currency Tables.", id: "Tercantum pada Hard Skills di CV dan disebutkan eksplisit dalam publikasi RES-01 (SNSA V 2026) untuk pengambilan data nilai tukar 155 negara dari XE." }, links: [{ label: "RES-01 · Rupiah X̄ Paper", href: "#riset", openModal: { type: "proj", id: "proj-rupiah-xbar" } }] },
-      { key: "SQL", label: "SQL", evidence: { en: "Applied weekly as Laboratory Assistant, Database Course — guiding 30+ students in practical SQL exercises, finding and fixing query errors, and understanding results.", id: "Digunakan setiap minggu sebagai Asisten Laboratorium Mata Kuliah Basis Data — membimbing 30+ mahasiswa dalam latihan SQL, memperbaiki error kueri, dan memahami hasilnya." }, links: [{ label: "EXP-01 · Lab Assistant", href: "#experience", openModal: { type: "exp", id: "exp-aslab" } }] },
-      { key: "Excel", label: "Microsoft Excel", evidence: { en: "Listed under Hard Skills in the CV. Specific project evidence is not detailed in the CV and can be linked later.", id: "Tercantum pada bagian Hard Skills di CV. Bukti proyek spesifik belum dirinci di CV dan dapat ditautkan kemudian." }, links: [] },
+      { key: "R", label: "R", evidence: { en: "Used across Unpad coursework: modeling, time series, spatial analysis, data mining, databases, and SPC.", id: "Digunakan pada mata kuliah Unpad: pemodelan, deret waktu, spasial, data mining, basis data, dan SPC." }, links: [{ label: "Education · Unpad", href: "#education" }] },
+      { key: "Python", label: "Python", evidence: { en: "Collected 155-country exchange rate tables from XE in the published RES-01 paper (SNSA V 2026).", id: "Mengambil data nilai tukar 155 negara dari XE pada publikasi RES-01 (SNSA V 2026)." }, links: [{ label: "RES-01 · Rupiah X̄ Paper", href: "#riset", openModal: { type: "proj", id: "proj-rupiah-xbar" } }] },
+      { key: "SQL", label: "SQL", evidence: { en: "Taught weekly SQL lab sessions and query debugging for 30+ students (EXP-01).", id: "Mengajar praktikum SQL dan perbaikan kueri mingguan untuk 30+ mahasiswa (EXP-01)." }, links: [{ label: "EXP-01 · Lab Assistant", href: "#experience", openModal: { type: "exp", id: "exp-aslab" } }] },
+      { key: "Excel", label: "Microsoft Excel", evidence: { en: "Listed in CV Hard Skills — project proof to be linked later.", id: "Tercantum di Hard Skills CV — bukti proyek menyusul." }, links: [] },
       { key: "Colab", label: "Google Colab", evidence: { en: "Listed under Hard Skills in the CV. Specific notebook evidence is not detailed in the CV and can be linked later.", id: "Tercantum pada bagian Hard Skills di CV. Bukti notebook spesifik belum dirinci di CV dan dapat ditautkan kemudian." }, links: [] },
       { key: "HTML", label: "HTML", evidence: { en: "Listed under Hard Skills in the CV.", id: "Tercantum pada bagian Hard Skills di CV." }, links: [] },
       { key: "JS", label: "JavaScript", evidence: { en: "Listed under Hard Skills in the CV.", id: "Tercantum pada bagian Hard Skills di CV." }, links: [] }

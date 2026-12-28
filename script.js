@@ -295,7 +295,9 @@
     track.innerHTML = filtered
       .map(({ org, origIdx }, i) => {
         const tone = tones[origIdx % tones.length];
-        const bullets = t(org.responsibilities).slice(0, 3);
+        const hasCert = Boolean(org.certificate && org.certificate.file);
+        const viewCertLbl = lang === "id" ? "LIHAT SERTIFIKAT" : "VIEW CERTIFICATE";
+        const detailsLbl = lang === "id" ? "LIHAT DETAIL" : "DETAILS";
         return `
         <article class="org-slide" data-tone="${tone}">
           <div class="org-slide-left">
@@ -306,16 +308,18 @@
             <div>
               <div class="slide-big-idx">${String(i + 1).padStart(2, "0")}</div>
               <p class="slide-org-name">${esc(org.organization)}</p>
-              <p class="slide-meta-line">${esc(t(org.period))} &middot; ${esc(org.location)}</p>
+              <p class="slide-meta-line">${esc(t(org.period))}</p>
             </div>
-            <button type="button" class="mag-btn btn-mustard" data-open-type="org" data-open-idx="${origIdx}">${esc(certLbl)} &rarr;</button>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button type="button" class="mag-btn btn-mustard" data-open-type="org" data-open-idx="${origIdx}">${esc(detailsLbl)} &rarr;</button>
+              ${hasCert ? `<button type="button" class="mag-btn btn-cream-outline" data-open-type="org" data-open-idx="${origIdx}" data-open-tab="cert">${esc(viewCertLbl)}</button>` : ""}
+            </div>
           </div>
           <div class="org-slide-right">
             <div>
               <h3 class="slide-role-title">${esc(t(org.role))}</h3>
               <p class="slide-summary">${esc(t(org.summary))}</p>
             </div>
-            <ul class="slide-bullets">${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
             <div class="slide-foot">
               <span class="slide-metric-pill">${esc(t(org.metric))}</span>
               <span class="mono-kicker">${String(i + 1).padStart(2, "0")} / ${String(filtered.length).padStart(2, "0")}</span>
@@ -612,7 +616,11 @@
   const bindModalTriggers = (root) =>
     root.querySelectorAll("[data-open-type]").forEach((btn) =>
       btn.addEventListener("click", () =>
-        openModal(btn.getAttribute("data-open-type"), Number(btn.getAttribute("data-open-idx")))
+        openModal(
+          btn.getAttribute("data-open-type"),
+          Number(btn.getAttribute("data-open-idx")),
+          btn.getAttribute("data-open-tab") || null
+        )
       )
     );
 
@@ -731,10 +739,10 @@
     modalActions.innerHTML = actionBtns.join("");
   };
 
-  const openModal = (mode, idx = 0) => {
+  const openModal = (mode, idx = 0, initialTab = null) => {
     modalMode = mode;
     modalIndex = idx;
-    modalTab = mode === "org" ? "resp" : mode === "proj" ? "fields" : "summary";
+    modalTab = initialTab || (mode === "org" ? "resp" : mode === "proj" ? "fields" : "summary");
     modalDialog.style.animation = "none";
     void modalDialog.offsetWidth;
     modalDialog.style.animation = "";
