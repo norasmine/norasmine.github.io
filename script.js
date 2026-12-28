@@ -514,7 +514,12 @@
       btn.textContent = lnk.label;
       btn.addEventListener("click", () => {
         if (lnk.openModal) {
-          const arr = lnk.openModal.type === "exp" ? DATA.experiences : DATA.organisations;
+          const arr =
+            lnk.openModal.type === "exp"
+              ? DATA.experiences
+              : lnk.openModal.type === "proj"
+                ? DATA.projects
+                : DATA.organisations;
           const idx = arr.findIndex((i) => i.id === lnk.openModal.id);
           if (idx >= 0) openModal(lnk.openModal.type, idx);
         } else if (lnk.href) {
@@ -717,7 +722,13 @@
 
     modalPrev.disabled = len <= 1;
     modalNext.disabled = len <= 1;
-    if (certUrl) modalActions.innerHTML = `<a href="${esc(certUrl)}" target="_blank" rel="noopener noreferrer" class="modal-nav-btn">${esc(A.openFile)}</a>`;
+    const actionBtns = [];
+    if (modalMode === "proj" && DATA.projects[modalIndex]?.paperPdf) {
+      const lbl = lang === "id" ? "Baca Paper (PDF)" : "Read Paper (PDF)";
+      actionBtns.push(`<a href="${esc(DATA.projects[modalIndex].paperPdf)}" target="_blank" rel="noopener noreferrer" class="modal-nav-btn">${esc(lbl)} &nearr;</a>`);
+    }
+    if (certUrl) actionBtns.push(`<a href="${esc(certUrl)}" target="_blank" rel="noopener noreferrer" class="modal-nav-btn">${esc(A.openFile)}</a>`);
+    modalActions.innerHTML = actionBtns.join("");
   };
 
   const openModal = (mode, idx = 0) => {
@@ -839,6 +850,186 @@
   );
   sigmaSlider.addEventListener("input", () => { sigmaLimit = parseFloat(sigmaSlider.value); renderXbar(); });
 
+  // Research Dashboard (Real Data from SNSA V 2026 Paper)
+  let selectedTop10Code = "IDR";
+  let selectedSdrCode = "USD";
+
+  const renderResearchDashboard = () => {
+    const D = DATA.researchDashboard;
+    if (!D) return;
+    const isId = lang === "id";
+
+    // Dashboard bilingual chrome labels
+    document.getElementById("read-paper-lbl").textContent = isId
+      ? "BACA PAPER LENGKAP (PDF · 8 HALAMAN)"
+      : "READ FULL PAPER (PDF · 8 PAGES)";
+    document.getElementById("dtab-top10").textContent = isId ? "TOP 10 PERINGKAT" : "TOP 10 RANKING";
+    document.getElementById("dtab-sdr").textContent = isId ? "KERANJANG SDR" : "SDR BASKET";
+    document.getElementById("dtab-timeline").textContent = isId ? "LINIMASA '21–'26" : "TIMELINE '21–'26";
+    document.getElementById("dtab-sim").innerHTML = isId
+      ? '<span class="xbar-sym">X</span> SIMULATOR'
+      : '<span class="xbar-sym">X</span> SIMULATOR';
+    document.getElementById("dp-top10-title").textContent = isId
+      ? "10 MATA UANG TERLEMAH VS SDR (TABEL 2)"
+      : "TOP 10 WEAKEST CURRENCIES VS SDR (TABLE 2)";
+    document.getElementById("dp-top10-sub").textContent = isId
+      ? "Nilai standarisasi asli dari SNSA V (2026) · klik batang untuk detail."
+      : "Exact standardized values from SNSA V (2026) · click any bar to inspect.";
+    document.getElementById("top10-footnote").textContent = isId
+      ? "*Pada Tabel 2 naskah asli, label negara INR dan BTN tertukar (keduanya 2,873633)."
+      : "*Paper Table 2 swaps the printed country labels between INR and BTN (both 2.873633).";
+    document.getElementById("dp-sdr-title").textContent = isId
+      ? "KOMPOSISI KERANJANG SDR IMF (AGU 2023)"
+      : "IMF SDR BASKET COMPOSITION (AUG 2023)";
+    document.getElementById("dp-sdr-sub").textContent = isId
+      ? "Tolok ukur netral yang dipakai di riset alih-alih USD saja."
+      : "Neutral benchmark used in the paper instead of USD alone.";
+    document.getElementById("dp-tl-title").textContent = isId
+      ? "LINTASAN IDR VS MATA UANG GLOBAL (2021–2026)"
+      : "IDR TRAJECTORY VS GLOBAL PEERS (2021–2026)";
+    document.getElementById("dp-tl-sub").textContent = isId
+      ? "Ringkasan temuan Gambar 1–6 & Tabel 1 pada naskah publikasi."
+      : "Summary of findings across Figures 1–6 & Table 1 of the paper.";
+    document.getElementById("t1-kicker").textContent = isId
+      ? "CONTOH DATA — TABEL 1 (IDR / SDR)"
+      : "SAMPLE DATA — TABLE 1 (IDR / SDR)";
+
+    // KPI Strip
+    document.getElementById("dash-kpis").innerHTML = D.kpis
+      .map(
+        (k) => `
+      <div class="dash-kpi">
+        <dt>${esc(t(k.label))}</dt>
+        <dd>${esc(k.value)}</dd>
+        <span class="dash-kpi-sub">${esc(t(k.sub))}</span>
+      </div>`
+      )
+      .join("");
+
+    // Panel 1: Top 10 Horizontal Bar Chart
+    const maxZ = 4.1;
+    const uclPct = (2.0 / maxZ) * 100;
+    const chartEl = document.getElementById("top10-chart");
+    chartEl.innerHTML = D.top10
+      .map((item) => {
+        const w = Math.min(100, (item.z / maxZ) * 100).toFixed(2);
+        const isAct = item.code === selectedTop10Code;
+        return `
+        <button type="button" class="top10-row${item.isIdr ? " is-idr" : ""}${isAct ? " is-active" : ""}" data-code="${esc(item.code)}">
+          <span class="top10-label">#${item.rank} ${esc(item.code)}</span>
+          <span class="top10-track">
+            <span class="top10-fill" style="width:${w}%"></span>
+            <span class="top10-ucl-tick" style="left:${uclPct.toFixed(1)}%" aria-hidden="true"></span>
+          </span>
+          <span class="top10-val">${item.z.toFixed(2)}</span>
+        </button>`;
+      })
+      .join("");
+
+    // Place vertical L=2 UCL guide aligned across track column using CSS calc via wrapper or inline note
+    const renderTop10Inspector = () => {
+      const sel = D.top10.find((x) => x.code === selectedTop10Code) || D.top10[6];
+      document.getElementById("top10-inspector").innerHTML =
+        `<strong>#${sel.rank} ${esc(sel.code)} (${esc(t(sel.country))})</strong> &middot; ` +
+        `Z = <strong>${sel.z.toFixed(6)}</strong> &middot; ` +
+        `<span class="txt-ooc">${esc(isId ? "DI ATAS L = 2 UCL" : "ABOVE L = 2 UCL")}</span> &mdash; ${esc(t(sel.note))}`;
+    };
+    chartEl.querySelectorAll(".top10-row").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        selectedTop10Code = btn.getAttribute("data-code");
+        chartEl.querySelectorAll(".top10-row").forEach((b) =>
+          b.classList.toggle("is-active", b.getAttribute("data-code") === selectedTop10Code)
+        );
+        renderTop10Inspector();
+      })
+    );
+    renderTop10Inspector();
+
+    // Panel 2: SDR Basket Donut Chart
+    const donut = document.getElementById("sdr-donut");
+    donut.innerHTML = "";
+    const R = 74, C = 2 * Math.PI * R;
+    let offset = 0;
+    D.sdrBasket.forEach((sl) => {
+      const dash = (sl.weight / 100) * C;
+      const circle = svgEl("circle", {
+        cx: 110,
+        cy: 110,
+        r: R,
+        fill: "none",
+        stroke: sl.color,
+        "stroke-width": sl.code === selectedSdrCode ? 34 : 28,
+        "stroke-dasharray": `${dash.toFixed(2)} ${(C - dash).toFixed(2)}`,
+        "stroke-dashoffset": (-offset).toFixed(2),
+        transform: "rotate(-90 110 110)",
+        class: `sdr-slice${sl.code === selectedSdrCode ? " is-active" : ""}`,
+        "data-sdr": sl.code
+      });
+      circle.addEventListener("click", () => {
+        selectedSdrCode = sl.code;
+        renderResearchDashboard();
+      });
+      donut.appendChild(circle);
+      offset += dash;
+    });
+    const activeSdr = D.sdrBasket.find((s) => s.code === selectedSdrCode) || D.sdrBasket[0];
+    donut.appendChild(svgEl("text", { x: 110, y: 105, "text-anchor": "middle", fill: "#F4F1EA", "font-family": "Archivo Black, sans-serif", "font-size": 24 }, activeSdr.code));
+    donut.appendChild(svgEl("text", { x: 110, y: 128, "text-anchor": "middle", fill: "#F4B63E", "font-family": "IBM Plex Mono, monospace", "font-size": 14, "font-weight": 700 }, `${activeSdr.weight.toFixed(2)}%`));
+
+    const legend = document.getElementById("sdr-legend");
+    legend.innerHTML = D.sdrBasket
+      .map(
+        (sl) => `
+      <button type="button" class="sdr-leg-btn${sl.code === selectedSdrCode ? " is-active" : ""}" data-sdr="${esc(sl.code)}">
+        <span class="sdr-leg-name"><span class="sdr-dot" style="background:${sl.color}"></span>${esc(sl.code)} &middot; ${esc(t(sl.name))}</span>
+        <span class="sdr-leg-wt">${sl.weight.toFixed(2)}%</span>
+      </button>`
+      )
+      .join("");
+    legend.querySelectorAll(".sdr-leg-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        selectedSdrCode = b.getAttribute("data-sdr");
+        renderResearchDashboard();
+      })
+    );
+    document.getElementById("sdr-inspector").innerHTML = isId
+      ? `<strong>${esc(activeSdr.code)} (${esc(t(activeSdr.name))})</strong> menyumbang <strong>${activeSdr.weight.toFixed(2)}%</strong> dari keranjang SDR IMF (Agustus 2023) yang dipakai untuk menstandarkan 155 mata uang.`
+      : `<strong>${esc(activeSdr.code)} (${esc(t(activeSdr.name))})</strong> holds a <strong>${activeSdr.weight.toFixed(2)}%</strong> weight inside the IMF SDR basket (Aug 2023) used as the neutral benchmark across 155 currencies.`;
+
+    // Panel 3: Timeline & Table 1 Sample
+    document.getElementById("tl-grid").innerHTML = D.timeline
+      .map(
+        (pt) => `
+      <article class="tl-card${pt.status === "ooc" ? " is-ooc" : pt.status === "peak" ? " is-peak" : pt.status === "warn" ? " is-warn" : ""}">
+        <div class="tl-head">
+          <span class="tl-year">${esc(pt.year)}</span>
+          <span class="tl-tag">${esc(t(pt.tag))}</span>
+        </div>
+        <p class="tl-desc">${esc(t(pt.desc))}</p>
+      </article>`
+      )
+      .join("");
+
+    document.querySelector("#t1-table tbody").innerHTML = D.table1Sample
+      .map((r) => `<tr><td>${esc(r.date)}</td><td>${esc(r.usd)}</td><td>${esc(r.eur)}</td><td>${esc(r.idr)}</td></tr>`)
+      .join("");
+  };
+
+  // Dashboard Tab Switching
+  document.querySelectorAll(".dash-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-dash-tab");
+      document.querySelectorAll(".dash-tab").forEach((tb) => {
+        const active = tb === tab;
+        tb.classList.toggle("is-active", active);
+        tb.setAttribute("aria-selected", String(active));
+      });
+      ["top10", "sdr", "timeline", "sim"].forEach((id) => {
+        document.getElementById(`dpane-${id}`).hidden = id !== target;
+      });
+    });
+  });
+
   const renderAll = () => {
     document.documentElement.lang = lang;
     renderUiText();
@@ -848,6 +1039,7 @@
     renderExperiences();
     renderOrganisations();
     renderProjects();
+    renderResearchDashboard();
     renderSkills();
     renderContact();
     renderXbar();

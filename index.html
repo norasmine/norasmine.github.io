@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -524,42 +524,109 @@
           </div>
         </div>
 
+        <!-- Real Published Paper KPI Strip (Strictly from SNSA V 2026) -->
+        <dl class="dash-kpis reveal" id="dash-kpis" aria-label="Published paper highlights"></dl>
+
         <div class="research-grid reveal">
-          <!-- Featured RES-01 Pop-Up Magazine Card -->
-          <div id="project-grid"></div>
+          <!-- Featured RES-01 Pop-Up Magazine Card + Direct PDF CTA -->
+          <div class="proj-col">
+            <div id="project-grid"></div>
+            <a href="assets/docs/RES-01_Paper.pdf" target="_blank" rel="noopener noreferrer" class="mag-btn btn-mustard paper-cta-btn" id="read-paper-btn">
+              <span id="read-paper-lbl">READ FULL PAPER (PDF &middot; 8 PAGES)</span> &nearr;
+            </a>
+          </div>
 
-          <!-- Interactive X̄ Control Chart Explorer -->
-          <figure class="sim-panel">
-            <div class="sim-head">
-              <div>
-                <h3 class="sim-title" data-ui="research.simTitle">Interactive X&#772; Control Chart Explorer</h3>
-                <p class="sim-disclaimer" data-ui="research.simDisclaimer">Illustrative simulation only &mdash; not actual values from the published paper.</p>
-              </div>
-              <span class="sim-status" id="sim-ooc-badge">0 / 12 OOC</span>
+          <!-- 4-Tab Interactive ANALOG Research Dashboard -->
+          <div class="sim-panel dash-board">
+            <div class="dash-tabs" role="tablist" aria-label="Research dashboard views">
+              <button type="button" class="dash-tab is-active" data-dash-tab="top10" role="tab" aria-selected="true" id="dtab-top10">TOP 10 RANKING</button>
+              <button type="button" class="dash-tab" data-dash-tab="sdr" role="tab" aria-selected="false" id="dtab-sdr">SDR BASKET</button>
+              <button type="button" class="dash-tab" data-dash-tab="timeline" role="tab" aria-selected="false" id="dtab-timeline">TIMELINE &rsquo;21&ndash;&rsquo;26</button>
+              <button type="button" class="dash-tab" data-dash-tab="sim" role="tab" aria-selected="false" id="dtab-sim"><span class="xbar-sym">X</span> SIMULATOR</button>
             </div>
 
-            <div class="sim-controls">
-              <div class="sim-tabs" role="tablist" aria-label="Simulation scenario">
-                <button type="button" class="sim-tab is-active" data-scenario="stable" role="tab" aria-selected="true" data-ui="research.scenStable">Stable</button>
-                <button type="button" class="sim-tab" data-scenario="shift" role="tab" aria-selected="false" data-ui="research.scenShift">Mean Shift</button>
-                <button type="button" class="sim-tab" data-scenario="volatile" role="tab" aria-selected="false" data-ui="research.scenVolatile">High Volatility</button>
+            <!-- Panel 1: Real Table 2 Top 10 Bar Chart -->
+            <div class="dash-pane" id="dpane-top10" role="tabpanel">
+              <div class="sim-head">
+                <div>
+                  <h3 class="sim-title" id="dp-top10-title">TOP 10 WEAKEST CURRENCIES VS SDR (TABLE 2)</h3>
+                  <p class="sim-disclaimer" id="dp-top10-sub">Exact standardized values from SNSA V (2026) &middot; click any bar to inspect.</p>
+                </div>
+                <span class="sim-status" id="dp-idr-badge">IDR: #7 / 155</span>
               </div>
-
-              <label class="sim-slider" for="sigma-slider">
-                <span data-ui="research.limits">Limits</span>: <strong id="sigma-readout">&plusmn;2.0&sigma;</strong>
-                <input type="range" id="sigma-slider" min="1.5" max="3.0" step="0.5" value="2.0" />
-              </label>
+              <div class="top10-chart" id="top10-chart"></div>
+              <div class="sim-inspector" id="top10-inspector"></div>
+              <p class="dash-footnote" id="top10-footnote">*Paper Table 2 swaps the printed country labels between INR and BTN (both 2.873633).</p>
             </div>
 
-            <svg viewBox="0 0 520 215" class="sim-svg" id="xbar-svg" role="img" aria-label="Interactive X-bar control chart"></svg>
+            <!-- Panel 2: Real Aug 2023 SDR Basket Donut -->
+            <div class="dash-pane" id="dpane-sdr" role="tabpanel" hidden>
+              <div class="sim-head">
+                <div>
+                  <h3 class="sim-title" id="dp-sdr-title">IMF SDR BASKET COMPOSITION (AUG 2023)</h3>
+                  <p class="sim-disclaimer" id="dp-sdr-sub">Neutral benchmark used in the paper instead of USD alone.</p>
+                </div>
+                <span class="sim-status">100.00%</span>
+              </div>
+              <div class="sdr-layout">
+                <svg viewBox="0 0 220 220" class="sdr-donut" id="sdr-donut" role="img" aria-label="SDR basket composition donut chart"></svg>
+                <div class="sdr-legend" id="sdr-legend"></div>
+              </div>
+              <div class="sim-inspector" id="sdr-inspector"></div>
+            </div>
 
-            <div class="sim-inspector" id="sim-inspector"></div>
-          </figure>
+            <!-- Panel 3: Real 2021-2026 Progression Timeline & Table 1 Sample -->
+            <div class="dash-pane" id="dpane-timeline" role="tabpanel" hidden>
+              <div class="sim-head">
+                <div>
+                  <h3 class="sim-title" id="dp-tl-title">IDR TRAJECTORY VS GLOBAL PEERS (2021&ndash;2026)</h3>
+                  <p class="sim-disclaimer" id="dp-tl-sub">Summary of findings across Figures 1&ndash;6 &amp; Table 1 of the paper.</p>
+                </div>
+                <span class="sim-status" id="dp-tl-badge">L = 2 UCL</span>
+              </div>
+              <div class="tl-grid" id="tl-grid"></div>
+              <div class="t1-wrap">
+                <span class="mono-kicker t1-kicker" id="t1-kicker">SAMPLE DATA &mdash; TABLE 1 (IDR / SDR)</span>
+                <table class="t1-table" id="t1-table">
+                  <thead><tr><th>Date</th><th>USD</th><th>EUR</th><th>IDR</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Panel 4: Interactive X̄ Control Chart Simulator -->
+            <div class="dash-pane" id="dpane-sim" role="tabpanel" hidden>
+              <div class="sim-head">
+                <div>
+                  <h3 class="sim-title" data-ui="research.simTitle">Interactive X&#772; Control Chart Explorer</h3>
+                  <p class="sim-disclaimer" data-ui="research.simDisclaimer">Illustrative simulation only &mdash; not actual values from the published paper.</p>
+                </div>
+                <span class="sim-status" id="sim-ooc-badge">0 / 12 OOC</span>
+              </div>
+
+              <div class="sim-controls">
+                <div class="sim-tabs" role="tablist" aria-label="Simulation scenario">
+                  <button type="button" class="sim-tab is-active" data-scenario="stable" role="tab" aria-selected="true" data-ui="research.scenStable">Stable</button>
+                  <button type="button" class="sim-tab" data-scenario="shift" role="tab" aria-selected="false" data-ui="research.scenShift">Mean Shift</button>
+                  <button type="button" class="sim-tab" data-scenario="volatile" role="tab" aria-selected="false" data-ui="research.scenVolatile">High Volatility</button>
+                </div>
+
+                <label class="sim-slider" for="sigma-slider">
+                  <span data-ui="research.limits">Limits</span>: <strong id="sigma-readout">&plusmn;2.0&sigma;</strong>
+                  <input type="range" id="sigma-slider" min="1.5" max="3.0" step="0.5" value="2.0" />
+                </label>
+              </div>
+
+              <svg viewBox="0 0 520 215" class="sim-svg" id="xbar-svg" role="img" aria-label="Interactive X-bar control chart"></svg>
+
+              <div class="sim-inspector" id="sim-inspector"></div>
+            </div>
+          </div>
         </div>
 
         <div class="page-folios light-folios">
           <span>14</span>
-          <span class="folio-label">RESEARCH &amp; CONTROL CHARTS</span>
+          <span class="folio-label">RESEARCH DASHBOARD &amp; CONTROL CHARTS</span>
           <span>15</span>
         </div>
       </div>
@@ -709,7 +776,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=15"></script>
-  <script src="script.js?v=15"></script>
+  <script src="data.js?v=17"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>

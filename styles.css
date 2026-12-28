@@ -1238,9 +1238,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .entry-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem 0.6rem;
   font-family: var(--font-mono);
   font-size: 0.66rem;
   font-weight: 700;
@@ -1248,6 +1249,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   text-transform: uppercase;
   margin-bottom: 0.9rem;
 }
+.entry-top > span:first-child { white-space: nowrap; }
 .entry-badge {
   background: var(--ink);
   color: var(--mustard);
@@ -2252,4 +2254,275 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     .entry-card:hover > :not(.card-preview) { opacity: 1; }
     .entry-card:hover { transform: none; }
   }
+}
+
+/* ==========================================================================
+   RESEARCH DASHBOARD (SNSA V 2026 — ANALOG Magazine Edition)
+   ========================================================================== */
+.dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.dash-kpi {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2.5px solid var(--paper);
+  box-shadow: 6px 6px 0 var(--mustard);
+  padding: 1rem 1.15rem;
+  transition: transform 0.24s var(--ease-pop), box-shadow 0.24s var(--ease-spring);
+}
+.dash-kpi:nth-child(2) { box-shadow: 6px 6px 0 var(--orange); }
+.dash-kpi:nth-child(3) { box-shadow: 6px 6px 0 var(--green); }
+.dash-kpi:nth-child(4) { background: var(--orange); color: var(--ink); border-color: var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.dash-kpi:hover { transform: translateY(-6px); }
+.dash-kpi dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+.dash-kpi dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  line-height: 1.05;
+  margin-block: 0.25rem;
+  color: var(--mustard);
+}
+.dash-kpi:nth-child(4) dd { color: var(--ink); }
+.dash-kpi-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  opacity: 0.78;
+}
+
+.proj-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.paper-cta-btn {
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+.dash-board { gap: 1rem; }
+.dash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid rgba(244, 241, 234, 0.2);
+}
+.dash-tab {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 241, 234, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  transition: transform 0.18s var(--ease-pop), background-color 0.18s ease, color 0.18s ease;
+}
+.dash-tab:hover { transform: translateY(-2px); border-color: var(--mustard); }
+.dash-tab.is-active {
+  background: var(--mustard);
+  border-color: var(--mustard);
+  color: var(--ink);
+}
+.dash-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: tabSlideIn 0.26s var(--ease-spring);
+}
+
+/* Top 10 Horizontal Bar Chart */
+.top10-chart {
+  position: relative;
+  display: grid;
+  gap: 0.44rem;
+  padding: 0.6rem 0;
+}
+.top10-ucl-line {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  border-left: 2px dashed var(--mustard);
+  pointer-events: none;
+  z-index: 2;
+}
+.top10-ucl-tag {
+  position: absolute;
+  top: -0.95rem;
+  left: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: var(--mustard);
+  white-space: nowrap;
+}
+.top10-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 56px;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.22rem 0.4rem;
+  border-radius: 6px;
+  text-align: left;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.top10-row:hover, .top10-row.is-active {
+  background: rgba(244, 241, 234, 0.1);
+  transform: translateX(3px);
+}
+.top10-row.is-idr { background: rgba(236, 106, 59, 0.2); }
+.top10-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.top10-row.is-idr .top10-label { color: var(--mustard); }
+.top10-track {
+  position: relative;
+  height: 16px;
+  background: rgba(244, 241, 234, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.top10-fill {
+  display: block;
+  height: 100%;
+  background: var(--cobalt);
+  border-radius: 4px;
+  transition: width 0.5s var(--ease-spring);
+}
+.top10-row.is-idr .top10-fill { background: var(--orange); }
+.top10-val {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--paper);
+}
+.dash-footnote {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(244, 241, 234, 0.65);
+  font-style: italic;
+}
+
+/* SDR Basket Donut */
+.sdr-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 0.5rem;
+}
+.sdr-donut { width: 100%; max-width: 200px; height: auto; margin-inline: auto; }
+.sdr-slice {
+  cursor: pointer;
+  transition: opacity 0.2s ease, stroke-width 0.2s var(--ease-pop);
+}
+.sdr-slice:hover, .sdr-slice.is-active { stroke-width: 34; }
+.sdr-legend { display: grid; gap: 0.48rem; }
+.sdr-leg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.48rem 0.72rem;
+  background: var(--ink-2);
+  border: 1.5px solid rgba(244, 241, 234, 0.2);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--paper);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.sdr-leg-btn:hover, .sdr-leg-btn.is-active {
+  border-color: var(--mustard);
+  transform: translateX(4px);
+}
+.sdr-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid var(--paper); }
+.sdr-leg-name { display: flex; align-items: center; gap: 0.55rem; }
+.sdr-leg-wt { font-weight: 700; color: var(--mustard); }
+
+/* Timeline & Table 1 Sample */
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.tl-card {
+  padding: 0.75rem 0.85rem;
+  background: var(--ink-2);
+  border: 1.5px solid rgba(244, 241, 234, 0.22);
+  border-left: 5px solid var(--cobalt);
+  display: grid;
+  gap: 0.25rem;
+}
+.tl-card.is-peak { border-left-color: var(--green); }
+.tl-card.is-warn { border-left-color: var(--mustard); }
+.tl-card.is-ooc { border-left-color: var(--orange); background: rgba(236, 106, 59, 0.14); }
+.tl-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.tl-year { font-family: var(--font-display); font-size: 0.96rem; color: var(--paper); }
+.tl-tag {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  padding: 0.14rem 0.42rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.tl-card.is-ooc .tl-tag { background: var(--orange); color: var(--paper); }
+.tl-card.is-peak .tl-tag { background: var(--green); color: var(--paper); }
+.tl-card.is-warn .tl-tag { background: var(--mustard); color: var(--ink); }
+.tl-desc { font-size: 0.74rem; line-height: 1.4; color: rgba(244, 241, 234, 0.86); }
+
+.t1-wrap {
+  border-top: 1px solid rgba(244, 241, 234, 0.22);
+  padding-top: 0.7rem;
+  overflow-x: auto;
+}
+.t1-kicker { display: block; color: var(--mustard); margin-bottom: 0.45rem; }
+.t1-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+.t1-table th, .t1-table td {
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+}
+.t1-table th { color: var(--mustard); font-weight: 700; }
+.t1-table tr:last-child td { color: var(--orange); font-weight: 700; }
+
+@media (max-width: 1020px) {
+  .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .sdr-layout, .tl-grid { grid-template-columns: 1fr; }
+  .top10-row { grid-template-columns: 64px 1fr 48px; }
+}
+.top10-ucl-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--mustard);
+  pointer-events: none;
+  opacity: 0.9;
 }

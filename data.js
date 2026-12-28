@@ -105,7 +105,7 @@ window.PORTFOLIO_DATA = {
       },
       certificate: {
         id: "work-aslab",
-        file: "assets/certs/EXP-01.pdf", // Contoh: "assets/certs/aslab-database-2026.pdf"
+        file: "assets/certs/EXP-01.jpg", // Contoh: "assets/certs/aslab-database-2026.pdf"
         note: { en: "Certificate slot ready to be attached.", id: "Slot sertifikat siap dilengkapi." }
       }
     },
@@ -191,7 +191,7 @@ window.PORTFOLIO_DATA = {
         { name: "Himasta Regeneration", detail: { en: "Listed in CV as one of 6 main programs; detailed description to be provided.", id: "Tercantum di CV sebagai salah satu dari 6 program utama; rincian perlu dilengkapi." }, partial: true }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-himasta-2026", file: "assets/certs/ORG-01.pdf", note: { en: "BE Himasta 2026 certificate attached.", id: "Sertifikat BE Himasta 2026 terlampir." } }
+      certificate: { id: "org-himasta-2026", file: "assets/certs/ORG-01.jpg", note: { en: "BE Himasta 2026 certificate attached.", id: "Sertifikat BE Himasta 2026 terlampir." } }
     },
     {
       id: "org-spl-2026",
@@ -285,7 +285,7 @@ window.PORTFOLIO_DATA = {
         { name: "Internal Monitoring & Cross-Department Follow-up", detail: { en: "Specific names of the two assigned departments are not listed in the CV and can be added here.", id: "Nama kedua departemen yang didampingi belum tercantum di CV dan dapat dilengkapi." }, partial: true }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-bem-2025", file: "assets/certs/ORG-04.pdf", note: { en: "BEM KEMA FMIPA 2025 certificate attached.", id: "Sertifikat BEM KEMA FMIPA 2025 terlampir." } }
+      certificate: { id: "org-bem-2025", file: "assets/certs/ORG-04.jpg", note: { en: "BEM KEMA FMIPA 2025 certificate attached.", id: "Sertifikat BEM KEMA FMIPA 2025 terlampir." } }
     },
     {
       id: "org-spl-2025",
@@ -317,7 +317,7 @@ window.PORTFOLIO_DATA = {
         { name: "Medical Division Supervision (11 staff)", detail: { en: "Preparation and event-day operations.", id: "Pendampingan masa persiapan dan hari pelaksanaan acara." } }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-spl-2025", file: "assets/certs/ORG-05.pdf", note: { en: "SPL 2025 certificate attached.", id: "Sertifikat SPL 2025 terlampir." } }
+      certificate: { id: "org-spl-2025", file: "assets/certs/ORG-05.jpg", note: { en: "SPL 2025 certificate attached.", id: "Sertifikat SPL 2025 terlampir." } }
     },
     {
       id: "org-mipa-2025",
@@ -380,7 +380,7 @@ window.PORTFOLIO_DATA = {
         { name: "Other Cadre Development Programs", detail: { en: "Specific program names for 2025 are not itemized in the CV and can be added here.", id: "Nama spesifik program kaderisasi lain pada 2025 belum dirinci di CV dan dapat dilengkapi." }, partial: true }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-himasta-2025", file: "assets/certs/ORG-07.pdf", note: { en: "BE Himasta 2025 certificate attached.", id: "Sertifikat BE Himasta 2025 terlampir." } }
+      certificate: { id: "org-himasta-2025", file: "assets/certs/ORG-07.jpg", note: { en: "BE Himasta 2025 certificate attached.", id: "Sertifikat BE Himasta 2025 terlampir." } }
     }
   ],
 
@@ -394,45 +394,46 @@ window.PORTFOLIO_DATA = {
       category: { en: "Published Research · Statistical Quality Control", id: "Publikasi Ilmiah · Pengendalian Kualitas Statistika" },
       metric: { en: "155 Currencies · 2021–2026", id: "155 Mata Uang · 2021–2026" },
       previewPhoto: "assets/rupiah-research.jpg",
+      paperPdf: "assets/docs/RES-01_Paper.pdf",
       summary: {
-        en: "Analyzed the Rupiah's performance against 155 global currencies using 2021–2026 exchange rate data, applying Z-score standardization and an X̄ control chart.",
-        id: "Menganalisis performa Rupiah terhadap 155 mata uang global menggunakan data nilai tukar 2021–2026 dengan standardisasi Z-score dan X̄ control chart."
+        en: "Investigated whether Indonesia's Rupiah depreciation against SDR (Apr 2021 – Apr 2026) was a local anomaly or part of a global trend, comparing 155 currencies via Z-score standardization and X̄ control charts (L = 2).",
+        id: "Mengkaji apakah pelemahan Rupiah terhadap SDR (Apr 2021 – Apr 2026) merupakan anomali domestik atau tren global dengan membandingkan 155 mata uang melalui standardisasi Z-score dan X̄ control chart (L = 2)."
       },
       archive: {
         background: {
-          missing: true,
-          en: "Detailed background narrative is not provided in the CV — to be completed.",
-          id: "Uraian latar belakang lengkap belum tercantum di CV — perlu dilengkapi."
+          missing: false,
+          en: "As the Rupiah weakened to record levels in May 2026 (reaching ~Rp17,800/USD cited in abstract, surpassing 1998 nominal levels), this study tested whether IDR pressure was Indonesia-specific or a broader global currency shift.",
+          id: "Saat Rupiah melemah ke rekor terendah pada Mei 2026 (mencapai ~Rp17.800/USD pada abstrak, melampaui level nominal 1998), riset ini menguji apakah tekanan IDR bersifat spesifik Indonesia atau bagian dari tren mata uang global."
         },
         data: {
           missing: false,
-          en: "2021–2026 exchange rate data comparing the Rupiah against 155 global currencies (specific data provider/source URL to be completed).",
-          id: "Data nilai tukar periode 2021–2026 yang membandingkan Rupiah terhadap 155 mata uang global (sumber penyedia data perlu dilengkapi)."
+          en: "Monthly end-of-month exchange rate tables of 155 countries against IMF Special Drawing Rights (SDR), April 2021 – April 2026, sourced from XE Currency Exchange Rate Tables (xe.com/currencytables/?from=XDR).",
+          id: "Data nilai tukar akhir bulan dari 155 negara terhadap Special Drawing Rights (SDR) IMF, April 2021 – April 2026, diambil dari XE Currency Exchange Rate Tables (xe.com/currencytables/?from=XDR)."
         },
         method: {
           missing: false,
-          en: "Z-score standardization and X̄ control chart.",
-          id: "Standardisasi Z-score dan X̄ control chart."
+          en: "Two-stage Statistical Process Control: (1) Internal historical IDR/SDR X̄ Control Chart (L = 2); (2) Cross-country Z-score standardization (Z = (x − x̄) / s) followed by comparative X̄ Control Chart (L = 2) overall and annually (2022–2025).",
+          id: "Dua tahap pengendalian kualitas statistika: (1) X̄ Control Chart historis internal IDR/SDR (L = 2); (2) standardisasi Z-score lintas negara (Z = (x − x̄) / s) dilanjutkan X̄ Control Chart komparatif (L = 2) keseluruhan dan per tahun (2022–2025)."
         },
         results: {
-          missing: true,
-          en: "Quantitative findings and conclusions are not listed in the CV — to be completed.",
-          id: "Hasil kuantitatif dan kesimpulan belum tercantum di CV — perlu dilengkapi."
+          missing: false,
+          en: "IDR strengthened to its peak on Aug 31, 2022 (near LCL), then weakened consistently to Rp23,757.34/SDR on Apr 30, 2026 (+14.8% vs Apr 2021), breaching UCL. Globally, IDR ranked #7 weakest out of 155 currencies (standardized value 2.51927) and moved out-of-control above UCL in 2025–2026.",
+          id: "IDR menguat hingga puncak pada 31 Agustus 2022 (mendekati LCL), lalu melemah konsisten hingga Rp23.757,34/SDR pada 30 April 2026 (+14,8% dibanding Apr 2021) dan menembus UCL. Secara global, IDR berada di peringkat #7 dari 155 mata uang (nilai standarisasi 2,51927) dan keluar batas kendali (> UCL) pada 2025–2026."
         },
         software: {
-          missing: true,
-          en: "Specific software used in this publication is not explicitly stated in the CV — to be completed.",
-          id: "Perangkat lunak spesifik yang digunakan pada publikasi ini belum disebutkan secara eksplisit di CV — perlu dilengkapi."
+          missing: false,
+          en: "Python (explicitly used for collecting exchange rate tables from XE). Specific charting/statistical software used for final plots is not named in the published paper.",
+          id: "Python (disebutkan eksplisit untuk pengambilan data nilai tukar dari XE). Perangkat lunak pembuat grafik akhir tidak disebutkan secara spesifik dalam naskah publikasi."
         },
         role: {
-          missing: true,
-          en: "Individual contribution / authorship role (e.g., first author or co-author) is not listed in the CV — to be completed.",
-          id: "Peran individu / status kepenulisan (mis. penulis utama atau anggota tim) belum tercantum di CV — perlu dilengkapi."
+          missing: false,
+          en: "Co-author (listed 9th of 17 authors, Department of Statistics, FMIPA Universitas Padjadjaran; corresponding author: Yuyun Hidayat). Specific individual task split is not stated in the paper.",
+          id: "Co-author (penulis ke-9 dari 17 penulis, Program Studi Statistika FMIPA Universitas Padjadjaran; penulis korespondensi: Yuyun Hidayat). Rincian pembagian tugas per individu tidak tercantum dalam naskah."
         },
         publication: {
           missing: false,
-          en: "Published in Seminar Nasional Statistika Aktuaria V (2026). Proceedings link / DOI can be added once available.",
-          id: "Dipublikasikan dalam Seminar Nasional Statistika Aktuaria V (2026). Tautan prosiding / DOI dapat ditambahkan bila tersedia."
+          en: "Published in Seminar Nasional Statistika Aktuaria V (2026), Departemen Statistika FMIPA Unpad · ISSN Print 2087-2590 · ISSN Online 2599-2546 · http://prosiding.snsa.statistics.unpad.ac.id",
+          id: "Dipublikasikan di Seminar Nasional Statistika Aktuaria V (2026), Departemen Statistika FMIPA Unpad · ISSN Cetak 2087-2590 · ISSN Online 2599-2546 · http://prosiding.snsa.statistics.unpad.ac.id"
         }
       },
       certificate: {
@@ -443,10 +444,57 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  researchDashboard: {
+    kpis: [
+      { value: "155", label: { en: "Currencies vs SDR", id: "Mata Uang vs SDR" }, sub: { en: "Apr 2021 – Apr 2026", id: "Apr 2021 – Apr 2026" } },
+      { value: "#7", label: { en: "IDR Global Rank", id: "Peringkat IDR" }, sub: { en: "Z = 2.51927 (Table 2)", id: "Z = 2,51927 (Tabel 2)" } },
+      { value: "+14.8%", label: { en: "IDR / SDR Shift", id: "Perubahan IDR/SDR" }, sub: { en: "Rp20,699 → Rp23,757", id: "Rp20.699 → Rp23.757" } },
+      { value: "> UCL", label: { en: "2025–2026 Status", id: "Status 2025–2026" }, sub: { en: "Out-of-control · L=2", id: "Out-of-control · L=2" } }
+    ],
+    // Exact Table 2 values from RES-01_Paper.pdf (page 5)
+    top10: [
+      { rank: 1, code: "IRR", country: { en: "Iran", id: "Iran" }, z: 3.88905, isIdr: false, note: { en: "Highest standardized weakening against SDR in Table 2.", id: "Nilai standarisasi tertinggi (pelemahan terbesar) di Tabel 2." } },
+      { rank: 2, code: "LYD", country: { en: "Libya", id: "Libya" }, z: 3.151127, isIdr: false, note: { en: "Rank #2 out of 155 currencies.", id: "Peringkat #2 dari 155 mata uang." } },
+      { rank: 3, code: "NPR", country: { en: "Nepal", id: "Nepal" }, z: 2.888122, isIdr: false, note: { en: "Rank #3 out of 155 currencies.", id: "Peringkat #3 dari 155 mata uang." } },
+      { rank: 4, code: "INR", country: { en: "India*", id: "India*" }, z: 2.873633, isIdr: false, note: { en: "*Paper Table 2 swaps the printed country labels between INR and BTN (both 2.873633).", id: "*Pada Tabel 2 naskah, label negara INR dan BTN tertukar (keduanya 2,873633)." } },
+      { rank: 5, code: "BTN", country: { en: "Bhutan*", id: "Bhutan*" }, z: 2.873633, isIdr: false, note: { en: "*Pegged 1:1 to INR; paper Table 2 swaps printed labels between INR and BTN.", id: "*Dipatok 1:1 dengan INR; pada Tabel 2 naskah label cetak tertukar." } },
+      { rank: 6, code: "PHP", country: { en: "Philippines", id: "Filipina" }, z: 2.768033, isIdr: false, note: { en: "Highest Southeast Asian peer ahead of Indonesia.", id: "Negara Asia Tenggara tepat di atas Indonesia pada Tabel 2." } },
+      { rank: 7, code: "IDR", country: { en: "Indonesia", id: "Indonesia" }, z: 2.51927, isIdr: true, note: { en: "Above UCL (L = 2) — statistically significant out-of-control weakening vs global peers.", id: "Berada di atas UCL (L = 2) — pelemahan out-of-control yang signifikan dibanding mata uang global." } },
+      { rank: 8, code: "PGK", country: { en: "Papua New Guinea", id: "Papua Nugini" }, z: 2.17454, isIdr: false, note: { en: "Rank #8 out of 155 currencies.", id: "Peringkat #8 dari 155 mata uang." } },
+      { rank: 9, code: "MUR", country: { en: "Mauritius", id: "Mauritius" }, z: 2.13159, isIdr: false, note: { en: "Rank #9 out of 155 currencies.", id: "Peringkat #9 dari 155 mata uang." } },
+      { rank: 10, code: "HNL", country: { en: "Honduras", id: "Honduras" }, z: 2.045349, isIdr: false, note: { en: "Rank #10 out of 155 currencies.", id: "Peringkat #10 dari 155 mata uang." } }
+    ],
+    // Exact August 2023 SDR Basket weights cited in paper page 3
+    sdrBasket: [
+      { code: "USD", name: { en: "US Dollar", id: "Dolar AS" }, weight: 43.38, color: "#4859A8" },
+      { code: "EUR", name: { en: "Euro", id: "Euro" }, weight: 29.31, color: "#EC6A3B" },
+      { code: "CNY", name: { en: "Chinese Yuan", id: "Yuan China" }, weight: 12.28, color: "#F4B63E" },
+      { code: "JPY", name: { en: "Japanese Yen", id: "Yen Jepang" }, weight: 7.59, color: "#138A5B" },
+      { code: "GBP", name: { en: "British Pound", id: "Pound Sterling" }, weight: 7.44, color: "#6B2D1B" }
+    ],
+    // Exact progression reported in paper pages 5–7
+    timeline: [
+      { year: "2021", status: "in", tag: { en: "BELOW CL", id: "DI BAWAH CL" }, desc: { en: "April 2021 baseline: Rp20,698.66/SDR (USD 1.43, EUR 1.19); fell to Rp20,011.20 by Nov 2021.", id: "Baseline April 2021: Rp20.698,66/SDR (USD 1,43, EUR 1,19); menguat ke Rp20.011,20 pada Nov 2021." } },
+      { year: "Aug 2022", status: "peak", tag: { en: "PEAK STRENGTH", id: "PUNCAK PENGUATAN" }, desc: { en: "Strongest internal IDR/SDR point (Aug 31, 2022), nearly touching the Lower Control Limit (LCL).", id: "Titik penguatan internal IDR/SDR tertinggi (31 Agu 2022), hampir menyentuh LCL." } },
+      { year: "2023", status: "in", tag: { en: "NEARING CL", id: "MENDEKATI CL" }, desc: { en: "IDR moved upward toward the Center Line — pressure increasing, still statistically in-control.", id: "Titik IDR bergerak naik mendekati CL — tekanan meningkat namun masih terkendali." } },
+      { year: "2024", status: "warn", tag: { en: "ABOVE CL", id: "MELEWATI CL" }, desc: { en: "Crossed above CL vs 155 currencies, signaling faster weakening than most global peers.", id: "Melewati garis CL dibanding 155 mata uang, menandakan pelemahan relatif lebih besar." } },
+      { year: "2025", status: "ooc", tag: { en: "OUT OF CONTROL", id: "DI LUAR KENDALI" }, desc: { en: "IDR breached the Upper Control Limit (UCL) in annual global comparison (L = 2).", id: "IDR menembus Upper Control Limit (UCL) pada grafik komparatif global tahunan (L = 2)." } },
+      { year: "Apr 2026", status: "ooc", tag: { en: "Rp23,757 / SDR", id: "Rp23.757 / SDR" }, desc: { en: "Endpoint Apr 30, 2026: Rp23,757.34/SDR (USD 1.37, EUR 1.17) — above UCL in internal & global charts.", id: "Titik akhir 30 Apr 2026: Rp23.757,34/SDR (USD 1,37, EUR 1,17) — menembus UCL internal & global." } }
+    ],
+    // Exact sample rows printed in paper Table 1 (pages 2–3)
+    table1Sample: [
+      { date: "2021-04-30", usd: "$1.43", eur: "€1.19", idr: "Rp20,698.66" },
+      { date: "2021-05-31", usd: "$1.45", eur: "€1.18", idr: "Rp20,638.88" },
+      { date: "2021-08-31", usd: "$1.42", eur: "€1.21", idr: "Rp20,289.29" },
+      { date: "2021-11-30", usd: "$1.40", eur: "€1.24", idr: "Rp20,011.20" },
+      { date: "2026-04-30", usd: "$1.37", eur: "€1.17", idr: "Rp23,757.34" }
+    ]
+  },
+
   skills: {
     hard: [
       { key: "R", label: "R", evidence: { en: "Explicitly stated in CV Education for coursework and projects in statistical modeling, time series, spatial analysis, data mining, database management, and statistical quality control using R.", id: "Tercantum di bagian Pendidikan CV untuk mata kuliah dan proyek pemodelan statistika, deret waktu, analisis spasial, data mining, manajemen basis data, dan pengendalian kualitas statistika menggunakan R." }, links: [{ label: "Education · Unpad", href: "#education" }] },
-      { key: "Python", label: "Python", evidence: { en: "Listed under Hard Skills in the CV. Specific project evidence is not detailed in the CV and can be linked later.", id: "Tercantum pada bagian Hard Skills di CV. Bukti proyek spesifik belum dirinci di CV dan dapat ditautkan kemudian." }, links: [] },
+      { key: "Python", label: "Python", evidence: { en: "Listed under Hard Skills in the CV and explicitly cited in RES-01 (SNSA V 2026) for collecting 155-country exchange rate tables from XE Currency Tables.", id: "Tercantum pada Hard Skills di CV dan disebutkan eksplisit dalam publikasi RES-01 (SNSA V 2026) untuk pengambilan data nilai tukar 155 negara dari XE." }, links: [{ label: "RES-01 · Rupiah X̄ Paper", href: "#riset", openModal: { type: "proj", id: "proj-rupiah-xbar" } }] },
       { key: "SQL", label: "SQL", evidence: { en: "Applied weekly as Laboratory Assistant, Database Course — guiding 30+ students in practical SQL exercises, finding and fixing query errors, and understanding results.", id: "Digunakan setiap minggu sebagai Asisten Laboratorium Mata Kuliah Basis Data — membimbing 30+ mahasiswa dalam latihan SQL, memperbaiki error kueri, dan memahami hasilnya." }, links: [{ label: "EXP-01 · Lab Assistant", href: "#experience", openModal: { type: "exp", id: "exp-aslab" } }] },
       { key: "Excel", label: "Microsoft Excel", evidence: { en: "Listed under Hard Skills in the CV. Specific project evidence is not detailed in the CV and can be linked later.", id: "Tercantum pada bagian Hard Skills di CV. Bukti proyek spesifik belum dirinci di CV dan dapat ditautkan kemudian." }, links: [] },
       { key: "Colab", label: "Google Colab", evidence: { en: "Listed under Hard Skills in the CV. Specific notebook evidence is not detailed in the CV and can be linked later.", id: "Tercantum pada bagian Hard Skills di CV. Bukti notebook spesifik belum dirinci di CV dan dapat ditautkan kemudian." }, links: [] },
