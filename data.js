@@ -105,7 +105,7 @@ window.PORTFOLIO_DATA = {
       },
       certificate: {
         id: "work-aslab",
-        file: "", // Contoh: "assets/certs/aslab-database-2026.pdf"
+        file: "assets/certs/EXP-01.pdf", // Contoh: "assets/certs/aslab-database-2026.pdf"
         note: { en: "Certificate slot ready to be attached.", id: "Slot sertifikat siap dilengkapi." }
       }
     },
@@ -191,7 +191,7 @@ window.PORTFOLIO_DATA = {
         { name: "Himasta Regeneration", detail: { en: "Listed in CV as one of 6 main programs; detailed description to be provided.", id: "Tercantum di CV sebagai salah satu dari 6 program utama; rincian perlu dilengkapi." }, partial: true }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-himasta-2026", file: "", note: { en: "Certificate slot ready to be attached.", id: "Slot sertifikat siap dilengkapi." } }
+      certificate: { id: "org-himasta-2026", file: "assets/certs/ORG-01.pdf", note: { en: "BE Himasta 2026 certificate attached.", id: "Sertifikat BE Himasta 2026 terlampir." } }
     },
     {
       id: "org-spl-2026",
@@ -285,7 +285,7 @@ window.PORTFOLIO_DATA = {
         { name: "Internal Monitoring & Cross-Department Follow-up", detail: { en: "Specific names of the two assigned departments are not listed in the CV and can be added here.", id: "Nama kedua departemen yang didampingi belum tercantum di CV dan dapat dilengkapi." }, partial: true }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-bem-2025", file: "", note: { en: "Certificate slot ready to be attached.", id: "Slot sertifikat siap dilengkapi." } }
+      certificate: { id: "org-bem-2025", file: "assets/certs/ORG-04.pdf", note: { en: "BEM KEMA FMIPA 2025 certificate attached.", id: "Sertifikat BEM KEMA FMIPA 2025 terlampir." } }
     },
     {
       id: "org-spl-2025",
@@ -317,7 +317,7 @@ window.PORTFOLIO_DATA = {
         { name: "Medical Division Supervision (11 staff)", detail: { en: "Preparation and event-day operations.", id: "Pendampingan masa persiapan dan hari pelaksanaan acara." } }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-spl-2025", file: "", note: { en: "Certificate slot ready to be attached.", id: "Slot sertifikat siap dilengkapi." } }
+      certificate: { id: "org-spl-2025", file: "assets/certs/ORG-05.pdf", note: { en: "SPL 2025 certificate attached.", id: "Sertifikat SPL 2025 terlampir." } }
     },
     {
       id: "org-mipa-2025",
@@ -380,7 +380,7 @@ window.PORTFOLIO_DATA = {
         { name: "Other Cadre Development Programs", detail: { en: "Specific program names for 2025 are not itemized in the CV and can be added here.", id: "Nama spesifik program kaderisasi lain pada 2025 belum dirinci di CV dan dapat dilengkapi." }, partial: true }
       ],
       documentation: { photo: "", caption: { en: "Documentation photo to be provided.", id: "Foto dokumentasi perlu dilengkapi." } },
-      certificate: { id: "org-himasta-2025", file: "", note: { en: "Certificate slot ready to be attached.", id: "Slot sertifikat siap dilengkapi." } }
+      certificate: { id: "org-himasta-2025", file: "assets/certs/ORG-07.pdf", note: { en: "BE Himasta 2025 certificate attached.", id: "Sertifikat BE Himasta 2025 terlampir." } }
     }
   ],
 
