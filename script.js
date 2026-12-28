@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Naura Jasmine Doelah — Dark Mode Editorial Controller (Black/Orange/White)
-   Data loaded strictly untouched from window.PORTFOLIO_DATA (data.js).
+   Naura Jasmine Doelah — Klein Blue Retro Avant-Garde Brochure Controller
+   Reads strictly untouched CV data from window.PORTFOLIO_DATA (data.js).
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -36,6 +36,27 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs = {}, txt = "") => {
+    const n = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    if (txt) n.textContent = txt;
+    return n;
+  };
+
+  // Draw crisp radial statistical spokes inside Hero Wheel (echoing reference wheel!)
+  const wheelSpokes = document.getElementById("wheel-spokes");
+  if (wheelSpokes) {
+    for (let i = 0; i < 48; i++) {
+      const angle = (i / 48) * Math.PI * 2;
+      const x1 = 140 + Math.cos(angle) * 48;
+      const y1 = 140 + Math.sin(angle) * 48;
+      const x2 = 140 + Math.cos(angle) * 116;
+      const y2 = 140 + Math.sin(angle) * 116;
+      wheelSpokes.appendChild(svgEl("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1) }));
+    }
+  }
+
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   const showToast = (msg) => {
@@ -64,31 +85,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderUiText = () => {
     document.querySelectorAll("[data-ui]").forEach((el) => {
-      const val = ui(el.getAttribute("data-ui"));
-      if (val) el.textContent = val;
+      const v = ui(el.getAttribute("data-ui"));
+      if (v) el.textContent = v;
     });
     const isId = lang === "id";
-    document.getElementById("cover-title").textContent = isId ? "PORTOFOLIO" : "PORTFOLIO";
-    document.getElementById("cover-oval").textContent = isId ? "* naura jasmine doelah" : "* naura jasmine doelah";
-    document.getElementById("about-hello").textContent = isId ? "halo!" : "hello!";
-    document.getElementById("contents-kicker").textContent = isId
-      ? "Temukan & klik kata yang dilingkari untuk menuju bagian tersebut"
-      : "Find & click any circled word to jump to that section";
-    document.getElementById("toc-mode-puzzle").textContent = isId ? "Teka-teki" : "Puzzle";
-    document.getElementById("toc-mode-list").textContent = isId ? "Daftar" : "List";
-    document.getElementById("edu-badge").textContent = isId ? "pendidikan." : "education.";
-    document.getElementById("work-blk-1").textContent = isId ? "pengajaran." : "teaching.";
-    document.getElementById("work-blk-2").textContent = isId ? "survei lapangan." : "field surveys.";
-    document.getElementById("org-blk").textContent = isId ? "kepemimpinan." : "leadership.";
-    document.getElementById("res-welcome").textContent = isId ? "selamat datang di" : "welcome to my";
-    document.getElementById("skill-blk").textContent = isId ? "keahlian." : "toolkit.";
-    document.getElementById("contact-blk").textContent = isId ? "kontak." : "contact.";
-    document.getElementById("closing-vsub").textContent = isId ? "telah melihat portofolio saya" : "for taking a look at my portfolio";
+    document.getElementById("hero-line-1").textContent = isId ? "STATISTIKA" : "STATISTICS";
+    document.getElementById("hero-line-2").textContent = isId ? "PORTOFOLIO" : "PORTFOLIO";
+    document.getElementById("hero-right-note").textContent = isId
+      ? "DARI DATA MENTAH MENUJU KEPUTUSAN TERUKUR."
+      : "FROM RAW DATA TO DEFINED DECISIONS.";
+    document.getElementById("who-l1").textContent = isId ? "SIAPA" : "WHO";
+    document.getElementById("who-l2").textContent = isId ? "SAYA" : "I";
+    document.getElementById("who-l3").textContent = isId ? "INI" : "AM";
+    document.getElementById("exp-h-text").textContent = isId ? "KERJA & LAPANGAN" : "WORK & FIELD";
+    document.getElementById("lead-l1").textContent = isId ? "PERAN &" : "WHAT I";
+    document.getElementById("lead-l2").textContent = isId ? "ORGANISASI" : "LEAD";
+    document.getElementById("res-l1").textContent = isId ? "RISET &" : "RESEARCH";
+    document.getElementById("res-l2").textContent = isId ? "LAB X̄" : "& LAB";
+    document.getElementById("skill-l1").textContent = isId ? "CARA SAYA" : "HOW I";
+    document.getElementById("skill-l2").textContent = isId ? "MENGANALISIS" : "ANALYZE";
+    document.getElementById("ct-l1").textContent = isId ? "MARI" : "GET IN";
+    document.getElementById("ct-l2").textContent = isId ? "TERHUBUNG" : "TOUCH";
   };
 
   const renderMetrics = () => {
     document.getElementById("hero-metrics").innerHTML = DATA.profile.highlights
-      .map((m) => `<div class="cover-metric"><dt>${esc(t(m.label))}</dt><dd>${esc(m.value)}${m.suffix ? `<span>${esc(m.suffix)}</span>` : ""}</dd></div>`)
+      .map((m) => `<div class="hero-metric"><dt>${esc(t(m.label))}</dt><dd>${esc(m.value)}${m.suffix ? `<span>${esc(m.suffix)}</span>` : ""}</dd></div>`)
       .join("");
   };
 
@@ -97,147 +119,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const L = DATA.ui[lang].profileLabels;
     const rows = [
       [L.name, DATA.profile.name],
-      [L.campus, `${DATA.education.institution} (${t(DATA.education.period)})`],
+      [L.campus, `${DATA.education.institution}`],
       [L.program, t(DATA.education.degree)],
-      [L.location, DATA.profile.location],
       [L.languages, DATA.skills.languages.map((l) => l.name).join(" · ")]
     ];
     document.getElementById("profile-table").innerHTML = rows
-      .map(([k, v]) => `<div class="info-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+      .map(([k, v]) => `<div class="dossier-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
       .join("");
-
     document.getElementById("about-links").innerHTML = `
-      <a href="mailto:${esc(DATA.profile.email)}" class="about-pill">${esc(DATA.profile.email)}</a>
-      <a href="${esc(DATA.profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="about-pill">LinkedIn</a>
-      <a href="${esc(DATA.profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="about-pill">GitHub</a>
-      <a href="${esc(DATA.profile.phoneHref)}" target="_blank" rel="noopener noreferrer" class="about-pill">${esc(DATA.profile.phoneDisplay)}</a>`;
-  };
-
-  // Word-Search Puzzle Table of Contents (10 columns x 7 rows)
-  const PUZZLE_DATA = {
-    en: [
-      { word: "about",      start: 3, fillerBefore: "mx",  fillerAfter: "rvq", href: "#profil",     num: "02", label: "About" },
-      { word: "education",  start: 1, fillerBefore: "",    fillerAfter: "n",   href: "#pendidikan", num: "04", label: "Education" },
-      { word: "work",       start: 4, fillerBefore: "kpz", fillerAfter: "tbd", href: "#pengalaman", num: "05", label: "Experience" },
-      { word: "leader",     start: 2, fillerBefore: "s",   fillerAfter: "yhw", href: "#organisasi", num: "06", label: "Leadership" },
-      { word: "research",   start: 2, fillerBefore: "c",   fillerAfter: "f",   href: "#riset",      num: "07", label: "Research Lab" },
-      { word: "skills",     start: 3, fillerBefore: "jl",  fillerAfter: "gp",  href: "#keahlian",   num: "08", label: "Skills" },
-      { word: "contact",    start: 1, fillerBefore: "",    fillerAfter: "euz", href: "#penutup",    num: "09", label: "Contact" }
-    ],
-    id: [
-      { word: "profil",     start: 3, fillerBefore: "ax",  fillerAfter: "mq",  href: "#profil",     num: "02", label: "Profil" },
-      { word: "pendidikan", start: 1, fillerBefore: "",    fillerAfter: "",    href: "#pendidikan", num: "04", label: "Pendidikan" },
-      { word: "kerja",      start: 4, fillerBefore: "btz", fillerAfter: "sn",  href: "#pengalaman", num: "05", label: "Pengalaman" },
-      { word: "organisasi", start: 1, fillerBefore: "",    fillerAfter: "",    href: "#organisasi", num: "06", label: "Organisasi" },
-      { word: "riset",      start: 3, fillerBefore: "cp",  fillerAfter: "vwd", href: "#riset",      num: "07", label: "Riset & Lab" },
-      { word: "keahlian",   start: 2, fillerBefore: "u",   fillerAfter: "g",   href: "#keahlian",   num: "08", label: "Keahlian" },
-      { word: "kontak",     start: 3, fillerBefore: "fl",  fillerAfter: "hy",  href: "#penutup",    num: "09", label: "Kontak" }
-    ]
-  };
-
-  let tocMode = "puzzle";
-
-  const applyTocMode = () => {
-    const isPuzzle = tocMode === "puzzle";
-    document.getElementById("puzzle-board").hidden = !isPuzzle;
-    document.getElementById("puzzle-clues").hidden = !isPuzzle;
-    document.getElementById("toc-list").hidden = isPuzzle;
-    document.getElementById("toc-mode-puzzle").classList.toggle("is-active", isPuzzle);
-    document.getElementById("toc-mode-puzzle").setAttribute("aria-pressed", String(isPuzzle));
-    document.getElementById("toc-mode-list").classList.toggle("is-active", !isPuzzle);
-    document.getElementById("toc-mode-list").setAttribute("aria-pressed", String(!isPuzzle));
-  };
-
-  document.querySelectorAll(".toc-mode-btn").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      tocMode = btn.getAttribute("data-toc-mode");
-      applyTocMode();
-    })
-  );
-
-  const renderToc = () => {
-    const isId = lang === "id";
-    const rows = PUZZLE_DATA[lang] || PUZZLE_DATA.en;
-
-    const board = document.getElementById("puzzle-board");
-    const clues = document.getElementById("puzzle-clues");
-    board.innerHTML = "";
-    clues.innerHTML = "";
-
-    const setHighlight = (idx, active) => {
-      board.querySelector(`[data-pz-idx="${idx}"]`)?.classList.toggle("is-highlighted", active);
-      clues.querySelector(`[data-pz-idx="${idx}"]`)?.classList.toggle("is-highlighted", active);
-    };
-
-    rows.forEach((r, idx) => {
-      const rowEl = document.createElement("div");
-      rowEl.className = "puzzle-row";
-
-      for (const ch of r.fillerBefore) {
-        const sp = document.createElement("span");
-        sp.className = "puzzle-letter";
-        sp.setAttribute("aria-hidden", "true");
-        sp.textContent = ch;
-        rowEl.appendChild(sp);
-      }
-
-      const wordBtn = document.createElement("a");
-      wordBtn.href = r.href;
-      wordBtn.className = "puzzle-word-oval";
-      wordBtn.setAttribute("data-pz-idx", String(idx));
-      wordBtn.setAttribute("aria-label", `${r.num} ${r.label}`);
-      wordBtn.style.setProperty("--start", String(r.start));
-      wordBtn.style.setProperty("--span", String(r.word.length));
-      for (const ch of r.word) {
-        const sp = document.createElement("span");
-        sp.textContent = ch;
-        wordBtn.appendChild(sp);
-      }
-      wordBtn.addEventListener("mouseenter", () => setHighlight(idx, true));
-      wordBtn.addEventListener("mouseleave", () => setHighlight(idx, false));
-      rowEl.appendChild(wordBtn);
-
-      for (const ch of r.fillerAfter) {
-        const sp = document.createElement("span");
-        sp.className = "puzzle-letter";
-        sp.setAttribute("aria-hidden", "true");
-        sp.textContent = ch;
-        rowEl.appendChild(sp);
-      }
-
-      board.appendChild(rowEl);
-
-      const chip = document.createElement("a");
-      chip.href = r.href;
-      chip.className = "clue-chip";
-      chip.setAttribute("data-pz-idx", String(idx));
-      chip.innerHTML = `<strong>${r.num}</strong> ${esc(r.label)}`;
-      chip.addEventListener("mouseenter", () => setHighlight(idx, true));
-      chip.addEventListener("mouseleave", () => setHighlight(idx, false));
-      clues.appendChild(chip);
-    });
-
-    const items = [
-      ["01", "#sampul", isId ? "Sampul" : "Cover", isId ? "Pembuka" : "Intro"],
-      ["02", "#profil", isId ? "Profil" : "About", isId ? "Ringkasan & Strip" : "Summary & Strip"],
-      ["04", "#pendidikan", isId ? "Pendidikan" : "Education", "Unpad · 3.38/4.00"],
-      ["05", "#pengalaman", isId ? "Pengalaman" : "Experience", "EXP-01 — EXP-02"],
-      ["06", "#organisasi", isId ? "Organisasi" : "Leadership", "7 Roles · 2025–2026"],
-      ["07", "#riset", isId ? "Riset & Lab" : "Research Lab", "X̄ Control Chart"],
-      ["08", "#keahlian", isId ? "Keahlian" : "Skills", isId ? "Hard · Soft · Bahasa" : "Hard · Soft · Languages"],
-      ["09", "#penutup", isId ? "Penutup" : "Contact", "CV & Links"]
-    ];
-    document.getElementById("toc-list").innerHTML = items
-      .map(([num, href, title, hint]) => `<li><a href="${href}"><span class="toc-num">${num}</span><span class="toc-name">${esc(title)}</span><span class="toc-hint">${esc(hint)}</span></a></li>`)
-      .join("");
-
-    applyTocMode();
+      <a href="mailto:${esc(DATA.profile.email)}" class="who-link">${esc(DATA.profile.email)}</a>
+      <a href="${esc(DATA.profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="who-link">LinkedIn</a>
+      <a href="${esc(DATA.profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="who-link">GitHub</a>
+      <a href="${esc(DATA.profile.phoneHref)}" target="_blank" rel="noopener noreferrer" class="who-link">${esc(DATA.profile.phoneDisplay)}</a>`;
   };
 
   const renderEducation = () => {
-    document.getElementById("edu-period").textContent = `${t(DATA.education.period)} · ${DATA.education.location}`;
+    document.getElementById("edu-period").textContent = t(DATA.education.period);
     document.getElementById("edu-degree").textContent = t(DATA.education.degree);
-    document.getElementById("edu-gpa").innerHTML = `${esc(DATA.education.gpa)}<small>/${esc(DATA.education.gpaScale)}</small>`;
     document.getElementById("edu-description").textContent = t(DATA.education.description);
     document.getElementById("edu-coursework").innerHTML = DATA.education.coursework.map((c) => `<li>${esc(t(c))}</li>`).join("");
   };
@@ -258,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((exp, idx) => `
       <button type="button" class="entry-card" data-open-type="exp" data-open-idx="${idx}">
         <div class="entry-top">
-          <span class="entry-code">${esc(exp.code)}</span>
+          <span>${esc(exp.code)}</span>
           <span class="entry-badge">${esc(t(exp.category))}</span>
         </div>
         <h3 class="entry-role">${esc(t(exp.role))}</h3>
@@ -267,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="entry-summary">${esc(t(exp.summary))}</p>
         <div class="entry-foot">
           <span>${esc(t(exp.metric))}</span>
-          <span class="entry-open">${esc(ui("cardActions.openArchive"))} &rarr;</span>
+          <span>${esc(ui("cardActions.openArchive"))} &rarr;</span>
         </div>
         ${previewHtml(localDocPreviews[exp.id]?.url || exp.previewPhoto, t(exp.period), t(exp.summary))}
       </button>`)
@@ -279,9 +177,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const el = document.getElementById("organisation-grid");
     el.innerHTML = DATA.organisations
       .map((org, idx) => `
-      <button type="button" class="entry-card${idx === 0 ? " org-card-featured" : ""}" data-open-type="org" data-open-idx="${idx}" data-year="${org.year}" data-tier="${org.tier}">
+      <button type="button" class="entry-card${idx === 0 ? " org-featured" : ""}" data-open-type="org" data-open-idx="${idx}" data-year="${org.year}" data-tier="${org.tier}">
         <div class="entry-top">
-          <span class="entry-code">${esc(org.code)}</span>
+          <span>${esc(org.code)}</span>
           <span class="entry-badge">${esc(org.year)}</span>
         </div>
         <h3 class="entry-role">${esc(t(org.role))}</h3>
@@ -290,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="entry-summary">${esc(t(org.summary))}</p>
         <div class="entry-foot">
           <span>${esc(t(org.metric))}</span>
-          <span class="entry-open">${esc(ui("cardActions.openArchive"))} &rarr;</span>
+          <span>${esc(ui("cardActions.openArchive"))} &rarr;</span>
         </div>
         ${previewHtml(localDocPreviews[org.id]?.url || org.previewPhoto, t(org.period), t(org.summary))}
       </button>`)
@@ -304,9 +202,9 @@ document.addEventListener("DOMContentLoaded", () => {
     el.innerHTML = DATA.projects
       .map((proj, idx) => `
       <button type="button" class="entry-card" data-open-type="proj" data-open-idx="${idx}" style="height:100%">
-        ${proj.previewPhoto ? `<img src="${esc(proj.previewPhoto)}" alt="" class="proj-cover" />` : ""}
+        ${proj.previewPhoto ? `<img src="${esc(proj.previewPhoto)}" alt="" class="proj-cover bw-photo" />` : ""}
         <div class="entry-top">
-          <span class="entry-code">${esc(proj.code)}</span>
+          <span>${esc(proj.code)}</span>
           <span class="entry-badge">${esc(proj.year)}</span>
         </div>
         <h3 class="entry-role">${esc(proj.title)}</h3>
@@ -315,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="entry-summary">${esc(t(proj.summary))}</p>
         <div class="entry-foot">
           <span>${esc(t(proj.metric))}</span>
-          <span class="entry-open">${esc(ui("cardActions.openArchive"))} &rarr;</span>
+          <span>${esc(ui("cardActions.openArchive"))} &rarr;</span>
         </div>
         ${previewHtml(proj.previewPhoto, `${proj.year} · ${proj.venue}`, t(proj.summary))}
       </button>`)
@@ -392,8 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
       try { await navigator.clipboard.writeText(DATA.profile.email); }
       catch (_) {
         const tmp = document.createElement("textarea");
-        tmp.value = DATA.profile.email;
-        document.body.appendChild(tmp); tmp.select(); document.execCommand("copy"); tmp.remove();
+        tmp.value = DATA.profile.email; document.body.appendChild(tmp); tmp.select(); document.execCommand("copy"); tmp.remove();
       }
       e.target.textContent = L.copied;
       showToast(`${L.copied} ${DATA.profile.email}`);
@@ -401,13 +298,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // Filters + Synced Distribution Bars
+  // Org Filters + Distribution Sync
   const applyOrgFilter = (filter) => {
     currentOrgFilter = filter;
     document.querySelectorAll(".filter-btn").forEach((b) => {
       const a = b.getAttribute("data-filter") === filter;
-      b.classList.toggle("is-active", a);
-      b.setAttribute("aria-selected", String(a));
+      b.classList.toggle("is-active", a); b.setAttribute("aria-selected", String(a));
     });
     document.querySelectorAll(".dist-bar-btn").forEach((bar) =>
       bar.classList.toggle("is-active", bar.getAttribute("data-filter-sync") === filter)
@@ -428,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bar.addEventListener("click", () => applyOrgFilter(currentOrgFilter === bar.getAttribute("data-filter-sync") ? "all" : bar.getAttribute("data-filter-sync")))
   );
 
-  // Modal System
+  // Brochure Archive Modal
   const modal = document.getElementById("archive-modal");
   const modalBackdrop = document.getElementById("archive-backdrop");
   const modalClose = document.getElementById("archive-close");
@@ -453,17 +349,11 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
   const makeMediaBox = ({ fileUrl, isPdf, missingText, accept, onSelect }) => {
-    const box = document.createElement("div");
-    box.className = "media-box";
+    const box = document.createElement("div"); box.className = "media-box";
     if (fileUrl) {
-      if (isPdf) {
-        const f = document.createElement("iframe"); f.src = fileUrl; f.title = "Document preview"; box.appendChild(f);
-      } else {
-        const i = document.createElement("img"); i.src = fileUrl; i.alt = "Preview"; box.appendChild(i);
-      }
-    } else {
-      const p = document.createElement("p"); p.className = "media-note"; p.textContent = missingText; box.appendChild(p);
-    }
+      if (isPdf) { const f = document.createElement("iframe"); f.src = fileUrl; f.title = "Preview"; box.appendChild(f); }
+      else { const i = document.createElement("img"); i.src = fileUrl; i.alt = "Preview"; box.appendChild(i); }
+    } else { const p = document.createElement("p"); p.className = "media-note"; p.textContent = missingText; box.appendChild(p); }
     const input = document.createElement("input");
     input.type = "file"; input.id = "modal-local-input"; input.accept = accept; input.hidden = true;
     input.addEventListener("change", () => { if (input.files?.[0]) { onSelect(input.files[0]); input.value = ""; } });
@@ -482,8 +372,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const buildTabs = (tabs) => {
       if (!tabs.some((x) => x.id === modalTab)) modalTab = tabs[0].id;
       tabs.forEach((tb) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = `modal-tab-btn${modalTab === tb.id ? " is-active" : ""}`;
+        const b = document.createElement("button"); b.type = "button";
+        b.className = `modal-tab-btn${modalTab === tb.id ? " is-active" : ""}`;
         b.textContent = tb.label; b.addEventListener("click", () => { modalTab = tb.id; renderModal(); });
         modalTabs.appendChild(b);
       });
@@ -561,19 +451,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowRight") stepModal(1);
   });
 
-  // Interactive X-bar Control Chart (Black / Orange / White)
+  // Interactive X-bar Control Chart (Klein Blue / Charcoal / Cream)
   const xbarSvg = document.getElementById("xbar-svg");
   const sigmaSlider = document.getElementById("sigma-slider");
   const sigmaReadout = document.getElementById("sigma-readout");
   const simOocBadge = document.getElementById("sim-ooc-badge");
   const simInspector = document.getElementById("sim-inspector");
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const svgEl = (tag, attrs = {}, txt = "") => {
-    const n = document.createElementNS(SVG_NS, tag);
-    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
-    if (txt) n.textContent = txt;
-    return n;
-  };
 
   const renderInspector = (pt) => {
     const R = DATA.ui[lang].research;
@@ -584,35 +467,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderXbar = () => {
     const pts = DATA.xbarSimulation[activeScenario];
-    const W = 520, H = 205, pL = 48, pR = 22, pT = 18, pB = 30;
+    const W = 520, H = 215, pL = 50, pR = 16, pT = 18, pB = 34;
     const plotW = W - pL - pR, plotH = H - pT - pB, zMax = 3.2;
-    const mapX = (i) => pL + (i / (pts.length - 1)) * plotW;
+    const padX = 18;
+    const mapX = (i) => pL + padX + (i / (pts.length - 1)) * (plotW - padX * 2);
     const mapY = (z) => pT + ((zMax - z) / (zMax * 2)) * plotH;
 
     xbarSvg.innerHTML = "";
     const yUcl = mapY(sigmaLimit), yLcl = mapY(-sigmaLimit), yCl = mapY(0);
 
-    xbarSvg.appendChild(svgEl("rect", { x: pL, y: yUcl, width: plotW, height: yLcl - yUcl, fill: "rgba(250,250,250,0.05)" }));
-    xbarSvg.appendChild(svgEl("rect", { x: pL, y: pT, width: plotW, height: plotH, fill: "none", stroke: "rgba(250,250,250,0.16)", "stroke-width": 1 }));
-    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yUcl, x2: pL + plotW, y2: yUcl, stroke: "#FF5100", "stroke-width": 1.3, "stroke-dasharray": "5 4" }));
-    xbarSvg.appendChild(svgEl("text", { x: 8, y: yUcl + 4, fill: "#FF5100", "font-family": "Inter, sans-serif", "font-size": 10, "font-weight": 700 }, "UCL"));
-    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yCl, x2: pL + plotW, y2: yCl, stroke: "#888892", "stroke-width": 1, "stroke-dasharray": "3 4" }));
-    xbarSvg.appendChild(svgEl("text", { x: 14, y: yCl + 4, fill: "#888892", "font-family": "Inter, sans-serif", "font-size": 10 }, "CL"));
-    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yLcl, x2: pL + plotW, y2: yLcl, stroke: "#FF5100", "stroke-width": 1.3, "stroke-dasharray": "5 4" }));
-    xbarSvg.appendChild(svgEl("text", { x: 8, y: yLcl + 4, fill: "#FF5100", "font-family": "Inter, sans-serif", "font-size": 10, "font-weight": 700 }, "LCL"));
-    xbarSvg.appendChild(svgEl("polyline", { fill: "none", stroke: "#FAFAFA", "stroke-width": 2, "stroke-linejoin": "round", points: pts.map((pt, i) => `${mapX(i).toFixed(1)},${mapY(pt.z).toFixed(1)}`).join(" ") }));
+    xbarSvg.appendChild(svgEl("rect", { x: pL, y: yUcl, width: plotW, height: yLcl - yUcl, fill: "rgba(43,80,170,0.22)" }));
+    xbarSvg.appendChild(svgEl("rect", { x: pL, y: pT, width: plotW, height: plotH, fill: "none", stroke: "rgba(232,229,220,0.24)", "stroke-width": 1 }));
+    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yUcl, x2: pL + plotW, y2: yUcl, stroke: "#8AB0FF", "stroke-width": 1.3, "stroke-dasharray": "5 4" }));
+    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yUcl + 4, "text-anchor": "end", fill: "#8AB0FF", "font-family": "IBM Plex Mono, monospace", "font-size": 12, "font-weight": 600 }, "UCL"));
+    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yCl, x2: pL + plotW, y2: yCl, stroke: "#E8E5DC", "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.5 }));
+    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yCl + 4, "text-anchor": "end", fill: "#E8E5DC", "font-family": "IBM Plex Mono, monospace", "font-size": 12, opacity: 0.78 }, "CL"));
+    xbarSvg.appendChild(svgEl("line", { x1: pL, y1: yLcl, x2: pL + plotW, y2: yLcl, stroke: "#8AB0FF", "stroke-width": 1.3, "stroke-dasharray": "5 4" }));
+    xbarSvg.appendChild(svgEl("text", { x: pL - 8, y: yLcl + 4, "text-anchor": "end", fill: "#8AB0FF", "font-family": "IBM Plex Mono, monospace", "font-size": 12, "font-weight": 600 }, "LCL"));
+    xbarSvg.appendChild(svgEl("polyline", { fill: "none", stroke: "#E8E5DC", "stroke-width": 2.1, "stroke-linejoin": "round", points: pts.map((pt, i) => `${mapX(i).toFixed(1)},${mapY(pt.z).toFixed(1)}`).join(" ") }));
 
     let ooc = 0;
     pts.forEach((pt, i) => {
       const isOoc = Math.abs(pt.z) > sigmaLimit; if (isOoc) ooc++;
       const cx = mapX(i), cy = mapY(pt.z);
-      if (isOoc) xbarSvg.appendChild(svgEl("circle", { cx, cy, r: 9, fill: "rgba(255,81,0,0.2)", stroke: "#FF5100", "stroke-width": 1.1 }));
-      const c = svgEl("circle", { cx, cy, r: selectedPointIdx === i ? 6 : 4.2, fill: isOoc ? "#FF5100" : "#060607", stroke: isOoc ? "#FF5100" : "#FAFAFA", "stroke-width": selectedPointIdx === i ? 2.6 : 1.8, class: "xbar-pt", tabindex: 0, role: "button", "aria-label": `${pt.period}: Z = ${pt.z.toFixed(2)}` });
+      if (isOoc) xbarSvg.appendChild(svgEl("circle", { cx, cy, r: 9.5, fill: "rgba(138,176,255,0.22)", stroke: "#8AB0FF", "stroke-width": 1.2 }));
+      const c = svgEl("circle", { cx, cy, r: selectedPointIdx === i ? 6.2 : 4.5, fill: isOoc ? "#8AB0FF" : "#1E1F21", stroke: isOoc ? "#8AB0FF" : "#E8E5DC", "stroke-width": selectedPointIdx === i ? 2.6 : 1.8, class: "xbar-pt", tabindex: 0, role: "button", "aria-label": `${pt.period}: Z = ${pt.z.toFixed(2)}` });
       const pick = () => { selectedPointIdx = i; renderXbar(); };
       c.addEventListener("click", pick); c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
       xbarSvg.appendChild(c);
       if (i === 0 || i === 3 || i === 6 || i === 9 || i === pts.length - 1) {
-        xbarSvg.appendChild(svgEl("text", { x: cx, y: H - 9, "text-anchor": i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle", fill: "#B8B8C0", "font-family": "Inter, sans-serif", "font-size": 9 }, pt.period));
+        xbarSvg.appendChild(svgEl("text", { x: cx, y: H - 10, "text-anchor": i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle", fill: "#E8E5DC", "font-family": "IBM Plex Mono, monospace", "font-size": 11, opacity: 0.85 }, pt.period));
       }
     });
 
@@ -632,8 +516,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderAll = () => {
     document.documentElement.lang = lang;
-    renderUiText(); renderMetrics(); renderProfile(); renderToc();
-    renderEducation(); renderExperiences(); renderOrganisations(); renderProjects();
+    renderUiText(); renderMetrics(); renderProfile(); renderEducation();
+    renderExperiences(); renderOrganisations(); renderProjects();
     renderSkills(); renderContact(); renderXbar();
     if (!modal.hidden) renderModal();
   };
@@ -645,20 +529,24 @@ document.addEventListener("DOMContentLoaded", () => {
       lang = next;
       document.querySelectorAll(".lang-btn").forEach((b) => { const a = b.getAttribute("data-lang") === lang; b.classList.toggle("is-active", a); b.setAttribute("aria-pressed", String(a)); });
       renderAll();
-      showToast(lang === "id" ? "Bahasa diubah ke Bahasa Indonesia" : "Language switched to English");
+      showToast(lang === "id" ? "Bahasa: Indonesia" : "Language: English");
     })
   );
 
   // Mobile nav
   const menuBtn = document.getElementById("menu-btn");
-  const navStrip = document.getElementById("nav-strip");
+  const mobileMenu = document.getElementById("mobile-menu");
   menuBtn.addEventListener("click", () => {
-    const open = navStrip.classList.toggle("is-open");
-    menuBtn.setAttribute("aria-expanded", String(open));
+    const exp = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", String(!exp));
+    mobileMenu.hidden = exp;
   });
-  navStrip.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-    navStrip.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false");
+  mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+    menuBtn.setAttribute("aria-expanded", "false"); mobileMenu.hidden = true;
   }));
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1020) { menuBtn.setAttribute("aria-expanded", "false"); mobileMenu.hidden = true; }
+  });
 
   // Scroll progress
   const progressBar = document.getElementById("scroll-progress-bar");
@@ -679,7 +567,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach((el) => io.observe(el));
   }
 
-  const navLinks = document.querySelectorAll("#nav-strip a");
+  const navLinks = document.querySelectorAll("#nav-links a");
   const sections = Array.from(navLinks).map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window) {
     const spy = new IntersectionObserver((entries) => {

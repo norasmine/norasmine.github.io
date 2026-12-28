@@ -1,25 +1,10 @@
 # Portofolio — Naura Jasmine Doelah
 
-Website portofolio interaktif **Dark Mode** berbasis HTML, CSS, dan JavaScript statis untuk GitHub Pages: **https://norasmine.github.io/**
+Website portofolio **Klein Blue Retro Avant-Garde** berbasis HTML, CSS, dan JavaScript statis untuk GitHub Pages: **https://norasmine.github.io/**
 
-## Palet Warna & Konsep
-- **Black** `#060607` (latar utama dark mode), `#111113` (surface), `#18181B` (kartu)
-- **Orange** `#FF5100` (aksen utama, label blok, batas grafik kontrol, dan highlight)
-- **White** `#FAFAFA` (teks utama & kartu penutup kontras)
-- **Konsep**: Mengikuti komposisi majalah kreatif dari referensi (*header tipis 3 kolom*, sampul *`meet the STATISTICIAN`* dengan foto *cut-out*, bagian *`hello!`* + deretan foto vertikal *`about me`*, *`CONTENTS`* vertikal, blok judul bertumpuk, *`RESEARCH LAB`*, dan penutup *`THANK YOU`* vertikal) dengan seluruh data CV asli dari `data.js` dan dukungan bahasa **EN / ID**.
-
-## Struktur Folder
-```text
-norasmine.github.io/
-├── index.html          # Struktur 9 bagian + shell modal detail
-├── styles.css          # Sistem desain Black/Orange/White dark mode
-├── data.js             # Data CV asli (EN/ID), foto, sertifikat, & simulasi X̄
-├── script.js           # Renderer dinamis, hover preview, modal, filter, & i18n
-├── assets/
-│   ├── certs/          # File sertifikat PDF/JPG/PNG/WEBP
-│   ├── docs/           # Foto dokumentasi
-│   ├── rupiah-research.jpg
-│   ├── statistics-desk.jpg
-│   └── Naura_Jasmine_Doelah_CV.pdf
-└── README.md
-```
+## Palet & Sistem Desain
+- **Klein Blue** `#2B50AA` (slide utama & aksen aktif)
+- **Matte Charcoal** `#1E1F21` (slide gelap & teks di atas krem)
+- **Warm Archive Cream** `#E8E5DC` (slide *moodboard* pendidikan & tipografi di atas biru/hitam)
+- **Gaya**: Poster brosur editorial Swiss avant-garde — tipografi `Inter` tebal *tight-tracked*, sudut tajam, garis *crop-mark* L-bracket, nomor slide vertikal `(01)–(08)`, roda distribusi radial, *checkerboard* 4×2, strip geometris, dan foto hitam-putih monokrom.
+- **Data**: Seluruh konten diambil utuh dari `data.js` (termasuk toggle **EN / ID**, simulasi ilustratif X̄ control chart, Certificate Vault 10 slot, filter organisasi, dan bukti keahlian).
