@@ -516,63 +516,69 @@ window.PORTFOLIO_DATA = {
 
   ui: {
     en: {
-      nav: { profile: "Profile", education: "Education", experience: "Experience", leadership: "Leadership", research: "Research", skills: "Skills", contact: "Contact", cv: "Download CV" },
+      nav: { profile: "About", education: "Education", experience: "Work", leadership: "Leadership", research: "Research", skills: "Skills", contact: "Contact", cv: "Download CV" },
       hero: {
-        blockLabel: "STATISTICS · UNIVERSITAS PADJADJARAN",
-        title: "Portfolio",
-        subtitle: "Third-year Statistics student focused on statistical analysis, program management, and structured team leadership.",
-        ctaArchive: "Explore Archive",
+        greeting: "Hi, since you're here — welcome.",
+        blockLabel: "STATISTICS · UNPAD",
+        title: "PORTFOLIO",
+        subtitle: "Third-year Statistics student at Universitas Padjadjaran — turning data into clear insights, leading teams with structure, and building thoughtful decisions.",
+        ctaArchive: "Explore Work",
         ctaVault: "Certificate Vault",
-        ctaCv: "Download CV (PDF)",
-        photoLabel: "Cut-out Portrait Placeholder",
+        ctaCv: "CV PDF",
+        photoLabel: "Portrait slot · add later",
         photoHint: "assets/portrait-hero.png"
       },
       sections: {
-        profile: { idx: "01", label: "Profile", title: "Background & Summary" },
-        education: { idx: "02", label: "Education", title: "Academic Foundation" },
-        experience: { idx: "03", label: "Experience", title: "Work & Field Experience" },
-        leadership: { idx: "04", label: "Leadership & Organisation", title: "Organisational Experience" },
-        research: { idx: "05", label: "Research & Projects", title: "Research & Statistical Lab" },
-        skills: { idx: "06", label: "Skills", title: "Capabilities & Evidence" },
-        contact: { idx: "07", label: "Contact", title: "Correspondence" }
+        profile: { idx: "01", label: "MEET THE PERSON", title: "Background &", titleItalic: "summary." },
+        education: { idx: "02", label: "EDUCATION", title: "Universitas", titleItalic: "Padjadjaran" },
+        experience: { idx: "03", label: "WORK & FIELD EXPERIENCE", title: "Applied", titleItalic: "experience." },
+        leadership: { idx: "04", label: "ORGANISATIONAL EXPERIENCE", title: "Leading teams,", titleItalic: "delivering programs." },
+        research: { idx: "05", label: "RESEARCH & INTERACTIVE LAB", title: "Research &", titleItalic: "control charts." },
+        skills: { idx: "06", label: "SKILLS & LANGUAGES", title: "Tools &", titleItalic: "capabilities." },
+        contact: { idx: "07", label: "CONTACT", title: "Let's work", titleItalic: "together." }
       },
       profileLabels: {
-        photoPlaceholder: "Formal Profile Photo",
+        photoPlaceholder: "Drop photo",
         photoHint: "assets/profile-formal.jpg",
-        name: "Full Name",
-        campus: "University",
-        program: "Program",
-        location: "Location",
-        languages: "Languages",
-        email: "Email",
-        phone: "Phone"
+        caption: "Bogor → Jatinangor",
+        name: "NAME",
+        role: "ROLE",
+        roleVal: "Statistics Student & Team Leader",
+        base: "BASED IN",
+        campus: "UNIVERSITY",
+        program: "PROGRAM",
+        location: "LOCATION",
+        languages: "LANGUAGES",
+        email: "EMAIL",
+        phone: "PHONE"
       },
       eduLabels: {
         gpa: "Cumulative GPA",
-        coursework: "Coursework & Practical Focus",
-        figCaption: "FIG. 01 — Quantitative coursework and statistical analysis notes."
+        coursework: "KEY COURSEWORK & PRACTICAL AREAS",
+        figCaption: "FIG. 01 — Quantitative foundation and statistical analysis notes."
       },
       cardActions: {
-        openArchive: "Open Archive Sheet",
+        openArchive: "Open Details",
         hoverPeriod: "Period",
-        photoSlot: "Documentation photo placeholder"
+        photoSlot: "Documentation photo slot",
+        hoverHint: "Hover to preview · click to open details"
       },
       filters: {
         all: "All",
         head: "Head & Supervisor",
         vaultBtn: "Certificate Vault",
-        distTitle: "ROLE DISTRIBUTION (n = 7)",
+        distTitle: "ROLE DISTRIBUTION (n = 7) — CLICK TO FILTER",
         distShowing: "Showing"
       },
       research: {
-        simTitle: "Illustrative X̄ Control Chart Simulation",
+        simTitle: "Interactive X̄ Control Chart Explorer",
         simDisclaimer: "Illustrative simulation only — not actual values from the published paper.",
         scenStable: "Stable",
         scenShift: "Mean Shift",
         scenVolatile: "High Volatility",
-        limits: "Control Limits",
+        limits: "Limits",
         oocLabel: "out-of-control",
-        inspectHint: "Select any observation point to inspect its standardized Z-score and control status.",
+        inspectHint: "Click any point on the chart to inspect its standardized Z-score.",
         inControl: "IN-CONTROL",
         outOfControl: "OUT-OF-CONTROL"
       },
@@ -580,8 +586,9 @@ window.PORTFOLIO_DATA = {
         hard: "Hard Skills",
         soft: "Soft Skills",
         languages: "Languages",
+        note: "click any skill to see its CV basis",
         evidenceKicker: "CV EVIDENCE",
-        evidenceHint: "Select a skill to inspect its documented basis in the CV."
+        evidenceHint: "Pick a skill above to inspect where it appears in the CV."
       },
       archive: {
         close: "Close",
@@ -600,7 +607,7 @@ window.PORTFOLIO_DATA = {
           publication: "Publication"
         },
         needsUpdate: "To be provided",
-        certMissing: "No certificate file attached yet. Add a PDF/JPG to assets/certs/ and update the file path in data.js, or preview a local file below.",
+        certMissing: "No certificate file attached yet. Drop a PDF/JPG into assets/certs/ and update the file path in data.js, or preview a local file below.",
         previewLocal: "Preview local file",
         openFile: "Open File",
         prev: "Previous",
@@ -609,75 +616,83 @@ window.PORTFOLIO_DATA = {
         vaultSub: "All 10 credentials across experience, research, and organisational leadership."
       },
       contact: {
-        lead: "Available for data analytics internships, academic research collaborations, and structured program initiatives.",
+        note: "and that's a wrap!",
+        salutation: "Thank you for taking the time to look through my portfolio.",
+        lead: "I'm open to data analytics internships, research collaborations, student organization partnerships, and thoughtful conversations about turning data into clearer decisions.",
         copy: "Copy",
-        copied: "Copied",
-        email: "Email",
-        linkedin: "LinkedIn",
-        github: "GitHub",
-        phone: "Phone / WhatsApp",
-        cv: "Download CV (PDF)",
+        copied: "Copied!",
+        email: "EMAIL",
+        linkedin: "LINKEDIN",
+        github: "GITHUB",
+        phone: "PHONE / WHATSAPP",
+        cv: "Download Full CV (PDF)",
         top: "Back to top"
       }
     },
     id: {
-      nav: { profile: "Profil", education: "Pendidikan", experience: "Pengalaman", leadership: "Organisasi", research: "Riset", skills: "Keahlian", contact: "Kontak", cv: "Unduh CV" },
+      nav: { profile: "Tentang", education: "Pendidikan", experience: "Pengalaman", leadership: "Organisasi", research: "Riset", skills: "Keahlian", contact: "Kontak", cv: "Unduh CV" },
       hero: {
-        blockLabel: "STATISTIKA · UNIVERSITAS PADJADJARAN",
-        title: "Portofolio",
-        subtitle: "Mahasiswa Statistika tahun ketiga dengan fokus pada analisis statistika, manajemen program, dan kepemimpinan tim yang terstruktur.",
-        ctaArchive: "Jelajahi Arsip",
+        greeting: "Hai, selamat datang di portofolioku.",
+        blockLabel: "STATISTIKA · UNPAD",
+        title: "PORTFOLIO",
+        subtitle: "Mahasiswa Statistika tahun ketiga di Universitas Padjadjaran — mengubah data menjadi wawasan yang jelas, memimpin tim secara terstruktur, dan mendukung keputusan yang tepat.",
+        ctaArchive: "Lihat Karya",
         ctaVault: "Galeri Sertifikat",
-        ctaCv: "Unduh CV (PDF)",
-        photoLabel: "Placeholder Foto Cut-out",
+        ctaCv: "CV PDF",
+        photoLabel: "Slot foto · nyusul",
         photoHint: "assets/portrait-hero.png"
       },
       sections: {
-        profile: { idx: "01", label: "Profil", title: "Latar Belakang & Ringkasan" },
-        education: { idx: "02", label: "Pendidikan", title: "Fondasi Akademik" },
-        experience: { idx: "03", label: "Pengalaman", title: "Pengalaman Kerja & Lapangan" },
-        leadership: { idx: "04", label: "Kepemimpinan & Organisasi", title: "Pengalaman Organisasi" },
-        research: { idx: "05", label: "Riset & Proyek", title: "Riset & Laboratorium Statistika" },
-        skills: { idx: "06", label: "Keahlian", title: "Kapabilitas & Bukti CV" },
-        contact: { idx: "07", label: "Kontak", title: "Korespondensi" }
+        profile: { idx: "01", label: "KENALAN SINGKAT", title: "Profil &", titleItalic: "ringkasan." },
+        education: { idx: "02", label: "PENDIDIKAN", title: "Universitas", titleItalic: "Padjadjaran" },
+        experience: { idx: "03", label: "PENGALAMAN KERJA & LAPANGAN", title: "Pengalaman", titleItalic: "terapan." },
+        leadership: { idx: "04", label: "PENGALAMAN ORGANISASI", title: "Memimpin tim,", titleItalic: "menjalankan program." },
+        research: { idx: "05", label: "RISET & LAB INTERAKTIF", title: "Riset &", titleItalic: "control chart." },
+        skills: { idx: "06", label: "KEAHLIAN & BAHASA", title: "Perangkat &", titleItalic: "kapabilitas." },
+        contact: { idx: "07", label: "KONTAK", title: "Mari bekerja", titleItalic: "sama." }
       },
       profileLabels: {
-        photoPlaceholder: "Foto Profil Formal",
+        photoPlaceholder: "Foto nyusul",
         photoHint: "assets/profile-formal.jpg",
-        name: "Nama Lengkap",
-        campus: "Universitas",
-        program: "Program Studi",
-        location: "Domisili",
-        languages: "Bahasa",
-        email: "Email",
-        phone: "Telepon"
+        caption: "Bogor → Jatinangor",
+        name: "NAMA",
+        role: "PERAN",
+        roleVal: "Mahasiswa Statistika & Pemimpin Tim",
+        base: "DOMISILI",
+        campus: "UNIVERSITAS",
+        program: "PROGRAM STUDI",
+        location: "DOMISILI",
+        languages: "BAHASA",
+        email: "EMAIL",
+        phone: "TELEPON"
       },
       eduLabels: {
         gpa: "IPK Kumulatif",
-        coursework: "Mata Kuliah & Fokus Praktis",
-        figCaption: "FIG. 01 — Ilustrasi ruang kerja akademik dan catatan analisis kuantitatif."
+        coursework: "MATA KULIAH & AREA PRAKTIS UTAMA",
+        figCaption: "FIG. 01 — Fondasi kuantitatif dan catatan analisis statistika."
       },
       cardActions: {
-        openArchive: "Buka Lembar Arsip",
+        openArchive: "Lihat Detail",
         hoverPeriod: "Periode",
-        photoSlot: "Placeholder foto dokumentasi"
+        photoSlot: "Slot foto dokumentasi",
+        hoverHint: "Arahkan kursor untuk pratinjau · klik untuk detail lengkap"
       },
       filters: {
         all: "Semua",
         head: "Ketua & Supervisor",
         vaultBtn: "Galeri Sertifikat",
-        distTitle: "DISTRIBUSI PERAN (n = 7)",
+        distTitle: "DISTRIBUSI PERAN (n = 7) — KLIK UNTUK FILTER",
         distShowing: "Menampilkan"
       },
       research: {
-        simTitle: "Simulasi Ilustratif X̄ Control Chart",
+        simTitle: "Eksplorer Interaktif X̄ Control Chart",
         simDisclaimer: "Hanya simulasi ilustratif — bukan nilai asli dari publikasi.",
         scenStable: "Stabil",
-        scenShift: "Pergeseran Mean",
-        scenVolatile: "Volatilitas Tinggi",
-        limits: "Batas Kontrol",
+        scenShift: "Geser Mean",
+        scenVolatile: "Volatilitas",
+        limits: "Batas",
         oocLabel: "di luar batas",
-        inspectHint: "Pilih titik pengamatan untuk melihat nilai Z-score terstandardisasi dan status pengendalian.",
+        inspectHint: "Klik titik mana saja pada grafik untuk melihat Z-score terstandardisasinya.",
         inControl: "TERKENDALI",
         outOfControl: "DI LUAR BATAS"
       },
@@ -685,8 +700,9 @@ window.PORTFOLIO_DATA = {
         hard: "Hard Skills",
         soft: "Soft Skills",
         languages: "Bahasa",
+        note: "klik keahlian untuk melihat buktinya di CV",
         evidenceKicker: "BUKTI DI CV",
-        evidenceHint: "Pilih salah satu keahlian untuk melihat dasar penerapannya di CV."
+        evidenceHint: "Pilih keahlian di atas untuk melihat keterkaitannya dengan CV."
       },
       archive: {
         close: "Tutup",
@@ -705,7 +721,7 @@ window.PORTFOLIO_DATA = {
           publication: "Publikasi"
         },
         needsUpdate: "Perlu dilengkapi",
-        certMissing: "File sertifikat belum dilampirkan. Masukkan PDF/JPG ke assets/certs/ lalu isi path file di data.js, atau pratinjau file lokal di bawah.",
+        certMissing: "File sertifikat belum dilampirkan. Taruh PDF/JPG ke assets/certs/ lalu isi path file di data.js, atau pratinjau file lokal di bawah.",
         previewLocal: "Pratinjau file lokal",
         openFile: "Buka File",
         prev: "Sebelumnya",
@@ -714,14 +730,16 @@ window.PORTFOLIO_DATA = {
         vaultSub: "Seluruh 10 slot sertifikat untuk pengalaman, riset, dan kepemimpinan organisasi."
       },
       contact: {
-        lead: "Terbuka untuk kesempatan magang analisis data, kolaborasi riset akademik, dan pengelolaan program yang terstruktur.",
+        note: "dan selesai sudah — terima kasih!",
+        salutation: "Terima kasih sudah meluangkan waktu melihat portofolio saya.",
+        lead: "Saya terbuka untuk magang analisis data, kolaborasi riset, kerja sama kegiatan mahasiswa, maupun diskusi seputar pengolahan data.",
         copy: "Salin",
-        copied: "Tersalin",
-        email: "Email",
-        linkedin: "LinkedIn",
-        github: "GitHub",
-        phone: "Telepon / WhatsApp",
-        cv: "Unduh CV (PDF)",
+        copied: "Tersalin!",
+        email: "EMAIL",
+        linkedin: "LINKEDIN",
+        github: "GITHUB",
+        phone: "TELEPON / WHATSAPP",
+        cv: "Unduh CV Lengkap (PDF)",
         top: "Kembali ke atas"
       }
     }
