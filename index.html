@@ -1,298 +1,445 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[JUDUL PORTOFOLIO] — [NAMA LENGKAP]</title>
-  <meta name="description" content="[DESKRIPSI SINGKAT PORTOFOLIO PLACEHOLDER]" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0D'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23F2F2F2' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>Naura Jasmine Doelah — Statistics Portfolio</title>
+  <meta name="description" content="Editorial dark-mode portfolio of Naura Jasmine Doelah, third-year Statistics student at Universitas Padjadjaran. Laboratory teaching, field surveys, research, and student leadership." />
+  <meta property="og:title" content="Naura Jasmine Doelah — Portfolio" />
+  <meta property="og:description" content="Third-year Statistics student at Universitas Padjadjaran — data, research, and leadership." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/rupiah-research.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060607'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23FF5100' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23FAFAFA'%3EN%3C/text%3E%3C/svg%3E" />
 
-  <!-- Typography: Bodoni Moda (headings) + Inter (labels & body) -->
+  <!-- Editorial Magazine Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
-  <!-- Thin Editorial Header (always visible, strictly monochrome) -->
+  <!-- Subtle dark editorial grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Thin 3-Part Editorial Header (matching reference composition) -->
   <header class="site-header" id="site-header">
     <div class="header-bar">
-      <a href="#sampul" class="header-cell">[HANDLE]</a>
-      <a href="#sampul" class="header-cell header-center">[NAMA LENGKAP]</a>
-      <span class="header-cell header-right">[BIDANG / PROFESI]</span>
-      <button type="button" class="menu-btn" id="menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-strip">
-        Menu
-      </button>
+      <a href="https://github.com/norasmine" target="_blank" rel="noopener noreferrer" class="header-cell header-handle">@norasmine</a>
+      <a href="#sampul" class="header-cell header-center">NAURA JASMINE DOELAH</a>
+      <div class="header-cell header-right">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn is-active" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="lang-id" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="header-cv-link" target="_blank" rel="noopener noreferrer" download data-ui="nav.cv">CV PDF</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-strip">Menu</button>
+      </div>
     </div>
-    <nav class="nav-strip" id="nav-strip" aria-label="Navigasi utama">
-      <a href="#sampul">01 Sampul</a>
-      <a href="#profil">02 Profil</a>
-      <a href="#daftar-isi">03 Daftar Isi</a>
-      <a href="#pengalaman">04 Pengalaman</a>
-      <a href="#organisasi">05 Organisasi</a>
-      <a href="#proyek">06 Proyek</a>
-      <a href="#galeri">07 Galeri &amp; Sertifikat</a>
-      <a href="#penutup">08 Penutup</a>
+
+    <nav class="nav-strip" id="nav-strip" aria-label="Primary Navigation">
+      <a href="#sampul" data-nav="cover">01 Cover</a>
+      <a href="#profil" data-ui="nav.profile">About</a>
+      <a href="#daftar-isi" data-nav="contents">Contents</a>
+      <a href="#pendidikan" data-ui="nav.education">Education</a>
+      <a href="#pengalaman" data-ui="nav.experience">Work</a>
+      <a href="#organisasi" data-ui="nav.leadership">Leadership</a>
+      <a href="#riset" data-ui="nav.research">Research</a>
+      <a href="#keahlian" data-ui="nav.skills">Skills</a>
+      <a href="#penutup" data-ui="nav.contact">Contact</a>
     </nav>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main>
-    <!-- 01 · SAMPUL -->
-    <section class="page page-dark cover-page" id="sampul" aria-labelledby="cover-title">
+    <!-- 01 · COVER — "meet the STATISTICIAN" (pink reference layout in #060607 / #FF5100 / #FAFAFA) -->
+    <section class="spread spread-black cover-spread" id="sampul" aria-labelledby="cover-title">
       <div class="container">
         <div class="cover-grid">
+          <!-- Left: Cut-out Portrait Slot -->
           <div class="cover-media">
-            <div class="cutout-slot">
-              <div class="cutout-placeholder">
-                <span class="slot-code">FOTO 01</span>
-                <span class="slot-title">[FOTO CUT-OUT]</span>
-                <span class="slot-path">assets/cover-cutout.png</span>
+            <div class="cutout-stage">
+              <div class="cutout-backdrop" aria-hidden="true"></div>
+              <div class="cutout-frame">
+                <div class="cutout-placeholder" id="hero-photo-placeholder">
+                  <svg viewBox="0 0 220 130" class="placeholder-bell" aria-hidden="true">
+                    <line x1="18" y1="100" x2="202" y2="100" stroke="rgba(250,250,250,0.32)" stroke-width="1.2" />
+                    <line x1="110" y1="22" x2="110" y2="104" stroke="rgba(255,81,0,0.55)" stroke-width="1.1" stroke-dasharray="4 4" />
+                    <path d="M 24 100 C 56 100, 68 82, 82 54 C 94 30, 102 22, 110 22 C 118 22, 126 30, 138 54 C 152 82, 164 100, 196 100 Z" fill="rgba(255,81,0,0.16)" stroke="#FF5100" stroke-width="1.8" />
+                    <circle cx="110" cy="22" r="3.6" fill="#FF5100" />
+                    <text x="110" y="119" text-anchor="middle" fill="#B3B3BA" font-family="Inter, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">&mu; = 0 &middot; &sigma; = 1</text>
+                  </svg>
+                  <span class="placeholder-monogram">NJ</span>
+                  <span class="placeholder-note" data-ui="hero.photoLabel">Portrait slot &middot; add later</span>
+                </div>
+                <img id="hero-photo-img" alt="Naura Jasmine Doelah portrait" class="cutout-img" hidden />
               </div>
-              <!-- Ganti komentar di bawah saat foto sudah siap:
-              <img src="assets/cover-cutout.png" alt="[NAMA LENGKAP]" class="bw-photo cutout-img" /> -->
+
+              <!-- Crisp geometric 4-point star accent (echoing reference cover energy) -->
+              <svg class="cover-star" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 2L29.5 18.5L46 24L29.5 29.5L24 46L18.5 29.5L2 24L18.5 18.5Z" fill="#FAFAFA" stroke="#060607" stroke-width="1.5" />
+              </svg>
             </div>
           </div>
 
+          <!-- Right: "meet the" block + giant serif title + oval subtitle + signature -->
           <div class="cover-copy">
-            <div class="label-block">meet the</div>
-            <h1 id="cover-title" class="cover-title">[PROFESI]</h1>
+            <div class="block-label" id="cover-meet-label">meet the</div>
+            <h1 id="cover-title" class="cover-title">STATISTICIAN</h1>
             <div class="cover-rule" aria-hidden="true"></div>
-            <p class="oval-caption">[SUBJUDUL PORTOFOLIO]</p>
-            <p class="cover-name">[NAMA LENGKAP]</p>
+            <p class="oval-pill" id="cover-oval">statistics &amp; leadership portfolio</p>
+            <p class="cover-subtitle" data-ui="hero.subtitle">
+              Third-year Statistics student at Universitas Padjadjaran &mdash; turning data into clear insights, leading teams with structure, and building thoughtful decisions.
+            </p>
+            <div class="cover-actions">
+              <a href="#daftar-isi" class="btn-orange" data-ui="hero.ctaArchive">Explore Work</a>
+              <button type="button" class="btn-outline" id="hero-vault-btn" data-ui="hero.ctaVault">Certificate Vault</button>
+              <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="btn-link" target="_blank" rel="noopener noreferrer" download>
+                <span data-ui="hero.ctaCv">CV PDF</span> &darr;
+              </a>
+            </div>
+            <span class="cover-signature" aria-hidden="true">Naura Jasmine</span>
           </div>
         </div>
+
+        <dl class="cover-metrics" id="hero-metrics" aria-label="CV Key Highlights"></dl>
       </div>
     </section>
 
-    <!-- 02 · PROFIL -->
-    <section class="page page-elevated" id="profil" aria-labelledby="profile-heading">
+    <!-- 02 · PROFIL — "hello!" + overlapping "about me" + vertical photo strip -->
+    <section class="spread spread-elevated" id="profil" aria-labelledby="profile-heading">
       <div class="container">
-        <div class="section-meta">
-          <span>02</span>
-          <span>Profil</span>
+        <div class="spread-meta">
+          <span class="meta-num">02</span>
+          <span class="meta-label" data-ui="sections.profile.label">MEET THE PERSON</span>
+          <span class="meta-right">UNPAD &middot; 2024&ndash;2028</span>
         </div>
 
-        <div class="profile-grid reveal">
-          <div class="profile-copy">
-            <div class="label-block label-sm">profil.</div>
-            <h2 id="profile-heading" class="section-heading">[JUDUL PROFIL]</h2>
-            <p class="body-text">[PARAGRAF PROFIL 01 — Ringkasan singkat latar belakang, fokus studi atau bidang kerja, serta tujuan profesional Anda.]</p>
-            <p class="body-text">[PARAGRAF PROFIL 02 — Gambaran singkat pendekatan kerja, keahlian utama, atau hal yang ingin Anda soroti kepada pembaca.]</p>
+        <div class="about-grid reveal">
+          <div class="about-copy">
+            <div class="block-label block-orange block-sm" id="about-hello">hello!</div>
+            <h2 id="profile-heading" class="spread-title">
+              <span data-ui="sections.profile.title">Background &amp;</span>
+              <em class="serif-italic" data-ui="sections.profile.titleItalic">summary.</em>
+            </h2>
+            <p class="body-text" id="profile-summary"></p>
 
-            <dl class="info-table">
-              <div class="info-row">
-                <dt>Nama</dt>
-                <dd>[NAMA LENGKAP]</dd>
-              </div>
-              <div class="info-row">
-                <dt>Pendidikan</dt>
-                <dd>[INSTITUSI / PROGRAM STUDI]</dd>
-              </div>
-              <div class="info-row">
-                <dt>Domisili</dt>
-                <dd>[KOTA, NEGARA]</dd>
-              </div>
-              <div class="info-row">
-                <dt>Bahasa</dt>
-                <dd>[BAHASA 01 / BAHASA 02]</dd>
-              </div>
-            </dl>
+            <dl class="info-table" id="profile-table"></dl>
+
+            <div class="about-links" id="about-links"></div>
           </div>
 
-          <!-- Deretan Foto Vertikal -->
-          <div class="vertical-strip" aria-label="Deretan foto profil placeholder">
-            <figure class="strip-item">
-              <div class="media-placeholder ratio-portrait">
-                <span class="slot-code">PROFIL 01</span>
-                <span class="slot-path">assets/profile-01.jpg</span>
+          <!-- Vertical Photo Strip echoing reference spread 2 -->
+          <div class="about-strip-wrap">
+            <div class="strip-accent-word" aria-hidden="true">about<br /><em>me</em></div>
+            <div class="vertical-strip" aria-label="Profile portrait strip placeholders">
+              <div class="strip-col">
+                <div class="strip-slot">
+                  <img id="profile-photo-img" alt="Naura Jasmine Doelah headshot" class="strip-img" hidden />
+                  <div class="strip-ph" id="profile-photo-placeholder">
+                    <span class="ph-code">01</span>
+                    <span class="ph-monogram">NJ</span>
+                    <span class="ph-label" data-ui="profileLabels.photoPlaceholder">Drop photo</span>
+                  </div>
+                </div>
+                <div class="strip-slot">
+                  <div class="strip-ph">
+                    <span class="ph-code">02</span>
+                    <span class="ph-path">profile-02.jpg</span>
+                  </div>
+                </div>
               </div>
-            </figure>
-            <figure class="strip-item">
-              <div class="media-placeholder ratio-portrait">
-                <span class="slot-code">PROFIL 02</span>
-                <span class="slot-path">assets/profile-02.jpg</span>
+              <div class="strip-col strip-col-offset">
+                <div class="strip-slot">
+                  <div class="strip-ph">
+                    <span class="ph-code">03</span>
+                    <span class="ph-path">profile-03.jpg</span>
+                  </div>
+                </div>
+                <div class="strip-slot">
+                  <div class="strip-ph">
+                    <span class="ph-code">04</span>
+                    <span class="ph-path">profile-04.jpg</span>
+                  </div>
+                </div>
               </div>
-            </figure>
-            <figure class="strip-item">
-              <div class="media-placeholder ratio-portrait">
-                <span class="slot-code">PROFIL 03</span>
-                <span class="slot-path">assets/profile-03.jpg</span>
-              </div>
-            </figure>
-            <figure class="strip-item">
-              <div class="media-placeholder ratio-portrait">
-                <span class="slot-code">PROFIL 04</span>
-                <span class="slot-path">assets/profile-04.jpg</span>
-              </div>
-            </figure>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 · DAFTAR ISI -->
-    <section class="page page-dark" id="daftar-isi" aria-labelledby="contents-heading">
+    <!-- 03 · DAFTAR ISI — Vertical "CONTENTS" + editorial photo + interactive matrix -->
+    <section class="spread spread-black" id="daftar-isi" aria-labelledby="contents-heading">
       <div class="container">
         <div class="contents-layout reveal">
-          <div class="contents-vertical-wrap">
+          <div class="contents-vertical">
             <h2 id="contents-heading" class="vertical-title">CONTENTS</h2>
           </div>
 
-          <div class="contents-media">
-            <div class="media-placeholder ratio-tall">
-              <span class="slot-code">EDITORIAL 01</span>
-              <span class="slot-title">[FOTO SEKUNDER]</span>
-              <span class="slot-path">assets/contents-photo.jpg</span>
+          <div class="contents-photo-slot">
+            <div class="ph-tall">
+              <span class="ph-code">EDITORIAL</span>
+              <span class="ph-title">NJ</span>
+              <span class="ph-path">assets/contents-photo.jpg</span>
             </div>
           </div>
 
-          <ol class="contents-list" aria-label="Daftar isi portofolio">
-            <li><a href="#sampul"><span class="toc-num">01</span><span class="toc-title">Sampul</span><span class="toc-sub">[JUDUL UTAMA]</span></a></li>
-            <li><a href="#profil"><span class="toc-num">02</span><span class="toc-title">Profil</span><span class="toc-sub">[RINGKASAN &amp; FOTO]</span></a></li>
-            <li><a href="#pengalaman"><span class="toc-num">04</span><span class="toc-title">Pengalaman</span><span class="toc-sub">[RIWAYAT KERJA]</span></a></li>
-            <li><a href="#organisasi"><span class="toc-num">05</span><span class="toc-title">Organisasi</span><span class="toc-sub">[KEPEMIMPINAN]</span></a></li>
-            <li><a href="#proyek"><span class="toc-num">06</span><span class="toc-title">Proyek</span><span class="toc-sub">[KARYA &amp; RISET]</span></a></li>
-            <li><a href="#galeri"><span class="toc-num">07</span><span class="toc-title">Galeri &amp; Sertifikat</span><span class="toc-sub">[DOKUMENTASI]</span></a></li>
-            <li><a href="#penutup"><span class="toc-num">08</span><span class="toc-title">Penutup</span><span class="toc-sub">[KONTAK]</span></a></li>
-          </ol>
+          <div class="contents-index">
+            <p class="contents-kicker" id="contents-kicker">Navigate through sections &amp; interactive CV archive</p>
+            <ol class="toc-list" id="toc-list"></ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 · PENGALAMAN -->
-    <section class="page page-elevated" id="pengalaman" aria-labelledby="experience-heading">
+    <!-- 04 · PENDIDIKAN -->
+    <section class="spread spread-elevated" id="pendidikan" aria-labelledby="education-heading">
       <div class="container">
-        <div class="section-meta">
-          <span>04</span>
-          <span>Pengalaman</span>
+        <div class="spread-meta">
+          <span class="meta-num">04</span>
+          <span class="meta-label" data-ui="sections.education.label">EDUCATION</span>
+          <span class="meta-right">SUMEDANG, WEST JAVA</span>
         </div>
 
-        <div class="section-head reveal">
+        <div class="edu-layout reveal">
+          <div class="edu-copy">
+            <div class="block-label block-sm" id="edu-badge">education.</div>
+            <p class="edu-period" id="edu-period"></p>
+            <h2 id="education-heading" class="spread-title">
+              <span data-ui="sections.education.title">Universitas</span>
+              <em class="serif-italic" data-ui="sections.education.titleItalic">Padjadjaran</em>
+            </h2>
+            <p class="edu-degree" id="edu-degree"></p>
+
+            <div class="gpa-box">
+              <span class="gpa-label" data-ui="eduLabels.gpa">Cumulative GPA</span>
+              <span class="gpa-num" id="edu-gpa"></span>
+            </div>
+
+            <p class="body-text" id="edu-description"></p>
+
+            <div class="coursework-wrap">
+              <h3 class="sub-kicker" data-ui="eduLabels.coursework">KEY COURSEWORK &amp; PRACTICAL AREAS</h3>
+              <ul class="pill-list" id="edu-coursework"></ul>
+            </div>
+          </div>
+
+          <figure class="editorial-plate">
+            <div class="plate-frame">
+              <img src="assets/statistics-desk.jpg" alt="Statistics study desk with chart sketches" class="plate-img" />
+            </div>
+            <figcaption class="plate-caption" data-ui="eduLabels.figCaption">FIG. 01 &mdash; Quantitative foundation and statistical analysis notes.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · PENGALAMAN — Stacked bold block labels + Hover Preview + Detail Modal -->
+    <section class="spread spread-black" id="pengalaman" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="spread-meta">
+          <span class="meta-num">05</span>
+          <span class="meta-label" data-ui="sections.experience.label">WORK &amp; FIELD EXPERIENCE</span>
+          <span class="meta-right">TEACHING &middot; SURVEYS</span>
+        </div>
+
+        <div class="spread-head reveal">
+          <div class="stacked-blocks">
+            <span class="block-label block-sm" id="work-blk-1">teaching.</span>
+            <span class="block-label block-orange block-sm" id="work-blk-2">field surveys.</span>
+            <h2 id="experience-heading" class="spread-title">
+              <span data-ui="sections.experience.title">Applied</span>
+              <em class="serif-italic" data-ui="sections.experience.titleItalic">experience.</em>
+            </h2>
+          </div>
+          <p class="hover-hint" data-ui="cardActions.hoverHint">Hover to preview &middot; click to open details</p>
+        </div>
+
+        <div class="work-grid reveal" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- 06 · ORGANISASI — Filter pills + Synced Distribution + Bento Grid + 4-Tab Modal -->
+    <section class="spread spread-elevated" id="organisasi" aria-labelledby="organisation-heading">
+      <div class="container">
+        <div class="spread-meta">
+          <span class="meta-num">06</span>
+          <span class="meta-label" data-ui="sections.leadership.label">ORGANISATIONAL EXPERIENCE</span>
+          <span class="meta-right">n = 7 &middot; 2025&ndash;2026</span>
+        </div>
+
+        <div class="leadership-head reveal">
           <div>
-            <div class="label-block label-sm">pengalaman.</div>
-            <h2 id="experience-heading" class="section-heading">Experience</h2>
+            <div class="block-label block-sm" id="org-blk">leadership.</div>
+            <h2 id="organisation-heading" class="spread-title">
+              <span data-ui="sections.leadership.title">Leading teams,</span>
+              <em class="serif-italic" data-ui="sections.leadership.titleItalic">delivering programs.</em>
+            </h2>
           </div>
-          <p class="section-note">Arahkan kursor untuk pratinjau. Klik atau ketuk kartu untuk detail.</p>
+
+          <div class="filter-stack">
+            <div class="filter-pills" role="tablist" aria-label="Filter organisational roles">
+              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true"><span data-ui="filters.all">All</span> <sup>7</sup></button>
+              <button type="button" class="filter-btn" data-filter="2026" role="tab" aria-selected="false">2026 <sup>3</sup></button>
+              <button type="button" class="filter-btn" data-filter="2025" role="tab" aria-selected="false">2025 <sup>4</sup></button>
+              <button type="button" class="filter-btn" data-filter="head" role="tab" aria-selected="false"><span data-ui="filters.head">Head &amp; Supervisor</span> <sup>4</sup></button>
+            </div>
+            <button type="button" class="vault-btn" id="open-vault-btn">
+              <span data-ui="filters.vaultBtn">Certificate Vault</span> <sup>10</sup>
+            </button>
+          </div>
         </div>
 
-        <div class="card-grid grid-2 reveal" id="experience-grid"></div>
+        <!-- Synced Role Distribution Chart -->
+        <div class="dist-panel reveal">
+          <div class="dist-head">
+            <span class="sub-kicker" data-ui="filters.distTitle">ROLE DISTRIBUTION (n = 7) &mdash; CLICK TO FILTER</span>
+            <span class="dist-count" id="dist-count-label">Showing 7 / 7</span>
+          </div>
+          <div class="dist-bars">
+            <button type="button" class="dist-bar-btn" data-filter-sync="head">
+              <span class="dist-label" data-ui="filters.head">Head &amp; Supervisor</span>
+              <span class="dist-track"><span class="dist-fill fill-orange" style="width: 57.1%"></span></span>
+              <span class="dist-num">4 &middot; 57%</span>
+            </button>
+            <button type="button" class="dist-bar-btn" data-filter-sync="2026">
+              <span class="dist-label">2026 Term</span>
+              <span class="dist-track"><span class="dist-fill fill-white" style="width: 42.9%"></span></span>
+              <span class="dist-num">3 &middot; 43%</span>
+            </button>
+            <button type="button" class="dist-bar-btn" data-filter-sync="2025">
+              <span class="dist-label">2025 Term</span>
+              <span class="dist-track"><span class="dist-fill fill-gray" style="width: 57.1%"></span></span>
+              <span class="dist-num">4 &middot; 57%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="org-grid reveal" id="organisation-grid"></div>
       </div>
     </section>
 
-    <!-- 05 · ORGANISASI -->
-    <section class="page page-dark" id="organisasi" aria-labelledby="organisation-heading">
+    <!-- 07 · RISET & LAB — "welcome to my RESEARCH LAB" + Interactive X̄ Control Chart -->
+    <section class="spread spread-black" id="riset" aria-labelledby="research-heading">
       <div class="container">
-        <div class="section-meta">
-          <span>05</span>
-          <span>Organisasi</span>
+        <div class="spread-meta">
+          <span class="meta-num">07</span>
+          <span class="meta-label" data-ui="sections.research.label">RESEARCH &amp; INTERACTIVE LAB</span>
+          <span class="meta-right">SEMINAR NASIONAL &middot; 2026</span>
         </div>
 
-        <div class="section-head reveal">
+        <div class="research-banner reveal">
+          <div class="block-label block-orange block-sm" id="res-welcome">welcome to my</div>
+          <h2 id="research-heading" class="banner-serif">RESEARCH LAB</h2>
+        </div>
+
+        <div class="research-grid reveal">
+          <div id="project-grid"></div>
+
+          <figure class="sim-panel" aria-label="Interactive X-bar Control Chart Explorer">
+            <div class="sim-head">
+              <div>
+                <h3 class="sim-title" data-ui="research.simTitle">Interactive X&#772; Control Chart Explorer</h3>
+                <p class="sim-disclaimer" data-ui="research.simDisclaimer">Illustrative simulation only &mdash; not actual values from the published paper.</p>
+              </div>
+              <span class="sim-status" id="sim-ooc-badge">0 / 12 out-of-control</span>
+            </div>
+
+            <div class="sim-controls">
+              <div class="sim-tabs" role="tablist" aria-label="Simulation scenario">
+                <button type="button" class="sim-tab is-active" data-scenario="stable" role="tab" aria-selected="true" data-ui="research.scenStable">Stable</button>
+                <button type="button" class="sim-tab" data-scenario="shift" role="tab" aria-selected="false" data-ui="research.scenShift">Mean Shift</button>
+                <button type="button" class="sim-tab" data-scenario="volatile" role="tab" aria-selected="false" data-ui="research.scenVolatile">High Volatility</button>
+              </div>
+
+              <label class="sim-slider" for="sigma-slider">
+                <span data-ui="research.limits">Limits</span>: <strong id="sigma-readout">&plusmn;2.0&sigma;</strong>
+                <input type="range" id="sigma-slider" min="1.5" max="3.0" step="0.5" value="2.0" />
+              </label>
+            </div>
+
+            <svg viewBox="0 0 520 205" class="sim-svg" id="xbar-svg" role="img" aria-label="Interactive X-bar control chart"></svg>
+
+            <div class="sim-inspector" id="sim-inspector"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · KEAHLIAN -->
+    <section class="spread spread-elevated" id="keahlian" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="spread-meta">
+          <span class="meta-num">08</span>
+          <span class="meta-label" data-ui="sections.skills.label">SKILLS &amp; LANGUAGES</span>
+          <span class="meta-right">TOOLKIT</span>
+        </div>
+
+        <div class="spread-head reveal">
           <div>
-            <div class="label-block label-sm">organisasi.</div>
-            <h2 id="organisation-heading" class="section-heading">Organisation</h2>
+            <div class="block-label block-sm" id="skill-blk">toolkit.</div>
+            <h2 id="skills-heading" class="spread-title">
+              <span data-ui="sections.skills.title">Tools &amp;</span>
+              <em class="serif-italic" data-ui="sections.skills.titleItalic">capabilities.</em>
+            </h2>
           </div>
-          <p class="section-note">Klik atau ketuk kartu untuk membuka lembar detail.</p>
+          <span class="hand-note" data-ui="skills.note">click any skill to see its CV basis</span>
         </div>
 
-        <div class="card-grid grid-3 reveal" id="organisation-grid"></div>
+        <div class="skills-grid reveal">
+          <article class="skill-card">
+            <h3 class="skill-title" data-ui="skills.hard">Hard Skills</h3>
+            <div class="skill-pills" id="skills-hard"></div>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-title" data-ui="skills.soft">Soft Skills</h3>
+            <div class="skill-pills" id="skills-soft"></div>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-title" data-ui="skills.languages">Languages</h3>
+            <ul class="lang-list" id="skills-languages"></ul>
+          </article>
+        </div>
+
+        <div class="evidence-panel reveal" id="evidence-panel" aria-live="polite">
+          <span class="sub-kicker" id="evidence-kicker" data-ui="skills.evidenceKicker">CV EVIDENCE</span>
+          <p class="evidence-text" id="evidence-text" data-ui="skills.evidenceHint">Pick a skill above to inspect where it appears in the CV.</p>
+          <div class="evidence-links" id="evidence-links"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 06 · PROYEK -->
-    <section class="page page-elevated" id="proyek" aria-labelledby="projects-heading">
+    <!-- 09 · PENUTUP — Vertical "THANK YOU" + Contact Card (matching pink closing spread!) -->
+    <section class="spread spread-black closing-spread" id="penutup" aria-labelledby="closing-heading">
       <div class="container">
-        <div class="section-meta">
-          <span>06</span>
-          <span>Proyek</span>
-        </div>
-
-        <div class="section-head reveal">
-          <div>
-            <div class="label-block label-sm">proyek.</div>
-            <h2 id="projects-heading" class="section-heading">Projects</h2>
-          </div>
-          <p class="section-note">Ringkasan karya dan riset terpilih.</p>
-        </div>
-
-        <div class="card-grid grid-2 reveal" id="project-grid"></div>
-      </div>
-    </section>
-
-    <!-- 07 · GALERI DAN SERTIFIKAT -->
-    <section class="page page-dark" id="galeri" aria-labelledby="gallery-heading">
-      <div class="container">
-        <div class="section-meta">
-          <span>07</span>
-          <span>Galeri &amp; Sertifikat</span>
-        </div>
-
-        <div class="section-head reveal">
-          <div>
-            <div class="label-block label-sm">arsip visual.</div>
-            <h2 id="gallery-heading" class="section-heading">Gallery &amp; Certificates</h2>
-          </div>
-          <div class="filter-group" role="tablist" aria-label="Filter galeri dan sertifikat">
-            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua</button>
-            <button type="button" class="filter-btn" data-filter="gallery" role="tab" aria-selected="false">Galeri</button>
-            <button type="button" class="filter-btn" data-filter="certificate" role="tab" aria-selected="false">Sertifikat</button>
-          </div>
-        </div>
-
-        <div class="gallery-grid reveal" id="gallery-grid"></div>
-      </div>
-    </section>
-
-    <!-- 08 · PENUTUP -->
-    <section class="page page-elevated closing-page" id="penutup" aria-labelledby="closing-heading">
-      <div class="container">
-        <div class="section-meta">
-          <span>08</span>
-          <span>Penutup</span>
-        </div>
-
         <div class="closing-layout reveal">
-          <div class="closing-main">
-            <div class="closing-media">
-              <div class="media-placeholder ratio-square">
-                <span class="slot-code">PENUTUP 01</span>
-                <span class="slot-title">[FOTO PENUTUP]</span>
-                <span class="slot-path">assets/closing-photo.jpg</span>
+          <div class="closing-card-wrap">
+            <div class="closing-card">
+              <div class="block-label block-orange block-sm" id="contact-blk">contact.</div>
+              <p class="closing-salutation" data-ui="contact.salutation">
+                Thank you for taking the time to look through my portfolio.
+              </p>
+              <p class="closing-lead" data-ui="contact.lead">
+                I&rsquo;m open to data analytics internships, research collaborations, student organization partnerships, and thoughtful conversations about turning data into clearer decisions.
+              </p>
+
+              <dl class="contact-list" id="contact-list"></dl>
+
+              <div class="closing-sign-row">
+                <span class="closing-signature">Naura Jasmine</span>
+                <span class="closing-loc">Bogor, West Java, Indonesia</span>
               </div>
             </div>
-
-            <div class="contact-block">
-              <div class="label-block label-sm">kontak.</div>
-              <p class="body-text">[KALIMAT PENUTUP SINGKAT — Placeholder untuk ucapan terima kasih formal atau informasi ketersediaan kolaborasi.]</p>
-
-              <dl class="info-table">
-                <div class="info-row">
-                  <dt>Email</dt>
-                  <dd>[EMAIL@DOMAIN.COM]</dd>
-                </div>
-                <div class="info-row">
-                  <dt>LinkedIn</dt>
-                  <dd>[LINKEDIN.COM/IN/USERNAME]</dd>
-                </div>
-                <div class="info-row">
-                  <dt>GitHub</dt>
-                  <dd>[GITHUB.COM/USERNAME]</dd>
-                </div>
-                <div class="info-row">
-                  <dt>Telepon</dt>
-                  <dd>[+62 XXX-XXXX-XXXX]</dd>
-                </div>
-                <div class="info-row">
-                  <dt>Lokasi</dt>
-                  <dd>[KOTA, NEGARA]</dd>
-                </div>
-              </dl>
-            </div>
           </div>
 
-          <div class="closing-vertical-wrap">
-            <span class="vertical-sub">[PESAN PENUTUP SINGKAT]</span>
+          <div class="closing-vertical">
+            <span class="vertical-caption" id="closing-vsub">for taking a look at my portfolio</span>
             <h2 id="closing-heading" class="vertical-title vertical-thankyou">THANK YOU</h2>
           </div>
         </div>
@@ -302,33 +449,40 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>[TAHUN] &mdash; [NAMA LENGKAP]</span>
-      <a href="#sampul" class="footer-top">Kembali ke atas</a>
+      <span>&copy; 2026 Naura Jasmine Doelah &middot; <a href="https://github.com/norasmine" target="_blank" rel="noopener noreferrer" class="footer-link">norasmine.github.io</a></span>
+      <a href="#sampul" class="footer-top" data-ui="contact.top">Back to top</a>
     </div>
   </footer>
 
-  <!-- Detail Pop-up Modal -->
-  <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-backdrop" id="modal-backdrop"></div>
+  <!-- Interactive Details & Certificate Vault Modal -->
+  <div class="modal" id="archive-modal" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
+    <div class="modal-backdrop" id="archive-backdrop"></div>
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="slot-code" id="modal-code">KODE</span>
-          <h3 class="modal-title" id="modal-title">[JUDUL]</h3>
-          <p class="modal-meta" id="modal-meta">[SUBJUDUL] &mdash; [PERIODE]</p>
+          <span class="modal-code" id="archive-code">DETAIL</span>
+          <h3 class="modal-title" id="archive-title">Title</h3>
+          <p class="modal-meta" id="archive-meta">Organization &middot; Period</p>
         </div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup pop-up">&times;</button>
+        <button type="button" class="modal-close" id="archive-close" aria-label="Close">&times;</button>
       </div>
 
-      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-tabs" id="archive-tabs" role="tablist"></div>
+      <div class="modal-body" id="archive-body"></div>
 
       <div class="modal-foot">
-        <button type="button" class="modal-nav-btn" id="modal-prev">Sebelumnya</button>
-        <button type="button" class="modal-nav-btn" id="modal-next">Berikutnya</button>
+        <div class="modal-nav">
+          <button type="button" class="modal-nav-btn" id="archive-prev-btn">Previous</button>
+          <button type="button" class="modal-nav-btn" id="archive-next-btn">Next</button>
+        </div>
+        <div class="modal-actions" id="archive-actions"></div>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js?v=7"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
