@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naura Jasmine Doelah — Statistics &amp; Leadership Portfolio</title>
+  <meta name="description" content="Interactive portfolio of Naura Jasmine Doelah, third-year Statistics student at Universitas Padjadjaran with experience in laboratory teaching, field surveys, statistical research, and student leadership." />
+  <meta property="og:title" content="Naura Jasmine Doelah — Statistics Portfolio" />
+  <meta property="og:description" content="Statistics student at Universitas Padjadjaran. Turning data into clear insights and leading teams with structure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/rupiah-research.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A2338'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23FAF8F4'%3EN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial & Modern Gen-Z Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Subtle matte paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand-mark" id="nav-brand">
+        Naura Jasmine<span class="brand-dot">.</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#leadership" data-i18n="nav.leadership">Leadership</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn is-active" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" id="lang-id" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+
+        <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="nav-cv-btn" id="nav-cv-link" target="_blank" rel="noopener noreferrer" download>
+          <span data-i18n="nav.cv">Download CV</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle statistical reading-progress hairline -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#education" data-i18n="nav.education">Education</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#leadership" data-i18n="nav.leadership">Leadership</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="mobile-cv-link" target="_blank" rel="noopener noreferrer" download data-i18n="nav.cv">Download CV</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Editorial Magazine Cover with Blank Photo Slot + Statistical Motif -->
+    <section class="hero-cover" aria-labelledby="hero-title">
+      <div class="container hero-container">
+        <div class="hero-meta-row">
+          <span class="handwritten-note" data-i18n="hero.greeting">Hi, since you&rsquo;re here &mdash; welcome.</span>
+          <span class="mono-meta" id="hero-scroll-stat">F(x) &middot; BOGOR &amp; SUMEDANG</span>
+        </div>
+
+        <div class="hero-stage">
+          <!-- Giant layered editorial headline behind portrait arch -->
+          <div class="hero-backdrop-word" aria-hidden="true">PORTFOLIO</div>
+
+          <!-- Editorial Arch + Empty Portrait Drop-in Slot -->
+          <div class="hero-portrait-wrap">
+            <div class="hero-arch" aria-hidden="true">
+              <!-- Statistical bell-curve editorial placeholder shown until heroPhoto is set in script.js -->
+              <div class="hero-photo-placeholder" id="hero-photo-placeholder">
+                <svg viewBox="0 0 220 180" class="hero-bell-svg" aria-hidden="true">
+                  <line x1="20" y1="140" x2="200" y2="140" stroke="rgba(250,248,244,0.38)" stroke-width="1.2" />
+                  <line x1="110" y1="42" x2="110" y2="144" stroke="rgba(250,248,244,0.28)" stroke-width="1" stroke-dasharray="4 4" />
+                  <path
+                    d="M 24 140 C 56 140, 68 122, 82 88 C 94 58, 101 44, 110 44 C 119 44, 126 58, 138 88 C 152 122, 164 140, 196 140 Z"
+                    fill="rgba(250,248,244,0.12)"
+                    stroke="rgba(250,248,244,0.72)"
+                    stroke-width="1.6"
+                  />
+                  <circle cx="110" cy="44" r="3.2" fill="#FAF8F4" />
+                  <text x="110" y="159" text-anchor="middle" fill="rgba(250,248,244,0.75)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">&mu; = 0 &middot; &sigma; = 1</text>
+                </svg>
+                <span class="placeholder-monogram">N.J.</span>
+                <span class="placeholder-slot-note" data-i18n="hero.photoSlot">Portrait slot &middot; add later</span>
+              </div>
+            </div>
+            <!-- Dynamically populated if SITE_CONFIG.heroPhoto is set -->
+            <img id="hero-portrait-img" alt="Portrait of Naura Jasmine Doelah" class="hero-portrait" hidden />
+          </div>
+
+          <!-- Editorial Signature -->
+          <div class="hero-script-name" aria-hidden="true">
+            <span class="script-first">Naura</span>
+            <span class="script-last">Jasmine</span>
+          </div>
+
+          <!-- Minimalist edition stamp -->
+          <div class="hero-edition-note">
+            <span class="mono-label">EDITION</span>
+            <span class="mono-value">2026 &mdash; N(0,1)</span>
+          </div>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <div class="hero-intro-col">
+            <h1 id="hero-title" class="hero-name-heading">
+              Naura Jasmine Doelah
+            </h1>
+            <p class="hero-lead" data-i18n="hero.lead">
+              Third-year Statistics student at Universitas Padjadjaran &mdash; focused on turning data into clear insights, leading teams with structure, and supporting thoughtful decisions.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#research" class="btn-primary" id="hero-cta-explore">
+                <span data-i18n="hero.ctaWork">Try Interactive Chart</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <button type="button" class="btn-outline" id="hero-cta-certs">
+                <span data-i18n="hero.ctaCerts">Certificate Vault (10)</span>
+              </button>
+              <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="btn-ghost" id="hero-cta-cv" target="_blank" rel="noopener noreferrer" download>
+                <span data-i18n="hero.ctaCv">CV PDF &darr;</span>
+              </a>
+            </div>
+          </div>
+
+          <dl class="hero-stats" aria-label="Key highlights">
+            <div class="hero-stat-item">
+              <dt data-i18n="stats.gpa">GPA &middot; Unpad</dt>
+              <dd>3.38<span>/4.00</span></dd>
+            </div>
+            <div class="hero-stat-item">
+              <dt data-i18n="stats.currencies">Currencies Analyzed</dt>
+              <dd>155</dd>
+            </div>
+            <div class="hero-stat-item">
+              <dt data-i18n="stats.students">Students Welcomed</dt>
+              <dd>900<span>+</span></dd>
+            </div>
+            <div class="hero-stat-item">
+              <dt data-i18n="stats.staff">Staff Supervised</dt>
+              <dd>115</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: Profile Dossier Card with Blank Polaroid Slot -->
+    <section class="dossier-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-eyebrow-bar light-on-slate reveal">
+          <span class="mono-index">01</span>
+          <span class="mono-title" data-i18n="about.eyebrow">PROFILE DOSSIER &amp; SUMMARY</span>
+          <span class="mono-meta-right">UNPAD &middot; 2024&ndash;2028</span>
+        </div>
+
+        <div class="dossier-layout">
+          <!-- Tactile ID Sheet Card -->
+          <article class="id-card reveal" aria-label="Profile ID Card">
+            <div class="id-card-header">
+              <div>
+                <div class="id-brand">Naura<span class="id-brand-accent">.</span></div>
+                <p class="id-subtitle" data-i18n="about.cardSubtitle">MEET THE PERSON</p>
+              </div>
+
+              <!-- Polaroid Photo Frame (Empty slot ready to drop photo later) -->
+              <div class="polaroid-wrap">
+                <div class="paperclip" aria-hidden="true"></div>
+                <figure class="polaroid-frame">
+                  <div class="polaroid-placeholder" id="polaroid-placeholder">
+                    <span class="polaroid-plus" aria-hidden="true">+</span>
+                    <span class="polaroid-monogram">NJ</span>
+                    <span class="polaroid-slot-label" data-i18n="about.photoSlot">Drop photo</span>
+                  </div>
+                  <img id="polaroid-photo-img" alt="Naura Jasmine Doelah headshot" class="polaroid-img" hidden />
+                  <figcaption class="polaroid-caption" data-i18n="about.polaroidCaption">Bogor &rarr; Jatinangor</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="id-fields">
+              <div class="id-field-row">
+                <span class="id-label">NAME</span>
+                <span class="id-handwritten">Naura Jasmine Doelah</span>
+              </div>
+              <div class="id-field-row">
+                <span class="id-label" data-i18n="about.roleLabel">ROLE</span>
+                <span class="id-handwritten" data-i18n="about.roleVal">Statistics Student &amp; Team Leader</span>
+              </div>
+              <div class="id-field-row">
+                <span class="id-label" data-i18n="about.baseLabel">BASED IN</span>
+                <span class="id-handwritten">Bogor, West Java, Indonesia</span>
+              </div>
+            </div>
+
+            <div class="id-divider-tags" aria-label="Core traits">
+              <span class="trait-cloud" data-i18n="about.trait1">Data-Driven</span>
+              <span class="trait-plain" data-i18n="about.trait2">Detail-Oriented</span>
+              <span class="trait-plain" data-i18n="about.trait3">People-First</span>
+            </div>
+
+            <div class="id-details-table">
+              <div class="id-detail-row">
+                <span class="id-label" data-i18n="about.campusLabel">UNIVERSITY &amp; EXPECTED GRAD</span>
+                <span class="id-value">Universitas Padjadjaran &middot; Aug 2024 &ndash; Feb 2028</span>
+              </div>
+              <div class="id-detail-row">
+                <span class="id-label" data-i18n="about.focusLabel">ACADEMIC FOCUS</span>
+                <span class="id-value" data-i18n="about.focusVal">Statistical analysis, data processing &amp; quantitative methods</span>
+              </div>
+              <div class="id-detail-row">
+                <span class="id-label" data-i18n="about.langLabel">LANGUAGES</span>
+                <span class="id-value">Bahasa Indonesia &middot; English</span>
+              </div>
+              <div class="id-detail-row">
+                <span class="id-label" data-i18n="about.pubLabel">LATEST PUBLICATION</span>
+                <span class="id-value" data-i18n="about.pubVal">Seminar Nasional Statistika Aktuaria V (2026)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Summary Narrative Column -->
+          <div class="about-narrative reveal">
+            <h2 id="about-heading" class="editorial-heading">
+              <span data-i18n="about.titlePart1">Clear thinking,</span>
+              <em class="serif-italic" data-i18n="about.titlePart2">grounded in data.</em>
+            </h2>
+
+            <p class="about-summary-text" data-i18n="about.summary">
+              Third-year Statistics student at Universitas Padjadjaran with experience in student leadership, program management, and working with data. Through laboratory teaching, field surveys, and organizational roles, I have learned to explain ideas clearly, pay attention to detail, and help teams work well together. Interested in using data to understand problems and support better decisions.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <span class="mono-index">A</span>
+                <div>
+                  <h3 data-i18n="about.pillar1Title">Statistical Rigor</h3>
+                  <p data-i18n="about.pillar1Desc">Coursework and research in statistical modeling, time series, spatial analysis, data mining, database systems, and quality control.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="mono-index">B</span>
+                <div>
+                  <h3 data-i18n="about.pillar2Title">Structured Leadership</h3>
+                  <p data-i18n="about.pillar2Desc">Track record coordinating up to 115 staff, 33 facilitators, and large student programs from early concept through evaluation.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="mono-index">C</span>
+                <div>
+                  <h3 data-i18n="about.pillar3Title">Field &amp; Lab Communication</h3>
+                  <p data-i18n="about.pillar3Desc">Hands-on experience teaching SQL weekly to 30+ students and guiding hospital respondents through accurate primary data surveys.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-contact-strip">
+              <a href="mailto:norasminework@gmail.com" class="quick-link">norasminework@gmail.com</a>
+              <span class="dot-sep" aria-hidden="true">&middot;</span>
+              <a href="https://www.linkedin.com/in/naurajasminedoelah" target="_blank" rel="noopener noreferrer" class="quick-link">LinkedIn</a>
+              <span class="dot-sep" aria-hidden="true">&middot;</span>
+              <a href="https://github.com/norasmine" target="_blank" rel="noopener noreferrer" class="quick-link">GitHub</a>
+              <span class="dot-sep" aria-hidden="true">&middot;</span>
+              <a href="https://wa.me/6285697055949" target="_blank" rel="noopener noreferrer" class="quick-link">+62 856-9705-5949</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: Education -->
+    <section class="education-section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-eyebrow-bar reveal">
+          <span class="mono-index">02</span>
+          <span class="mono-title" data-i18n="edu.eyebrow">EDUCATION &amp; COURSEWORK</span>
+          <span class="mono-meta-right">SUMEDANG, WEST JAVA</span>
+        </div>
+
+        <div class="education-grid">
+          <div class="education-main reveal">
+            <p class="mono-date">AUG 2024 &mdash; FEB 2028 (EXPECTED)</p>
+            <h2 id="education-heading" class="editorial-heading">
+              Universitas <em class="serif-italic">Padjadjaran</em>
+            </h2>
+            <p class="edu-degree" data-i18n="edu.degree">
+              Bachelor&rsquo;s Degree in Statistics &mdash; Focus on statistical analysis, data processing, and quantitative methods
+            </p>
+
+            <div class="gpa-callout">
+              <span class="gpa-label" data-i18n="edu.gpaLabel">Cumulative GPA</span>
+              <span class="gpa-number">3.38<small>/4.00</small></span>
+            </div>
+
+            <p class="edu-description" data-i18n="edu.desc">
+              Studying statistical theory, data processing, and quantitative methods, with a focus on turning data into clear and useful insights. Gaining practical experience through coursework and projects in statistical modeling, time series, spatial analysis, data mining, database management, and statistical quality control using R.
+            </p>
+
+            <div class="coursework-wrap">
+              <h3 class="mini-label" data-i18n="edu.courseLabel">KEY COURSEWORK &amp; PRACTICAL AREAS</h3>
+              <ul class="coursework-list">
+                <li>Statistical Modeling</li>
+                <li>Time Series Analysis</li>
+                <li>Spatial Analysis</li>
+                <li>Data Mining</li>
+                <li>Database Management</li>
+                <li>Statistical Quality Control (R)</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="editorial-plate reveal">
+            <div class="plate-image-wrap">
+              <img
+                src="assets/statistics-desk.jpg"
+                alt="Minimalist editorial notebook with geometric statistical chart sketches beside a laptop and coffee"
+                class="plate-image"
+              />
+            </div>
+            <figcaption class="plate-caption">
+              <span class="mono-index">FIG. 01</span>
+              <span data-i18n="edu.caption">Quantitative foundation &mdash; turning raw observations into structured interpretation.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: Work Experience (Dark Charcoal Editorial Band with Certificate Buttons) -->
+    <section class="work-section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-eyebrow-bar light-on-dark reveal">
+          <span class="mono-index">03</span>
+          <span class="mono-title" data-i18n="work.eyebrow">WORK &amp; FIELD EXPERIENCE</span>
+          <span class="mono-meta-right">TEACHING &middot; SURVEYS</span>
+        </div>
+
+        <div class="work-header-row reveal">
+          <h2 id="experience-heading" class="editorial-heading light">
+            <span data-i18n="work.titlePart1">Applied</span> <em class="serif-italic accent-rose" data-i18n="work.titlePart2">experience.</em>
+          </h2>
+          <p class="work-subcopy" data-i18n="work.sub">
+            Hands-on roles spanning academic laboratory instruction and primary data collection in healthcare evaluation.
+          </p>
+        </div>
+
+        <div class="work-spreads">
+          <!-- Work 01 -->
+          <article class="work-spread reveal" id="exp-work-1">
+            <div class="work-num" aria-hidden="true">01</div>
+            <div class="work-content">
+              <div class="work-meta-line">
+                <span class="mono-date-light">FEB 2026 &mdash; JUL 2026</span>
+                <span class="work-tag" data-i18n="work.tag1">Academic Teaching</span>
+              </div>
+              <h3 class="work-role" data-i18n="work.role1">Laboratory Assistant, Database Course</h3>
+              <p class="work-org">Department of Statistics, Universitas Padjadjaran</p>
+              <p class="work-desc" data-i18n="work.desc1">
+                Supported hands-on learning in the Database course by guiding more than 30 students in weekly lab sessions as they applied database concepts and SQL to practical exercises. Gave conceptual and technical help along the way, including finding and fixing errors in queries and understanding their results, while also helping prepare lab materials, exercises, and assessments.
+              </p>
+              <div class="work-bottom-row">
+                <div class="work-highlights">
+                  <span><strong>30+</strong> <small data-i18n="work.h1a">students guided weekly</small></span>
+                  <span><strong>SQL</strong> <small data-i18n="work.h1b">query debugging &amp; concepts</small></span>
+                  <span><strong>Lab</strong> <small data-i18n="work.h1c">materials &amp; assessments</small></span>
+                </div>
+                <button type="button" class="cert-trigger is-dark" data-cert-id="work-aslab">
+                  <span class="cert-dot" aria-hidden="true"></span>
+                  <span data-i18n="cert.btn">Certificate</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Work 02 -->
+          <article class="work-spread reveal" id="exp-work-2">
+            <div class="work-num" aria-hidden="true">02</div>
+            <div class="work-content">
+              <div class="work-meta-line">
+                <span class="mono-date-light">BANDUNG, WEST JAVA, INDONESIA</span>
+                <span class="work-tag" data-i18n="work.tag2">Field Data Collection</span>
+              </div>
+              <h3 class="work-role" data-i18n="work.role2">Community Satisfaction Surveyor</h3>
+              <p class="work-org">RSUP Dr. Hasan Sadikin Bandung (Central General Hospital)</p>
+              <p class="work-desc" data-i18n="work.desc2">
+                Collected primary data through structured community satisfaction surveys at RSUP Dr. Hasan Sadikin to help evaluate the quality of healthcare services. Spoke directly with respondents, guided them through the survey, and made sure every response was complete, consistent, and accurate. Recorded their feedback to support service evaluation and improvement.
+              </p>
+              <div class="work-bottom-row">
+                <div class="work-highlights">
+                  <span><strong>Primary</strong> <small data-i18n="work.h2a">structured survey data</small></span>
+                  <span><strong>QA</strong> <small data-i18n="work.h2b">complete &amp; accurate checks</small></span>
+                  <span><strong>Healthcare</strong> <small data-i18n="work.h2c">service quality feedback</small></span>
+                </div>
+                <button type="button" class="cert-trigger is-dark" data-cert-id="work-rshs">
+                  <span class="cert-dot" aria-hidden="true"></span>
+                  <span data-i18n="cert.btn">Certificate</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: Research & Interactive X-bar Control Chart Sandbox -->
+    <section class="research-section" id="research" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-eyebrow-bar reveal">
+          <span class="mono-index">04</span>
+          <span class="mono-title" data-i18n="res.eyebrow">RESEARCH &amp; INTERACTIVE LAB</span>
+          <span class="mono-meta-right">SEMINAR NASIONAL &middot; 2026</span>
+        </div>
+
+        <article class="research-feature reveal">
+          <div class="research-media">
+            <img
+              src="assets/rupiah-research.jpg"
+              alt="Editorial flat-lay photograph of academic journal sheet with subtle burgundy and charcoal statistical line curves"
+              class="research-img"
+            />
+            <div class="research-venue-badge">
+              <div>
+                <span class="mono-label">PUBLISHED &middot; 2026</span>
+                <div class="venue-name">Seminar Nasional Statistika Aktuaria V</div>
+              </div>
+              <button type="button" class="cert-trigger" data-cert-id="research-snsa">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.pubBtn">Certificate</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="research-body">
+            <p class="mono-date" data-i18n="res.category">STATISTICAL QUALITY CONTROL &middot; EXCHANGE RATE ANALYSIS</p>
+            <h2 id="research-heading" class="research-title">
+              Analisis Performa Rupiah terhadap Mata Uang Global Menggunakan <span class="x-bar">X</span> Control Chart
+            </h2>
+            <p class="research-desc" data-i18n="res.desc">
+              Analyzed the Rupiah&rsquo;s performance against 155 global currencies using 2021&ndash;2026 exchange rate data, applying Z-score standardization and an X&#772; control chart. Published in Seminar Nasional Statistika Aktuaria V (2026).
+            </p>
+
+            <div class="methodology-steps">
+              <div class="method-step">
+                <span class="mono-index">01</span>
+                <div>
+                  <h3 data-i18n="res.s1t">Scope &amp; Dataset</h3>
+                  <p data-i18n="res.s1d">155 global currencies compared against IDR across the 2021&ndash;2026 observation period.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="mono-index">02</span>
+                <div>
+                  <h3 data-i18n="res.s2t">Z-Score Standardization</h3>
+                  <p data-i18n="res.s2d">Normalizing heterogeneous exchange-rate scales so relative movements can be evaluated consistently.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="mono-index">03</span>
+                <div>
+                  <h3 data-i18n="res.s3t">X&#772; Control Chart Monitoring</h3>
+                  <p data-i18n="res.s3d">Applying statistical quality control limits (UCL, CL, LCL) to monitor average performance and shifts.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive X-bar Control Chart Simulator -->
+            <figure class="concept-chart interactive-lab" aria-label="Interactive X-bar control chart explorer">
+              <div class="lab-top-row">
+                <div>
+                  <span class="mono-label" data-i18n="res.chartLabel">INTERACTIVE X&#772; CONTROL CHART EXPLORER</span>
+                  <span class="mono-note" data-i18n="res.chartNote">Illustrative simulation &mdash; not actual paper values</span>
+                </div>
+                <span class="lab-status-badge" id="lab-ooc-badge">0 / 12 out-of-control</span>
+              </div>
+
+              <div class="lab-controls">
+                <div class="lab-scenario-tabs" role="tablist" aria-label="Simulation scenario">
+                  <button type="button" class="lab-tab is-active" data-scenario="stable" id="scen-stable" role="tab" aria-selected="true" data-i18n="res.scenStable">Stable</button>
+                  <button type="button" class="lab-tab" data-scenario="shift" id="scen-shift" role="tab" aria-selected="false" data-i18n="res.scenShift">Mean Shift</button>
+                  <button type="button" class="lab-tab" data-scenario="volatile" id="scen-volatile" role="tab" aria-selected="false" data-i18n="res.scenVolatile">High Volatility</button>
+                </div>
+
+                <label class="lab-slider-wrap" for="sigma-slider">
+                  <span class="mono-label">LIMITS: <strong id="sigma-readout">&plusmn;2.0&sigma;</strong></span>
+                  <input type="range" id="sigma-slider" min="1.5" max="3.0" step="0.5" value="2.0" />
+                </label>
+              </div>
+
+              <svg viewBox="0 0 500 175" class="control-svg" id="xbar-svg" role="img" aria-label="Interactive X-bar control chart with draggable sigma limits and clickable points"></svg>
+
+              <div class="lab-inspector" id="lab-inspector">
+                <span class="mono-label" data-i18n="res.inspectHint">Click any point on the chart to inspect its standardized Z-score.</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 05: Organisational Experience + Interactive Distribution Chart + Certificates -->
+    <section class="leadership-section" id="leadership" aria-labelledby="leadership-heading">
+      <div class="container">
+        <div class="section-eyebrow-bar reveal">
+          <span class="mono-index">05</span>
+          <span class="mono-title" data-i18n="lead.eyebrow">ORGANISATIONAL EXPERIENCE</span>
+          <span class="mono-meta-right">n = 7 ROLES &middot; 2025&ndash;2026</span>
+        </div>
+
+        <div class="leadership-head reveal">
+          <div>
+            <h2 id="leadership-heading" class="editorial-heading">
+              <span data-i18n="lead.titlePart1">Leading teams,</span> <em class="serif-italic" data-i18n="lead.titlePart2">delivering programs.</em>
+            </h2>
+          </div>
+
+          <div class="filter-bar-wrap">
+            <div class="filter-bar" role="tablist" aria-label="Filter organisational roles">
+              <button type="button" class="filter-btn is-active" id="filter-all" data-filter="all" role="tab" aria-selected="true">
+                <span data-i18n="lead.filterAll">All</span> <sup>7</sup>
+              </button>
+              <button type="button" class="filter-btn" id="filter-2026" data-filter="2026" role="tab" aria-selected="false">
+                2026 <sup>3</sup>
+              </button>
+              <button type="button" class="filter-btn" id="filter-2025" data-filter="2025" role="tab" aria-selected="false">
+                2025 <sup>4</sup>
+              </button>
+              <button type="button" class="filter-btn" id="filter-head" data-filter="head" role="tab" aria-selected="false">
+                <span data-i18n="lead.filterLead">Head &amp; Supervisor</span> <sup>4</sup>
+              </button>
+            </div>
+            <button type="button" class="vault-open-btn" id="open-vault-btn">
+              <span data-i18n="cert.openVault">Open Certificate Vault</span>
+              <sup>10</sup>
+            </button>
+          </div>
+        </div>
+
+        <!-- Verified CV Impact Strip + Interactive Distribution Mini-Chart -->
+        <div class="impact-panel reveal">
+          <div class="impact-strip">
+            <div class="impact-item">
+              <span class="impact-num">900+</span>
+              <span class="impact-label" data-i18n="lead.imp1">New FMIPA students welcomed</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-num">115</span>
+              <span class="impact-label" data-i18n="lead.imp2">Staff accompanied across 3 teams</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-num">33</span>
+              <span class="impact-label" data-i18n="lead.imp3">Facilitators from 9 associations</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-num">6</span>
+              <span class="impact-label" data-i18n="lead.imp4">Main cadre development programs</span>
+            </div>
+          </div>
+
+          <div class="dist-chart-wrap" aria-label="Interactive distribution of organisational roles">
+            <div class="dist-head">
+              <span class="mono-label" data-i18n="lead.distTitle">ROLE DISTRIBUTION (n = 7) &mdash; CLICK A BAR TO FILTER</span>
+              <span class="mono-note" id="dist-active-note">Showing: 7 / 7</span>
+            </div>
+            <div class="dist-rows">
+              <button type="button" class="dist-row" data-filter-sync="head">
+                <span class="dist-name" data-i18n="lead.distHead">Head / Supervisor</span>
+                <span class="dist-track"><span class="dist-fill is-burgundy" style="width: 57.1%"></span></span>
+                <span class="dist-val">4 &middot; 57%</span>
+              </button>
+              <button type="button" class="dist-row" data-filter-sync="2026">
+                <span class="dist-name">2026 Term</span>
+                <span class="dist-track"><span class="dist-fill is-rose" style="width: 42.9%"></span></span>
+                <span class="dist-val">3 &middot; 43%</span>
+              </button>
+              <button type="button" class="dist-row" data-filter-sync="2025">
+                <span class="dist-name">2025 Term</span>
+                <span class="dist-track"><span class="dist-fill is-charcoal" style="width: 57.1%"></span></span>
+                <span class="dist-val">4 &middot; 57%</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Ledger List (All 7 Roles verbatim/accurate from CV) -->
+        <div class="ledger-list" id="leadership-list">
+          <!-- Role 1 -->
+          <article class="ledger-item reveal" id="org-1" data-year="2026" data-type="head">
+            <div class="ledger-date-col">
+              <span class="mono-date">JAN 2026 &mdash; DEC 2026</span>
+              <span class="ledger-loc">Sumedang, West Java</span>
+              <span class="ledger-metric">Team of 9 &middot; 6 Programs</span>
+              <button type="button" class="cert-trigger" data-cert-id="org-himasta-2026">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.btn">Certificate</span>
+              </button>
+            </div>
+            <div class="ledger-body-col">
+              <h3 class="ledger-role" data-i18n="org.r1.role">Head of the Cadre Development Department</h3>
+              <p class="ledger-org">BE Himasta FMIPA Unpad</p>
+              <ul class="ledger-bullets">
+                <li data-i18n="org.r1.b1">Led a team of 9 in developing Himasta members, guiding the work from early planning to evaluation.</li>
+                <li data-i18n="org.r1.b2">Ran 6 main programs: Lokakarya SDM, LKMM, SPL, PMB, Open House, and Himasta Regeneration.</li>
+                <li data-i18n="org.r1.b3">Matched staff with the SPL, Statistics Day, and MUNAS XVIII committees through Lokakarya SDM, based on their interests and abilities.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="ledger-item reveal" id="org-2" data-year="2026" data-type="head">
+            <div class="ledger-date-col">
+              <span class="mono-date">FEB 2026 &mdash; DEC 2026</span>
+              <span class="ledger-loc">Sumedang, West Java</span>
+              <span class="ledger-metric">115 Staff &middot; 3 Teams</span>
+              <button type="button" class="cert-trigger" data-cert-id="org-spl-2026">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.btn">Certificate</span>
+              </button>
+            </div>
+            <div class="ledger-body-col">
+              <h3 class="ledger-role" data-i18n="org.r2.role">Project Supervisor</h3>
+              <p class="ledger-org">Studi Pengenalan Lingkungan</p>
+              <ul class="ledger-bullets">
+                <li data-i18n="org.r2.b1">Accompany 115 staff across three project teams and keep track of their progress.</li>
+                <li data-i18n="org.r2.b2">Work with the Project Officers and Vice Project Officers to solve problems that involve more than one team.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="ledger-item reveal" id="org-3" data-year="2026" data-type="staff">
+            <div class="ledger-date-col">
+              <span class="mono-date">MAR 2026 &mdash; DEC 2026</span>
+              <span class="ledger-loc">Sumedang, West Java</span>
+              <span class="ledger-metric">RASIO &middot; SNS &middot; Blazture</span>
+              <button type="button" class="cert-trigger" data-cert-id="org-statday-2026">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.btn">Certificate</span>
+              </button>
+            </div>
+            <div class="ledger-body-col">
+              <h3 class="ledger-role" data-i18n="org.r3.role">Liaison Officer Division Staff</h3>
+              <p class="ledger-org">Statistics Day</p>
+              <ul class="ledger-bullets">
+                <li data-i18n="org.r3.b1">Served as a point of contact for RASIO and SNS participants, helping them with logistics questions as they came up.</li>
+                <li data-i18n="org.r3.b2">Worked directly with artist management to arrange schedules and event requirements for the Blazture guest performance.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="ledger-item reveal" id="org-4" data-year="2025" data-type="staff">
+            <div class="ledger-date-col">
+              <span class="mono-date">MAR 2025 &mdash; FEB 2026</span>
+              <span class="ledger-loc">Sumedang, West Java</span>
+              <span class="ledger-metric">Internal Control Unit</span>
+              <button type="button" class="cert-trigger" data-cert-id="org-bem-2025">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.btn">Certificate</span>
+              </button>
+            </div>
+            <div class="ledger-body-col">
+              <h3 class="ledger-role" data-i18n="org.r4.role">Associate of the Internal Control Unit</h3>
+              <p class="ledger-org">BEM KEMA FMIPA Unpad</p>
+              <ul class="ledger-bullets">
+                <li data-i18n="org.r4.b1">Acted as a bridge between two departments and the wider organization.</li>
+                <li data-i18n="org.r4.b2">Raised concerns about program execution and work culture, then followed them up across departments.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 5 -->
+          <article class="ledger-item reveal" id="org-5" data-year="2025" data-type="head">
+            <div class="ledger-date-col">
+              <span class="mono-date">MAR 2025 &mdash; NOV 2025</span>
+              <span class="ledger-loc">Sumedang, West Java</span>
+              <span class="ledger-metric">11 Medical Staff</span>
+              <button type="button" class="cert-trigger" data-cert-id="org-spl-2025">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.btn">Certificate</span>
+              </button>
+            </div>
+            <div class="ledger-body-col">
+              <h3 class="ledger-role" data-i18n="org.r5.role">Project Supervisor</h3>
+              <p class="ledger-org">Studi Pengenalan Lingkungan</p>
+              <ul class="ledger-bullets">
+                <li data-i18n="org.r5.b1">Helped shape the program concept and theme from the very beginning.</li>
+                <li data-i18n="org.r5.b2">Led 11 staff in the Medical Division through preparation and the event days.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 6 -->
+          <article class="ledger-item reveal" id="org-6" data-year="2025" data-type="head">
+            <div class="ledger-date-col">
+              <span class="mono-date">JUL 2025 &mdash; NOV 2025</span>
+              <span class="ledger-loc">Sumedang, West Java</span>
+              <span class="ledger-metric">33 Facilitators &middot; 900+ Students</span>
+              <button type="button" class="cert-trigger" data-cert-id="org-mipa-2025">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.btn">Certificate</span>
+              </button>
+            </div>
+            <div class="ledger-body-col">
+              <h3 class="ledger-role" data-i18n="org.r6.role">Head of Facilitator Division</h3>
+              <p class="ledger-org">MIPA Bersatu</p>
+              <ul class="ledger-bullets">
+                <li data-i18n="org.r6.b1">Led 33 facilitators from 9 student associations in welcoming more than 900 new FMIPA students.</li>
+                <li data-i18n="org.r6.b2">Kept schedules and messages consistent so that every group received the same guidance.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 7 -->
+          <article class="ledger-item reveal" id="org-7" data-year="2025" data-type="staff">
+            <div class="ledger-date-col">
+              <span class="mono-date">JAN 2025 &mdash; DEC 2025</span>
+              <span class="ledger-loc">Sumedang, West Java</span>
+              <span class="ledger-metric">Regeneration Roadmap</span>
+              <button type="button" class="cert-trigger" data-cert-id="org-himasta-2025">
+                <span class="cert-dot" aria-hidden="true"></span>
+                <span data-i18n="cert.btn">Certificate</span>
+              </button>
+            </div>
+            <div class="ledger-body-col">
+              <h3 class="ledger-role" data-i18n="org.r7.role">Cadre Development Department Staff</h3>
+              <p class="ledger-org">BE Himasta FMIPA Unpad</p>
+              <ul class="ledger-bullets">
+                <li data-i18n="org.r7.b1">Took charge of Himasta Regeneration and built a roadmap for preparing the next generation of leaders.</li>
+                <li data-i18n="org.r7.b2">Helped plan and run other cadre development programs as part of the event teams.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: Interactive Skills Explorer -->
+    <section class="skills-section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-eyebrow-bar reveal">
+          <span class="mono-index">06</span>
+          <span class="mono-title" data-i18n="skill.eyebrow">SKILLS &amp; LANGUAGES</span>
+          <span class="mono-meta-right">INTERACTIVE TOOLKIT</span>
+        </div>
+
+        <div class="skills-head reveal">
+          <h2 id="skills-heading" class="editorial-heading">
+            <span data-i18n="skill.titlePart1">Tools &amp;</span> <em class="serif-italic" data-i18n="skill.titlePart2">capabilities.</em>
+          </h2>
+          <span class="handwritten-note-sm" data-i18n="skill.note">click any skill to see where it&rsquo;s used</span>
+        </div>
+
+        <div class="skills-grid reveal">
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="mono-index">01</span>
+              <h3 data-i18n="skill.hardTitle">Hard Skills</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skill.hardDesc">
+              Statistical computing, database querying, spreadsheet analysis, and foundational web publishing.
+            </p>
+            <div class="skill-tokens">
+              <button type="button" class="skill-token" data-skill="R">R</button>
+              <button type="button" class="skill-token" data-skill="Python">Python</button>
+              <button type="button" class="skill-token" data-skill="SQL">SQL</button>
+              <button type="button" class="skill-token" data-skill="Excel">Microsoft Excel</button>
+              <button type="button" class="skill-token" data-skill="Colab">Google Colab</button>
+              <button type="button" class="skill-token" data-skill="HTML">HTML</button>
+              <button type="button" class="skill-token" data-skill="JS">JavaScript</button>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="mono-index">02</span>
+              <h3 data-i18n="skill.softTitle">Soft Skills</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skill.softDesc">
+              Built across two years of student leadership, lab instruction, cross-team coordination, and public speaking.
+            </p>
+            <div class="skill-tokens">
+              <button type="button" class="skill-token" data-skill="Leadership">Leadership</button>
+              <button type="button" class="skill-token" data-skill="ProjectMgmt">Project Management</button>
+              <button type="button" class="skill-token" data-skill="PublicSpeaking">Public Speaking</button>
+              <button type="button" class="skill-token" data-skill="TeamMgmt">Team Management</button>
+              <button type="button" class="skill-token" data-skill="Communication">Communication</button>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="mono-index">03</span>
+              <h3 data-i18n="skill.langTitle">Languages</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skill.langDesc">
+              Comfortable collaborating in academic, organizational, and professional settings across both languages.
+            </p>
+            <ul class="skill-lang-list">
+              <li>
+                <span class="lang-name">Bahasa Indonesia</span>
+                <span class="mono-tag">ID</span>
+              </li>
+              <li>
+                <span class="lang-name">English</span>
+                <span class="mono-tag">EN</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Inline Interactive Evidence Strip -->
+        <div class="skill-evidence-panel reveal" id="skill-evidence-panel" aria-live="polite">
+          <div class="evidence-inner">
+            <span class="mono-label" id="evidence-kicker" data-i18n="skill.evDefaultKicker">SKILL EVIDENCE</span>
+            <p class="evidence-text" id="evidence-text" data-i18n="skill.evDefaultText">
+              Select a skill button above to see which coursework, research, or organisational experience connects to it.
+            </p>
+            <div class="evidence-links" id="evidence-links"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: Contact & Wrap-Up Envelope -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="wrap-headline-row reveal">
+          <h2 id="contact-heading" class="wrap-heading">
+            <span data-i18n="contact.title1">Let&rsquo;s work</span>
+            <em class="serif-italic" data-i18n="contact.title2">together.</em>
+          </h2>
+          <span class="handwritten-note" data-i18n="contact.note">and that&rsquo;s a wrap!</span>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div class="envelope-back" aria-hidden="true"></div>
+          <div class="envelope-letter">
+            <div class="letter-grid">
+              <div class="letter-message">
+                <p class="letter-salutation" data-i18n="contact.salutation">
+                  Thank you for taking the time to look through my portfolio.
+                </p>
+                <p class="letter-body" data-i18n="contact.body">
+                  I&rsquo;m open to data analytics internships, research collaborations, student organization partnerships, and thoughtful conversations about turning data into clearer decisions. Feel free to reach out anytime.
+                </p>
+                <div class="letter-sign">
+                  <span class="handwritten-sign">Naura Jasmine</span>
+                  <span class="mono-meta">Bogor, West Java, Indonesia</span>
+                </div>
+              </div>
+
+              <div class="letter-details">
+                <div class="contact-item">
+                  <span class="mono-label">EMAIL</span>
+                  <div class="contact-email-row">
+                    <a href="mailto:norasminework@gmail.com" class="contact-value">norasminework@gmail.com</a>
+                    <button type="button" class="copy-btn" id="copy-email-btn" data-email="norasminework@gmail.com" aria-label="Copy email address">
+                      <span id="copy-btn-text" data-i18n="contact.copy">Copy</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <span class="mono-label">LINKEDIN</span>
+                  <a href="https://www.linkedin.com/in/naurajasminedoelah" target="_blank" rel="noopener noreferrer" class="contact-value">
+                    linkedin.com/in/naurajasminedoelah &nearr;
+                  </a>
+                </div>
+
+                <div class="contact-item">
+                  <span class="mono-label">GITHUB</span>
+                  <a href="https://github.com/norasmine" target="_blank" rel="noopener noreferrer" class="contact-value">
+                    github.com/norasmine &nearr;
+                  </a>
+                </div>
+
+                <div class="contact-item">
+                  <span class="mono-label" data-i18n="contact.phoneLabel">PHONE / WHATSAPP</span>
+                  <a href="https://wa.me/6285697055949" target="_blank" rel="noopener noreferrer" class="contact-value">
+                    +62 856-9705-5949 &nearr;
+                  </a>
+                </div>
+
+                <div class="contact-cta-row">
+                  <a href="assets/Naura_Jasmine_Doelah_CV.pdf" class="btn-primary" id="footer-cv-btn" target="_blank" rel="noopener noreferrer" download>
+                    <span data-i18n="contact.cvBtn">Download Full CV (PDF)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="envelope-flap-bottom" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Naura Jasmine Doelah &middot; <a href="https://github.com/norasmine" target="_blank" rel="noopener noreferrer" class="footer-gh-link">norasmine.github.io</a></p>
+      <div class="footer-links">
+        <a href="#top" data-i18n="footer.top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Certificate Lightbox Modal (supports PDF / JPG / Local Preview) -->
+  <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+    <div class="cert-modal-backdrop" id="cert-modal-backdrop"></div>
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-header">
+        <div>
+          <span class="mono-index" id="cert-modal-index">01 / 10</span>
+          <h3 class="cert-modal-title" id="cert-modal-title">Certificate Title</h3>
+          <p class="cert-modal-meta" id="cert-modal-meta">Organization &middot; Period</p>
+        </div>
+        <button type="button" class="cert-modal-close" id="cert-modal-close" aria-label="Close certificate viewer">&times;</button>
+      </div>
+
+      <div class="cert-modal-stage" id="cert-modal-stage">
+        <!-- Populated dynamically: real image/PDF or elegant placeholder slot with local preview -->
+      </div>
+
+      <div class="cert-modal-footer">
+        <div class="cert-nav-group">
+          <button type="button" class="cert-nav-btn" id="cert-prev-btn">&larr; <span data-i18n="cert.prev">Prev</span></button>
+          <button type="button" class="cert-nav-btn" id="cert-next-btn"><span data-i18n="cert.next">Next</span> &rarr;</button>
+        </div>
+        <div class="cert-action-group" id="cert-action-group">
+          <label class="cert-preview-upload" for="cert-local-file" id="cert-local-label">
+            <span data-i18n="cert.tryLocal">Preview local file</span>
+            <input type="file" id="cert-local-file" accept=".pdf,.png,.jpg,.jpeg,.webp" hidden />
+          </label>
+          <a href="#" class="btn-primary btn-sm" id="cert-download-link" target="_blank" rel="noopener noreferrer" download hidden data-i18n="cert.openOriginal">Open File</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
