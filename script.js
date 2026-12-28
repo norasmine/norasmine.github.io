@@ -90,26 +90,37 @@
       ? "NAURA JASMINE DOELAH — KEMBALI KE DATA YANG JELAS"
       : "NAURA JASMINE DOELAH — A RETURN TO CLEAR DATA";
 
-    // TOC
+    // Nav Track link (Work & Orgs)
+    const navTrack = document.getElementById("nav-track-link");
+    const mobTrack = document.getElementById("mob-track-link");
+    if (navTrack) navTrack.textContent = isId ? "Kerja & Org" : "Work & Orgs";
+    if (mobTrack) mobTrack.textContent = isId ? "Kerja & Org" : "Work & Orgs";
+
+    // Compact TOC Hub (5 Stations)
+    document.getElementById("toc-eyebrow").textContent = isId ? "02 · INDEKS INTERAKTIF" : "02 · INTERACTIVE INDEX";
     document.getElementById("toc-l1").textContent = isId ? "DAFTAR" : "TABLE OF";
     document.getElementById("toc-l2").textContent = isId ? "ISI MAJALAH" : "CONTENTS";
     document.getElementById("toc-hint").textContent = isId
-      ? "Pilih bab untuk melompat masuk — setiap kartu naik saat disorot."
-      : "Pick a chapter to jump inside — every card pops up.";
-    document.getElementById("toc-c1-t").textContent = isId ? "Cerita di Balik Data" : "The Case for Data";
-    document.getElementById("toc-c1-s").textContent = isId ? "Profil, ringkasan CV & slot foto" : "Background, CV summary & portrait slot";
-    document.getElementById("toc-c2-t").textContent = isId ? "Pendidikan & Mata Kuliah" : "Education & Coursework";
-    document.getElementById("toc-c2-s").textContent = isId ? "Universitas Padjadjaran · Slide dek" : "Universitas Padjadjaran · Slide deck";
-    document.getElementById("toc-c3-t").textContent = isId ? "Kerja & Lapangan" : "Work & Field Experience";
-    document.getElementById("toc-c3-s").textContent = isId ? "Aslab SQL & survei lapangan RSHS" : "SQL Lab Assistant & RSHS field survey";
-    document.getElementById("toc-c4-t").textContent = isId ? "Organisasi & Kepemimpinan" : "Leadership & Organisations";
-    document.getElementById("toc-c4-s").textContent = isId ? "Carousel majalah 7 slide & Vault" : "7-slide magazine carousel & Certificate Vault";
-    document.getElementById("toc-c5-t").innerHTML = isId
-      ? 'Riset &amp; Turntable <span class="xbar-sym">X</span>'
-      : 'Research &amp; <span class="xbar-sym">X</span> Turntable';
-    document.getElementById("toc-c5-s").textContent = isId ? "155 mata uang global & simulator" : "155 global currencies & interactive simulator";
-    document.getElementById("toc-c6-t").textContent = isId ? "Keahlian & Kontak" : "Skills & Back Cover Contact";
-    document.getElementById("toc-c6-s").textContent = isId ? "Bukti CV & piringan hitam kontak" : "CV evidence matrix & turntable contact";
+      ? "Pilih bab untuk dibuka — atau tampilkan semua sekaligus."
+      : "Pick a chapter to open — or show all at once.";
+    document.getElementById("toc-c1-t").innerHTML = isId
+      ? 'Riset &amp; Lab <span class="xbar-sym">X</span>'
+      : 'Research &amp; <span class="xbar-sym">X</span> Lab';
+    document.getElementById("toc-c1-s").textContent = isId ? "Paper · dashboard 4 tab" : "Paper · 4-tab dashboard";
+    document.getElementById("toc-c2-t").textContent = isId ? "Pengalaman & Org" : "Experience & Orgs";
+    document.getElementById("toc-c2-s").textContent = isId ? "2 kerja · 7 peran org" : "2 work · 7 org roles";
+    document.getElementById("toc-c3-t").textContent = isId ? "Pendidikan" : "Education";
+    document.getElementById("toc-c3-s").textContent = isId ? "Unpad · dek 6 slide" : "Unpad · 6-slide deck";
+    document.getElementById("toc-c4-t").textContent = isId ? "Keahlian & Alat" : "Skills & Toolkit";
+    document.getElementById("toc-c4-s").textContent = isId ? "Klik skill untuk bukti CV" : "Click skill for CV proof";
+    document.getElementById("toc-c5-t").textContent = isId ? "Gudang Sertifikat" : "Certificate Vault";
+    document.getElementById("toc-c5-s").textContent = isId ? "10 slot · 5 JPG siap" : "10 slots · 5 ready JPGs";
+    document.getElementById("toc-active-hint").textContent = isId
+      ? "KLIK SALAH SATU BAB UNTUK MEMBUKA"
+      : "CLICK ANY STATION TO REVEAL";
+    document.getElementById("chapter-back-link").innerHTML = isId ? "&uarr; INDEKS" : "&uarr; INDEX";
+    document.getElementById("chapter-close-btn").innerHTML = isId ? "TUTUP &times;" : "CLOSE &times;";
+    if (typeof syncStationChrome === "function") syncStationChrome();
 
     // Profile
     document.getElementById("prof-question").textContent = isId
@@ -1134,7 +1145,130 @@
     sections.forEach((s) => spy.observe(s));
   }
 
+  // Progressive Disclosure Chapter Hub (Fadhli-style short initial page)
+  let activeStation = null; // null | "research" | "track" | "education" | "skills" | "all"
+  const stationSections = Array.from(document.querySelectorAll("[data-station]"));
+  const stationBtns = Array.from(document.querySelectorAll("[data-open-station]"));
+  const chapterBar = document.getElementById("chapter-bar");
+  const chapterBarLabel = document.getElementById("chapter-bar-label");
+  const toggleAllBtn = document.getElementById("toggle-all-btn");
+  const toggleAllLbl = document.getElementById("toggle-all-lbl");
+
+  const stationNames = {
+    en: {
+      research: "CHAPTER 01 · RESEARCH & X̄ DASHBOARD",
+      track: "CHAPTER 02 · EXPERIENCE & ORGANISATIONS",
+      education: "CHAPTER 03 · EDUCATION & COURSEWORK",
+      skills: "CHAPTER 04 · SKILLS & TOOLKIT",
+      all: "ALL CHAPTERS OPEN (01–04)"
+    },
+    id: {
+      research: "BAB 01 · RISET & DASHBOARD X̄",
+      track: "BAB 02 · PENGALAMAN & ORGANISASI",
+      education: "BAB 03 · PENDIDIKAN & MATA KULIAH",
+      skills: "BAB 04 · KEAHLIAN & ALAT",
+      all: "SEMUA BAB TERBUKA (01–04)"
+    }
+  };
+
+  function syncStationChrome() {
+    if (!chapterBar) return;
+    const isId = lang === "id";
+    const isOpen = activeStation !== null;
+    chapterBar.hidden = !isOpen;
+    if (isOpen) {
+      chapterBarLabel.textContent = stationNames[lang]?.[activeStation] || "";
+    }
+    stationBtns.forEach((btn) => {
+      const s = btn.getAttribute("data-open-station");
+      const act = activeStation === s || activeStation === "all";
+      btn.classList.toggle("is-active", activeStation === s);
+      btn.setAttribute("aria-expanded", String(act));
+    });
+    if (toggleAllLbl) {
+      toggleAllLbl.textContent = activeStation === "all"
+        ? (isId ? "TUTUP SEMUA BAB" : "COLLAPSE ALL")
+        : (isId ? "LIHAT SEMUA SEKALIGUS (4)" : "VIEW ALL AT ONCE (4)");
+    }
+  }
+
+  const revealInside = (sec) => {
+    sec.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+  };
+
+  const openStation = (name, scrollTarget = null) => {
+    activeStation = name;
+    stationSections.forEach((sec) => {
+      const match = name === "all" || sec.getAttribute("data-station") === name;
+      sec.hidden = !match;
+      if (match) revealInside(sec);
+    });
+    syncStationChrome();
+    onScroll();
+    const targetEl = scrollTarget ? document.querySelector(scrollTarget) : chapterBar;
+    if (targetEl) {
+      requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  };
+
+  const closeStations = () => {
+    activeStation = null;
+    stationSections.forEach((sec) => { sec.hidden = true; });
+    syncStationChrome();
+    onScroll();
+    document.getElementById("daftar-isi")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  stationBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-open-station");
+      if (activeStation === target) closeStations();
+      else openStation(target);
+    });
+  });
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener("click", () => {
+      if (activeStation === "all") closeStations();
+      else openStation("all");
+    });
+  }
+
+  document.getElementById("chapter-close-btn")?.addEventListener("click", closeStations);
+  document.getElementById("toc-vault-tile")?.addEventListener("click", () => openModal("vault", 0));
+
+  // Intercept nav links & cover Explore Work CTA so hidden stations auto-open cleanly
+  document.querySelectorAll("[data-nav-station]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openStation(a.getAttribute("data-nav-station"), a.getAttribute("href"));
+    });
+  });
+  const heroExplore = document.querySelector('.cover-actions a[href="#organisasi"]');
+  if (heroExplore) {
+    heroExplore.addEventListener("click", (e) => {
+      e.preventDefault();
+      openStation("track", "#organisasi");
+    });
+  }
+
+  // Pressing Esc collapses active chapter drawer when no modal is open
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.hidden && activeStation !== null) {
+      closeStations();
+    }
+  });
+
+  // Ensure skill evidence jumps also open Education station if hidden
+  document.getElementById("evidence-links")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".evidence-link-btn");
+    if (btn && /education/i.test(btn.textContent || "")) {
+      openStation("education", "#pendidikan");
+    }
+  });
+
   applyPhotos();
   renderAll();
+  syncStationChrome();
   onScroll();
 })();
